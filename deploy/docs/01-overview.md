@@ -31,9 +31,21 @@ Every product shares the domain, so the per-product config lists its hosts:
 2. A filter and a sink in `remote-assets/vector/vector.yaml`.
 3. A route and receivers in `remote-assets/alertmanager/alertmanager.yml`.
 4. A `report` entry in `security/scans.json`, and its token secret in CI.
+5. Its deploy package in the root `deploy` script, after hub.
 
 The product's monolith joins `sderickson-ops` and carries the
 `saf.ops-ingest-tokens` label (see hub's or recipes' blue-green compose).
+
+## Deploying what changed
+
+`npm run deploy` (from the repo root) releases the platform, then hub, then
+recipes, each with `saf-deploy release --if-changed`: it compares the
+checkout with what the server runs (image input hashes, the
+`remote-assets/` hash) and skips a package that matches. `npm run diff` in
+a deploy package shows the comparison without deploying. `npm run
+land-and-deploy` lands the branch, checks the checkout is on the new
+`origin/main`, then deploys, so the release stamp names main's commit (and
+its `Support-Ticket:` trailers mark tickets deployed).
 
 ## Locally
 
