@@ -17,11 +17,15 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@saflib/email-vue": "*",
+    "@saflib/errors-vue": "*",
     "@saflib/links": "*",
     "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",
+    "@saflib/ory-kratos-vue": "*",
     "@saflib/sdk": "*",
+    "@saflib/support-vue": "*",
     "@saflib/vue": "*",
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",

@@ -1,40 +1,99 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { HubLayout } from "@sderickson/hub-clients-common";
-import { useKratosSession } from "@saflib/ory-kratos-sdk";
+import {
+  DynamicAdminLayout,
+  type AdminNavGroup,
+} from "@sderickson/hub-clients-common/components";
 import { adminLinks } from "@sderickson/hub-links";
+import { configureIdLinks } from "@saflib/vue/lib/id-links";
 import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
+import { adminRepos as repos } from "./repos.ts";
+import { sectionMatch } from "./sections.ts";
+import { configureUserLinks } from "@saflib/ory-kratos-vue/lib/user-links";
+import HealthPill from "@saflib/ops-vue/components/HealthPill.vue";
+import TrafficChip from "@saflib/ops-vue/components/TrafficChip.vue";
+import { useAdminBadges } from "@saflib/ops-vue/composables/useAdminBadges";
+import { useRefreshOpsAfterMutations } from "@saflib/ops-vue/composables/useRefreshOpsAfterMutations";
 
-const sessionQuery = useKratosSession();
-const loggedIn = computed(() => !!sessionQuery.data.value?.identity);
+// Counts from the Overview's digest (one cached query).
+const badges = useAdminBadges();
+// Any change made in the admin refreshes the Overview, badges and top bar.
+useRefreshOpsAfterMutations();
 
-const adminSidebarLinks = [
-  { ...adminLinks.home, name: "Home" },
-  { ...adminLinks.opsIssues, name: "Issues" },
-  { ...adminLinks.opsAlerts, name: "Alerts" },
-  { ...adminLinks.opsMetrics, name: "Metrics" },
-  { ...adminLinks.opsDependencies, name: "Dependencies" },
-  { ...adminLinks.opsLogs, name: "Logs" },
-  { ...adminLinks.opsTokens, name: "Ops tokens" },
-];
-
-const devObservabilitySidebarLinks = computed(() => {
-  if (!isDevelopmentDeployment()) {
-    return [];
-  }
-  return [
-    { ...adminLinks.metrics, name: "This process" },
-  ];
+// UserRef hover cards and the Users page link to a person's pages.
+configureUserLinks({
+  user: (id) => `${adminLinks.users.path}?id=${encodeURIComponent(id)}`,
+  serverLogs: (id) => `${adminLinks.opsLogs.path}?user=${encodeURIComponent(id)}`,
 });
+
+// Request and job ids link to where you'd look next while debugging.
+configureIdLinks({
+  r: (id) => [
+    { label: "Server logs for this request", to: `${adminLinks.opsLogs.path}?id=${encodeURIComponent(id)}` },
+  ],
+});
+
+const groups = computed<AdminNavGroup[]>(() => [
+  {
+    items: [
+      {
+        ...adminLinks.home,
+        name: "Overview",
+        badge: badges.value.attention,
+        badgeColor: badges.value.attentionBad ? "error" : "warning",
+      },
+    ],
+  },
+  {
+    label: "Customers",
+    items: [
+      { ...adminLinks.users, name: "Users" },
+      { ...adminLinks.support, name: "Support", badge: badges.value.tiles["support"], badgeColor: "primary" },
+      { ...adminLinks.analytics, name: "Analytics", match: sectionMatch("analytics") },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      {
+        ...adminLinks.opsIssues,
+        name: "Issues",
+        badge: badges.value.newIssues + badges.value.firingAlerts,
+        badgeColor: "error",
+        match: sectionMatch("issues"),
+      },
+      { ...adminLinks.opsLogs, name: "Logs", match: sectionMatch("logs") },
+      { ...adminLinks.opsMetrics, name: "Metrics", match: sectionMatch("metrics") },
+      {
+        ...adminLinks.opsDependencies,
+        name: "Dependencies",
+        badge: badges.value.tiles["dependencies"],
+        badgeColor: "error",
+      },
+      { ...adminLinks.scans, name: "Scans", badge: badges.value.tiles["security-scans"], badgeColor: "error" },
+      { ...adminLinks.statusHealth, name: "Status", match: sectionMatch("status") },
+      { ...adminLinks.backups, name: "Backups" },
+      { ...adminLinks.opsTokens, name: "Admin API" },
+    ],
+  },
+  {
+    label: "Dev",
+    tag: "local only",
+    items: isDevelopmentDeployment()
+      ? [
+          { ...adminLinks.emails, name: "Emails" },
+        ]
+      : [],
+  },
+]);
 </script>
 
 <template>
-  <HubLayout
-    :logged-in="loggedIn"
-    disable-container
-    :sidebar-links="adminSidebarLinks"
-    :dev-sidebar-links="devObservabilitySidebarLinks"
-  >
+  <DynamicAdminLayout :groups="groups" :repos="repos">
+    <template #chips>
+      <HealthPill :to="adminLinks.home.path" />
+      <TrafficChip class="d-none d-md-flex" />
+    </template>
     <router-view />
-  </HubLayout>
+  </DynamicAdminLayout>
 </template>
