@@ -17,12 +17,8 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
-    "@saflib/analytics-vue": "*",
-    "@saflib/base-sdk": "*",
-    "@saflib/errors-vue": "*",
     "@saflib/links": "*",
-    "@saflib/node-log-vue": "*",
-    "@saflib/node-metrics-vue": "*",
+    "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",
     "@saflib/vue": "*",

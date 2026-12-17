@@ -4,7 +4,7 @@
     <p>{{ t(strings.description) }}</p>
 
     <!-- What the daily check sees: health, alerts, issues, traffic, graphs. -->
-    <OpsDigestPanel class="mt-4" :issues-to="adminLinks.opsIssues.path" :alerts-to="adminLinks.opsAlerts.path" :dependencies-to="adminLinks.opsDependencies.path" />
+    <OpsOverview class="mt-4" :links="opsLinks" />
 
     <div class="mt-4 text-body-2">
       <p class="text-medium-emphasis mb-1">{{ t(strings.gitHashesHeading) }}</p>
@@ -94,19 +94,14 @@
         </p>
       </v-card-actions>
     </v-card>
-
-    <div class="mt-4">
-      <ErrorSmokeWidgets />
-    </div>
   </ContentWidth>
 </template>
 
 <script setup lang="ts">
-import ErrorSmokeWidgets from "@saflib/errors-vue/pages/ErrorSmokeWidgets.vue";
-import { OpsDigestPanel } from "@saflib/ops-vue";
+import OpsOverview from "@saflib/ops-vue/components/OpsOverview.vue";
 import { adminLinks } from "@sderickson/recipes-links";
-import { getGitHashes } from "@saflib/vue";
-import { ContentWidth } from "@saflib/vue/components";
+import { getGitHashes } from "@saflib/vue/lib/git-hash";
+import ContentWidth from "@saflib/vue/components/ContentWidth.vue";
 import { home as strings } from "./Home.strings.ts";
 import { useHomeLoader } from "./Home.loader.ts";
 import { useReverseT } from "@sderickson/recipes-admin-spa/i18n";
@@ -136,6 +131,16 @@ const {
   getSuccessMessage: () => t(strings.cleanup_success),
   getNotFoundMessage: () => t(strings.cleanup_not_found),
 });
+
+/** Where each Overview tile and attention item leads. */
+const opsLinks = {
+  issues: adminLinks.opsIssues.path,
+  alerts: adminLinks.opsAlerts.path,
+  heartbeat: adminLinks.opsAlerts.path,
+  logs: `${adminLinks.opsLogs.path}?level=warn`,
+  metrics: adminLinks.opsMetrics.path,
+  dependencies: adminLinks.opsDependencies.path,
+};
 
 const git_hashes = getGitHashes();
 </script>

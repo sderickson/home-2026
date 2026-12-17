@@ -2,9 +2,6 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
-      "path": "../../../saflib/analytics/analytics-http"
-    },
-    {
       "path": "../../../saflib/cron/cron-http"
     },
     {
@@ -32,19 +29,19 @@
       "path": "../../../saflib/node-metrics/node-metrics-http"
     },
     {
+      "path": "../../../saflib/ops/ops-http"
+    },
+    {
       "path": "../common"
     },
     {
       "path": "../cron"
     },
     {
-      "path": "../jobs"
-    },
-    {
-      "path": "../../../saflib/ops/ops-http"
-    },
-    {
       "path": "../db"
+    },
+    {
+      "path": "../jobs"
     },
     {
       "path": "../ops"

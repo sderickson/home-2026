@@ -30,16 +30,16 @@ test.describe("authorization (recipes API)", () => {
     expect(res.status()).toBe(401);
   });
 
-  test("GET /admin/users/by-id without session returns 401", async ({
+  test("GET /admin/identities without session returns 401", async ({
     request,
   }) => {
     const res = await request.get(
-      `${api()}/admin/users/by-id?id=00000000-0000-0000-0000-000000000001`,
+      `${api()}/admin/identities`,
     );
     expect(res.status()).toBe(401);
   });
 
-  test("non-admin cannot GET /admin/users/by-id", async ({
+  test("non-admin cannot GET /admin/identities", async ({
     page,
     loginPage,
     registrationPage,
@@ -53,7 +53,7 @@ test.describe("authorization (recipes API)", () => {
     );
 
     const res = await page.request.get(
-      `${api()}/admin/users/by-id?id=00000000-0000-0000-0000-000000000001`,
+      `${api()}/admin/identities`,
     );
     // Unverified sessions fail email check first; verified non-admins get 403.
     expect([403]).toContain(res.status());

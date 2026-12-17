@@ -14,17 +14,12 @@
         <code class="ms-1">{{ git_hashes.saflib }}</code>
       </p>
     </div>
-
-    <div class="mt-4">
-      <ErrorSmokeWidgets />
-    </div>
   </ContentWidth>
 </template>
 
 <script setup lang="ts">
-import ErrorSmokeWidgets from "@saflib/errors-vue/pages/ErrorSmokeWidgets.vue";
-import { getGitHashes } from "@saflib/vue";
-import { ContentWidth } from "@saflib/vue/components";
+import { getGitHashes } from "@saflib/vue/lib/git-hash";
+import ContentWidth from "@saflib/vue/components/ContentWidth.vue";
 import { home as strings } from "./Home.strings.ts";
 import { useHomeLoader } from "./Home.loader.ts";
 import { useReverseT } from "@sderickson/notebook-admin-spa/i18n";

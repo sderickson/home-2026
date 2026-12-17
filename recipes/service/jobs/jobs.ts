@@ -52,6 +52,8 @@ export const runRecipesJobs = (
     validateCronTriggerKeys(recipesTriggerMap, Object.keys(recipesCronJobs));
 
     return runJobs({
+      // No change events are published yet, so there is nothing to forward.
+      publishChange: () => {},
       triggerMap: recipesTriggerMap,
       operationConfig: recipesJobOperations,
       apiSpec,

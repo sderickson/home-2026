@@ -2,9 +2,6 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
-      "path": "../../../saflib/analytics/analytics-http"
-    },
-    {
       "path": "../../../saflib/cron/cron-http"
     },
     {

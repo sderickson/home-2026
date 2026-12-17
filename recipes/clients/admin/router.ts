@@ -5,24 +5,17 @@ import {
   type RouteRecordRaw,
 } from "vue-router";
 import { adminLinks } from "@sderickson/recipes-links";
-import { PageNotFound } from "@saflib/vue/components";
-import { isDevelopmentDeployment, scrollBehavior } from "@saflib/vue";
-import { CronJobsAsync } from "@saflib/cron-vue";
-import { JobsAsync } from "@saflib/jobs-vue";
-import { ProductEventsAsync } from "@saflib/analytics-vue";
-import { MetricsAsync } from "@saflib/node-metrics-vue";
-import { ErrorsAsync } from "@saflib/errors-vue";
-import {
-  AlertsAsync,
-  IssuesAsync,
-  LogsAsync,
-  DependenciesAsync,
-  OpsMetricsAsync,
-  OpsTokensAsync,
-} from "@saflib/ops-vue";
+import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
+import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
+import { scrollBehavior } from "@saflib/vue/lib/scroll-behavior";
+import ProcessMetricsAsync from "@saflib/ops-vue/pages/ProcessMetricsAsync.vue";
+import AlertsAsync from "@saflib/ops-vue/pages/AlertsAsync.vue";
+import IssuesAsync from "@saflib/ops-vue/pages/IssuesAsync.vue";
+import LogsAsync from "@saflib/ops-vue/pages/LogsAsync.vue";
+import DependenciesAsync from "@saflib/ops-vue/pages/DependenciesAsync.vue";
+import OpsMetricsAsync from "@saflib/ops-vue/pages/OpsMetricsAsync.vue";
+import OpsTokensAsync from "@saflib/ops-vue/pages/OpsTokensAsync.vue";
 import HomeAsync from "./pages/home/HomeAsync.vue";
-import UsersAsync from "./pages/users/UsersAsync.vue";
-import DevLogsAsync from "./pages/logs/DevLogsAsync.vue";
 
 // BEGIN WORKFLOW AREA page-imports FOR vue/add-view
 // END WORKFLOW AREA
@@ -30,20 +23,8 @@ import DevLogsAsync from "./pages/logs/DevLogsAsync.vue";
 const devObservabilityRoutes: RouteRecordRaw[] = isDevelopmentDeployment()
   ? [
       {
-        path: adminLinks.errors.path,
-        component: ErrorsAsync,
-      },
-      {
-        path: adminLinks.logs.path,
-        component: DevLogsAsync,
-      },
-      {
         path: adminLinks.metrics.path,
-        component: MetricsAsync,
-      },
-      {
-        path: adminLinks.events.path,
-        component: ProductEventsAsync,
+        component: ProcessMetricsAsync,
       },
     ]
   : [];
@@ -53,18 +34,6 @@ export const createAdminRouter = (options?: { history?: RouterHistory }) => {
     {
       path: adminLinks.home.path,
       component: HomeAsync,
-    },
-    {
-      path: adminLinks.users.path,
-      component: UsersAsync,
-    },
-    {
-      path: adminLinks.cronJobs.path,
-      component: CronJobsAsync,
-    },
-    {
-      path: adminLinks.jobs.path,
-      component: JobsAsync,
     },
     { path: adminLinks.opsIssues.path, component: IssuesAsync },
     { path: adminLinks.opsAlerts.path, component: AlertsAsync },

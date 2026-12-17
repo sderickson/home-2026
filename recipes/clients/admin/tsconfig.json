@@ -4,28 +4,13 @@
   ],
   "references": [
     {
-      "path": "../../../saflib/analytics/analytics-vue"
-    },
-    {
-      "path": "../../../saflib/base/product/service/sdk"
-    },
-    {
-      "path": "../../../saflib/cron/cron-vue"
-    },
-    {
-      "path": "../../../saflib/errors/errors-vue"
-    },
-    {
-      "path": "../../../saflib/jobs/jobs-vue"
-    },
-    {
       "path": "../../../saflib/links"
     },
     {
-      "path": "../../../saflib/node-log/node-log-vue"
+      "path": "../../../saflib/ops/ops-sdk"
     },
     {
-      "path": "../../../saflib/node-metrics/node-metrics-vue"
+      "path": "../../../saflib/ops/ops-vue"
     },
     {
       "path": "../../../saflib/ory-kratos/ory-kratos-sdk"
@@ -41,9 +26,6 @@
     },
     {
       "path": "../links"
-    },
-    {
-      "path": "../../../saflib/ops/ops-vue"
     }
   ],
   "exclude": [

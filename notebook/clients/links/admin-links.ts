@@ -24,21 +24,9 @@ export const adminLinks: LinkMap = {
     path: "/emails",
     params: ["userEmail"],
   },
-  logs: {
-    subdomain,
-    path: "/logs",
-  },
   metrics: {
     subdomain,
     path: "/metrics",
-  },
-  events: {
-    subdomain,
-    path: "/events",
-  },
-  errors: {
-    subdomain,
-    path: "/errors",
   },
   audit: {
     subdomain,

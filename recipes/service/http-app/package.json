@@ -14,7 +14,6 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@saflib/analytics-http": "*",
     "@saflib/cron-http": "*",
     "@saflib/drizzle": "*",
     "@saflib/env": "*",

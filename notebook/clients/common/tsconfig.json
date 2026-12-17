@@ -19,9 +19,6 @@
   ],
   "references": [
     {
-      "path": "../../../saflib/analytics/analytics-vue"
-    },
-    {
       "path": "../../../saflib/errors/errors-vue"
     },
     {
