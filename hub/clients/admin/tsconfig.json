@@ -43,10 +43,10 @@
       "path": "../../../saflib/vue"
     },
     {
-      "path": "../../service/sdk"
+      "path": "../common"
     },
     {
-      "path": "../common"
+      "path": "../links"
     }
   ],
   "exclude": [

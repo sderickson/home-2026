@@ -23,6 +23,9 @@
   ],
   "references": [
     {
+      "path": "../../../hub/clients/links"
+    },
+    {
       "path": "../../../saflib/links"
     },
     {

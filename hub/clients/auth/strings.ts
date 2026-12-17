@@ -1,4 +1,4 @@
-import { hub_common_strings } from "../common/strings.ts";
+import { hub_common_strings } from "@sderickson/hub-clients-common/strings";
 import { auth_strings as ory_kratos_auth_strings } from "@saflib/ory-kratos-spa/strings";
 
 // BEGIN SORTED WORKFLOW AREA string-imports FOR vue/add-view sdk/add-component

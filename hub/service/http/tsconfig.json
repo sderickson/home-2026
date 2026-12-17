@@ -47,6 +47,9 @@
       "path": "../../../saflib/vendors/brevo"
     },
     {
+      "path": "../../clients/links"
+    },
+    {
       "path": "../common"
     },
     {

@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-monolith",
+  "saf": {
+    "kind": "app"
+  },
   "type": "module",
   "scripts": {
     "start": "node --optimize-for-size --experimental-strip-types ./run.ts"
@@ -14,8 +17,6 @@
     "@saflib/vendors-infisical": "*",
     "@saflib/vendors-posthog": "*",
     "@saflib/vendors-sentry-node": "*",
-    "@sderickson/hub-db": "*",
-    "@sderickson/hub-http": "*",
     "@sderickson/hub-kratos-courier": "*",
     "@sderickson/hub-ops": "*",
     "@sderickson/hub-service": "*",

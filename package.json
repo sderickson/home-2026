@@ -70,7 +70,9 @@
       "baseline": "recipes/import-boundaries.baseline.json",
       "scope": [
         "dir:recipes/**",
-        "dir:notebook/**"
+        "dir:notebook/**",
+        "dir:hub/**",
+        "dir:clients/**"
       ]
     }
   },

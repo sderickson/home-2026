@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/resume-client",
+  "saf": {
+    "kind": "other"
+  },
   "version": "1.0.0",
   "description": "Static resume site",
   "type": "module",

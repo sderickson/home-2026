@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-root-spa",
+  "saf": {
+    "kind": "spa"
+  },
   "private": true,
   "type": "module",
   "exports": {
@@ -22,7 +25,6 @@
     "@saflib/vue": "*",
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",
-    "@sderickson/hub-sdk": "*",
     "@sderickson/recipes-sdk": "*",
     "vue-router": "*"
   },

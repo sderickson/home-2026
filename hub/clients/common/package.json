@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-clients-common",
+  "saf": {
+    "kind": "vue"
+  },
   "description": "Shared look-and-feel and utilities for web clients",
   "private": true,
   "type": "module",

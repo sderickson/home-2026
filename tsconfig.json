@@ -23,6 +23,9 @@
       "path": "./hub/clients/common"
     },
     {
+      "path": "./hub/clients/links"
+    },
+    {
       "path": "./hub/clients/root"
     },
     {

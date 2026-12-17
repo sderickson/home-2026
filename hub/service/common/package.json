@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-service-common",
+  "saf": {
+    "kind": "domain"
+  },
   "description": "Shared types and utilities for the hub service",
   "private": true,
   "type": "module",
@@ -19,5 +22,8 @@
     "@saflib/node": "*",
     "@saflib/vendors-brevo": "*",
     "@sderickson/hub-db": "*"
+  },
+  "devDependencies": {
+    "@saflib/vitest": "*"
   }
 }

@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-http",
+  "saf": {
+    "kind": "http-app"
+  },
   "description": "HTTP server for the hub service",
   "type": "module",
   "exports": {

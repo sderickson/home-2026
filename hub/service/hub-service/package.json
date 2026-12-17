@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-service",
+  "saf": {
+    "kind": "app"
+  },
   "description": "Service package for hub",
   "type": "module",
   "exports": {

@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/blog-client",
+  "saf": {
+    "kind": "other"
+  },
   "version": "1.0.0",
   "description": "Generates blog site",
   "main": "index.js",

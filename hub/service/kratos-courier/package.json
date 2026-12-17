@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-kratos-courier",
+  "saf": {
+    "kind": "integration"
+  },
   "description": "Shared Kratos courier callbacks for the hub and recipes monoliths",
   "type": "module",
   "exports": {
