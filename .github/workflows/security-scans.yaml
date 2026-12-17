@@ -5,6 +5,8 @@
 # can run the same commands.
 #
 # - deploy/security/scans.json: the server (nmap, testssl, the platform's images)
+# - hub/security/scans.json, recipes/security/scans.json: each product's
+#   hosts (ZAP baseline) and images (Trivy), reported to that product only
 #
 # Secrets: SAF_OPS_TOKEN_HUB and SAF_OPS_TOKEN_RECIPES, ops tokens with only
 # ops:report (each product's admin → Ops tokens). Each tool runs as its own
@@ -36,6 +38,10 @@ jobs:
           - { name: "nmap (server)", config: deploy/security/scans.json, only: nmap, out: platform-nmap }
           - { name: "testssl", config: deploy/security/scans.json, only: testssl, out: platform-testssl }
           - { name: "Trivy (platform images)", config: deploy/security/scans.json, only: trivy, out: platform-trivy }
+          - { name: "ZAP (hub)", config: hub/security/scans.json, only: zap, out: hub-zap }
+          - { name: "Trivy (hub images)", config: hub/security/scans.json, only: trivy, out: hub-trivy }
+          - { name: "ZAP (recipes)", config: recipes/security/scans.json, only: zap, out: recipes-zap }
+          - { name: "Trivy (recipes images)", config: recipes/security/scans.json, only: trivy, out: recipes-trivy }
     env:
       SAF_OPS_TOKEN_HUB: ${{ secrets.SAF_OPS_TOKEN_HUB }}
       SAF_OPS_TOKEN_RECIPES: ${{ secrets.SAF_OPS_TOKEN_RECIPES }}

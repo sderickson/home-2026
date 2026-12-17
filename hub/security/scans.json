@@ -1,0 +1,44 @@
+{
+  "$comment": "hub's security scans, run by `npm exec saf-ops -- run-scans --config hub/security/scans.json` (weekly in .github/workflows/security-scans.yaml). Each result is reported to hub's admin (Scans), where findings can be acknowledged. The server-wide scans (nmap, testssl, the platform's images) are in deploy/security/scans.json.",
+  "report": [
+    {
+      "url": "https://hub.scotterickson.info",
+      "tokenEnv": "SAF_OPS_TOKEN_HUB"
+    }
+  ],
+  "zap": [
+    {
+      "host": "scotterickson.info",
+      "rules": "zap/spa.tsv"
+    },
+    {
+      "host": "app.scotterickson.info",
+      "rules": "zap/spa.tsv"
+    },
+    {
+      "host": "auth.scotterickson.info",
+      "rules": "zap/spa.tsv"
+    },
+    {
+      "host": "account.scotterickson.info",
+      "rules": "zap/spa.tsv"
+    },
+    {
+      "host": "admin.scotterickson.info",
+      "rules": "zap/spa.tsv"
+    },
+    {
+      "host": "hub.scotterickson.info",
+      "rules": "zap/api.tsv"
+    }
+  ],
+  "trivy": {
+    "composeFiles": [
+      "../deploy/remote-assets/docker-compose.blue-green.yaml"
+    ],
+    "envFile": "../deploy/env.remote",
+    "strictPrefixes": [
+      "$CONTAINER_REGISTRY/"
+    ]
+  }
+}
