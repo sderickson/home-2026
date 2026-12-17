@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@saflib/links": "*",
+    "@saflib/ory-kratos-sdk": "*",
     "@saflib/ory-kratos-spa": "*",
     "@saflib/sdk": "*",
     "@saflib/vue": "*",
@@ -26,5 +27,8 @@
     "@sderickson/hub-links": "*",
     "@sderickson/recipes-sdk": "*",
     "vue-router": "*"
+  },
+  "devDependencies": {
+    "@saflib/playwright": "*"
   }
 }

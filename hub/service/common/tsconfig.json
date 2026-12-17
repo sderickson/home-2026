@@ -2,6 +2,9 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
+      "path": "../../../saflib/drizzle"
+    },
+    {
       "path": "../../../saflib/email/email-service"
     },
     {
@@ -12,6 +15,9 @@
     },
     {
       "path": "../../../saflib/vendors/brevo"
+    },
+    {
+      "path": "../db"
     }
   ],
   "exclude": [

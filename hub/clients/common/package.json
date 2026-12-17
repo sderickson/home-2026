@@ -29,6 +29,10 @@
     "@saflib/vendors-sentry-client": "*",
     "@saflib/vue": "*",
     "@sderickson/hub-links": "*",
+    "@sderickson/hub-sdk": "*",
     "@sderickson/hub-spec": "*"
+  },
+  "devDependencies": {
+    "@saflib/playwright": "*"
   }
 }

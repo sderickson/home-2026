@@ -25,5 +25,8 @@
     "@sderickson/hub-sdk": "*",
     "@sderickson/recipes-sdk": "*",
     "vue-router": "*"
+  },
+  "devDependencies": {
+    "@saflib/vitest": "*"
   }
 }

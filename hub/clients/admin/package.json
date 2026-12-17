@@ -34,5 +34,8 @@
     "@sderickson/recipes-links": "*",
     "@sderickson/recipes-sdk": "*",
     "vue-router": "*"
+  },
+  "devDependencies": {
+    "@saflib/playwright": "*"
   }
 }
