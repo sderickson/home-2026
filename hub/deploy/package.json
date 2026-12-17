@@ -3,14 +3,14 @@
   "saf": {
     "kind": "other"
   },
-  "description": "Platform deploy: the edge (Caddy), identity (Kratos) and hub. Products deploy separately from <product>/deploy.",
+  "description": "Hub's deploy: hub-web and hub-monolith, blue-green. Requires the platform deploy (deploy/): joins its edge and ops networks and registers its routes there.",
   "bin": {
     "run-clean-slate": "./run-prod-local.ts"
   },
   "type": "module",
   "scripts": {
     "generate": "saf-docker generate",
-    "prod-local": ". ./env.remote && export CONTAINER_REGISTRY && docker compose -f docker-compose.prod-local.yaml up --detach --remove-orphans && saf-deploy register-sites --local && docker compose -f docker-compose.prod-local.yaml logs --follow --since 1m $(docker compose -f docker-compose.prod-local.yaml config --services | grep -v kratos-migrate)",
+    "prod-local": "sh ../../deploy/scripts/prod-local-claim-edge.sh hub-prod-local && . ./env.remote && export CONTAINER_REGISTRY && docker compose -f docker-compose.prod-local.yaml up --detach --remove-orphans && (cd ../../deploy && saf-deploy register-sites --local) && saf-deploy register-sites --local && docker compose -f docker-compose.prod-local.yaml logs --follow --since 1m $(docker compose -f docker-compose.prod-local.yaml config --services | grep -v kratos-migrate)",
     "build": "saf-deploy build",
     "build:native": "saf-deploy build --platform native",
     "status": "saf-deploy status",

@@ -1,6 +1,7 @@
-# Recipes stack, locally, together with the platform (hub/deploy's prod-local:
-# edge, Kratos, hub) in one project, so `npm run prod-local` starts everything
-# and follows one log. Production runs them as separate stacks.
+# Recipes stack, locally, together with hub and the platform (hub/deploy's
+# prod-local, which includes deploy/'s: the edge and Kratos) in one project,
+# so `npm run prod-local` starts everything and follows one log. Production
+# runs them as separate stacks.
 # Own project name: every deploy folder is called deploy, which would put all
 # the local stacks in one compose project.
 name: recipes-prod-local
@@ -14,6 +15,9 @@ services:
     volumes: !override []
     env_file: !override
       - ./env.recipes-monolith.prod-local
+    # No platform monitoring locally, so no ops network.
+    networks: !override
+      - edge
 
   recipes-web:
     extends:

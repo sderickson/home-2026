@@ -1,0 +1,4 @@
+.env.kratos.secrets
+# Any other secrets file copied here: never commit one. (sync still uploads
+# whatever is in this folder.)
+.env.*.secrets

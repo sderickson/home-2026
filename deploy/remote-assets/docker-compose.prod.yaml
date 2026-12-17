@@ -1,0 +1,287 @@
+# Cap each container's Docker log (json-file is unbounded by default and
+# lives on the boot disk under /var/lib/docker): 3 x 10 MB, rotated.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+# Platform deploy: the edge (Caddy), identity (Kratos) and host monitoring
+# (Prometheus, Alertmanager, prom-label-proxy, node_exporter, host-apt) and
+# the log shipper (Vector); see saflib's ops docs. Each product deploys
+# separately (<product>/deploy), joins the `edge` network and registers its
+# routes with the edge (`saf-deploy up`).
+#
+# Secrets: .env.kratos.secrets here. The tokens Alertmanager and the log
+# shipper post to a product with (one each) are made by the product and put
+# in their volumes by its deploy (saf-deploy up); nobody handles them.
+# They talk to products over the ops network, not the edge network, so they
+# can't reach Kratos's admin API or the edge, and the edge never routes to
+# the ingest endpoints.
+
+# The edge and Kratos log through Docker's fluentd driver to the log shipper
+# (vector, below), which posts their lines to each product's ops logs. The
+# Docker daemon makes that connection, so the address is the host's: vector
+# publishes 24224 on loopback only. Async: while vector is down, lines are
+# buffered and then dropped; the services never block, and `docker logs`
+# still works (Docker's dual logging).
+x-shipped-logging-options: &shipped-logging-options
+  fluentd-address: "127.0.0.1:24224"
+  fluentd-async: "true"
+  fluentd-sub-second-precision: "true"
+services:
+  caddy:
+    logging:
+      driver: fluentd
+      options:
+        <<: *shipped-logging-options
+        tag: caddy
+    cap_add:
+      - NET_ADMIN
+    image: $CONTAINER_REGISTRY/sderickson-caddy:latest
+    # Fixed name: product deploys register their routes with it (SAF_EDGE_CONTAINER).
+    container_name: sderickson-edge
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - DISABLE_VITE_DEV_SERVER=#
+    volumes:
+      - caddy_sites:/etc/caddy/sites
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - default
+      - edge
+    restart: unless-stopped
+
+  kratos-migrate:
+    logging: *default-logging
+    image: $CONTAINER_REGISTRY/sderickson-kratos:v26.2.0
+    # SQL applied lines flood compose logs; keep output only on failure.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /usr/bin/kratos migrate sql -e --yes > /tmp/kratos-migrate.log 2>&1
+        status=$$?
+        if [ $$status -ne 0 ]; then
+          cat /tmp/kratos-migrate.log >&2
+          exit $$status
+        fi
+        echo "kratos-migrate: ok"
+    environment:
+      - DSN=sqlite:///var/lib/sqlite/db.sqlite?_fk=true&mode=rwc&_journal_mode=WAL&_busy_timeout=5000
+      - LOG_LEVEL=warn
+    volumes:
+      - kratos_home:/home/ory
+      - /opt/kratos/data:/var/lib/sqlite
+
+  kratos:
+    logging:
+      driver: fluentd
+      options:
+        <<: *shipped-logging-options
+        tag: kratos
+    image: $CONTAINER_REGISTRY/sderickson-kratos:v26.2.0
+    depends_on:
+      kratos-migrate:
+        condition: service_completed_successfully
+    command: serve -c /etc/config/kratos/kratos.yml --watch-courier
+    environment:
+      - DSN=sqlite:///var/lib/sqlite/db.sqlite?_fk=true&mode=rwc&_journal_mode=WAL&_busy_timeout=5000
+    env_file:
+      - ./.env.kratos.secrets
+    volumes:
+      - kratos_home:/home/ory
+      - /opt/kratos/data:/var/lib/sqlite
+    # On the edge network so product services reach its admin API (kratos:4434).
+    networks:
+      - default
+      - edge
+    restart: unless-stopped
+
+  node_exporter:
+    logging: *default-logging
+    image: prom/node-exporter:v1.13.1
+    # Reads the host's /proc, /sys and / as the host sees them, so it opts
+    # out of Docker's user-namespace remapping (read-only).
+    userns_mode: host
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+      - host_apt_metrics:/textfile:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--path.rootfs=/rootfs"
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($|/)"
+      # Host package updates, written by the host-apt service below.
+      - "--collector.textfile.directory=/textfile"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # Host package updates for node_exporter's textfile collector: runs the
+  # host's own `apt-get -s` (a simulation: no locks, no writes) against its
+  # read-only root every hour. See host-apt/host-apt-metrics.sh (saflib).
+  host-apt:
+    logging: *default-logging
+    image: busybox:1.37
+    userns_mode: host
+    command: ["sh", "/host-apt-metrics.sh"]
+    volumes:
+      - /:/host:ro
+      - ./host-apt/host-apt-metrics.sh:/host-apt-metrics.sh:ro
+      - host_apt_metrics:/textfile
+    tmpfs:
+      - /host/tmp
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [SYS_CHROOT, CHOWN]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # Never exposed publicly: products query it through prom-label-proxy. On the
+  # edge network to scrape products' monoliths, and ops to reach Alertmanager.
+  prometheus:
+    logging: *default-logging
+    image: prom/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=2GB
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    networks:
+      - default
+      - edge
+      - ops
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"]
+
+  # Routes alerts (alertmanager/alertmanager.yml) to each product's
+  # /ops/alerts/webhook over the ops network, with the product's token from
+  # the ops_alerts_tokens volume (read on each request).
+  alertmanager:
+    logging: *default-logging
+    image: prom/alertmanager:v0.35.1
+    command:
+      - --config.file=/etc/alertmanager/conf/alertmanager.yml
+      - --storage.path=/alertmanager
+    volumes:
+      - ./alertmanager:/etc/alertmanager/conf:ro
+      - ops_alerts_tokens:/etc/alertmanager/secrets:ro
+      - alertmanager_data:/alertmanager
+    networks:
+      - ops
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9093/-/ready"]
+
+  # Products send X-Saf-App: <product>,host; every query gets
+  # saf_app=~"<product>|host" injected, and only read endpoints are proxied.
+  prom-label-proxy:
+    logging: *default-logging
+    image: quay.io/prometheuscommunity/prom-label-proxy:v0.16.2
+    command:
+      - -insecure-listen-address=0.0.0.0:8080
+      - -upstream=http://prometheus:9090
+      - -label=saf_app
+      - -header-name=X-Saf-App
+      - -header-uses-list-syntax
+      - -enable-label-apis
+    networks:
+      - default
+      - edge
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # The log shipper (vector/vector.yaml): receives the edge's and Kratos's
+  # output from Docker's fluentd driver and posts it to each product's
+  # POST /ops/logs/ingest over the ops network. Its tokens are in the
+  # ops_logs_tokens volume (read by vector/read-tokens.sh); a product's
+  # deploy sends SIGHUP (the label) after replacing one.
+  vector:
+    logging: *default-logging
+    image: timberio/vector:0.63.0-alpine
+    user: "65534:65534"
+    ports:
+      - "127.0.0.1:24224:24224"
+    volumes:
+      - ./vector/vector.yaml:/etc/vector/vector.yaml:ro
+      - ./vector/read-tokens.sh:/etc/vector/read-tokens.sh:ro
+      - ops_logs_tokens:/etc/vector/secrets:ro
+    labels:
+      saf.ops-ingest-tokens.reload: logs
+    networks:
+      - ops
+    read_only: true
+    tmpfs:
+      - /var/lib/vector:size=64m
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8686/health"]
+
+networks:
+  edge:
+    name: sderickson-edge
+  # Alertmanager and the log shipper, Prometheus (to send alerts), and each
+  # product's monolith (joined as external). Not internal only because Docker
+  # publishes no ports from internal networks, and the log shipper's fluentd
+  # port is published on loopback.
+  ops:
+    name: sderickson-ops
+
+volumes:
+  # Names pinned to the volumes the hub deploy made before the platform had
+  # its own deploy, so certificates, metrics and alert state carry over.
+  caddy_data:
+    name: home_caddy_data
+  caddy_config:
+    name: home_caddy_config
+  # Product routes (<product>.Caddyfile), registered by each product's deploy.
+  caddy_sites:
+    name: sderickson-caddy-sites
+  kratos_home:
+    name: sderickson-kratos-home
+  prometheus_data:
+    name: sderickson-prometheus-data
+  alertmanager_data:
+    name: sderickson-alertmanager-data
+  host_apt_metrics:
+    name: sderickson-host-apt-metrics
+  # Each product's tokens, one volume per consumer, written by its deploy
+  # (<deploy>-<consumer>-token) and mounted only in that consumer, so
+  # neither can use the other's. The label is how saf-deploy finds them.
+  ops_alerts_tokens:
+    name: sderickson-ops-alerts-tokens
+    labels:
+      saf.ops-ingest-tokens.consumer: alerts
+  ops_logs_tokens:
+    name: sderickson-ops-logs-tokens
+    labels:
+      saf.ops-ingest-tokens.consumer: logs

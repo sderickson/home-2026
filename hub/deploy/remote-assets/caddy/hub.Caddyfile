@@ -1,42 +1,66 @@
-# Hub's routes on the edge. Registered by this deploy (`saf-deploy up`), which
-# fills in {$...} from hub.env (or hub.prod-local.env with --local). Snippets
-# (security-headers, kratos-api-proxy, redirect, ...) come from the edge's
-# common.Caddyfile.
+# Hub's routes on the platform's edge. Registered by this deploy
+# (`saf-deploy up`), which fills in {$...} from hub.env (or hub.prod-local.env
+# with --local). Generic snippets (html-edge-headers, transport-security, cors,
+# kratos-api-proxy, redirect, access-log) come from the edge's common.Caddyfile.
+
+# SPAs (auth, app, admin, account).
+(hub-security-headers-spa) {
+	import html-edge-headers
+	header >Content-Security-Policy "default-src 'self'; script-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://static.cloudflareinsights.com {$CSP_SCRIPT_SRC_EXTRA}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: {$CSP_IMG_SRC_EXTRA}; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' {$CSP_CONNECT_SRC}; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; frame-src 'self' blob:; worker-src 'self' blob:; report-uri {$CSP_REPORT_URI}"
+}
+
+# Marketing root (VitePress): its inline scripts need script-src 'unsafe-inline'.
+(hub-security-headers-marketing) {
+	import html-edge-headers
+	header >Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://us.i.posthog.com https://us-assets.i.posthog.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' {$CSP_CONNECT_SRC}; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; frame-src 'self' blob:; worker-src 'self' blob:"
+}
 
 # Hub client subdomains (served by the hub-web container)
 
 {$PROTOCOL}://{$DOMAIN} {
-	import security-headers-marketing
+	import access-log
+	import hub-security-headers-marketing
 	reverse_proxy hub-web-{$SAF_COLOR}:80
 }
 
 {$PROTOCOL}://auth.{$DOMAIN} {
-	import security-headers
+	import access-log
+	import hub-security-headers-spa
 	reverse_proxy hub-web-{$SAF_COLOR}:80
 }
 
 {$PROTOCOL}://app.{$DOMAIN} {
-	import security-headers
+	import access-log
+	import hub-security-headers-spa
 	reverse_proxy hub-web-{$SAF_COLOR}:80
 }
 
 {$PROTOCOL}://admin.{$DOMAIN} {
-	import security-headers
+	import access-log
+	import hub-security-headers-spa
 	reverse_proxy hub-web-{$SAF_COLOR}:80
 }
 
 {$PROTOCOL}://account.{$DOMAIN} {
-	import security-headers
+	import access-log
+	import hub-security-headers-spa
 	reverse_proxy hub-web-{$SAF_COLOR}:80
 }
 
 # Hub API. CORS for the hub SPAs (admin calls /admin/ops-tokens). The ops API
 # authenticates by bearer token in Express, so it skips the Kratos whoami
-# check; everything else goes through forward_auth.
+# check; everything else goes through kratos-api-proxy.
 
 {$PROTOCOL}://hub.{$DOMAIN} {
+	import access-log
 	import transport-security
 	import cors {$CORS_ORIGINS}
+	# The platform's Alertmanager and log shipper post to these over the ops
+	# network; from outside they're refused even with a token.
+	@platform_ingest path /ops/alerts/webhook /ops/logs/ingest
+	handle @platform_ingest {
+		respond 404
+	}
 	@public_monolith path /health /ops/*
 	handle @public_monolith {
 		reverse_proxy hub-monolith-{$SAF_COLOR}:3001 {
@@ -49,5 +73,6 @@
 # Domain redirects (optional)
 
 {$DOMAIN_REDIRECTS} {
+	import access-log
 	import redirect {$PROTOCOL}://{$DOMAIN}
 }

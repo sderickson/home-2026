@@ -22,6 +22,9 @@ jobs:
       # For some reason, github actions hang when I do `npm exec saf-docker generate`. So we run the script directly.
       - name: Generate Docker
         run: node --experimental-strip-types --disable-warning=ExperimentalWarning saflib/docker/bin/saf-docker/index.ts generate
+      - name: Pre-build platform images
+        run: npm run build
+        working-directory: ./deploy
       - name: Pre-build images
         run: npm run build
         working-directory: ./hub/deploy

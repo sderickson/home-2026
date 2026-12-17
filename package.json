@@ -18,6 +18,7 @@
   "author": "Scott Erickson <sderickson@gmail.com>",
   "workspaces": [
     "clients/**",
+    "deploy",
     "hub/**",
     "hub/deploy/**",
     "notebook/**",

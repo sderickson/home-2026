@@ -1,0 +1,73 @@
+# Per-host Alertmanager (platform deploy). Prometheus sends it alerts from
+# prometheus/rules/; it routes on saf_app (the product, or "host").
+#
+# Each product's token (only ops:alerts-ingest) is <deploy>-alerts-token in
+# the platform's ops_alerts_tokens volume, mounted read-only at
+# /etc/alertmanager/secrets and nowhere else: the product's app makes it and
+# its deploy (saf-deploy up) puts it there.
+# Alertmanager reads it on each request, so a new one needs no reload.
+#
+# Email to site admins is sent by each product (batched, rate limited), not
+# here. A product joining the host gets its own route and receivers.
+route:
+  receiver: hub
+  group_by: [saf_app, alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    # The Watchdog goes to each product's webhook every 5 minutes, proving
+    # delivery and its token work (the digest's pipeline_last_seen_at).
+    - matchers: ['alertname="Watchdog"']
+      receiver: hub-watchdog
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 5m
+      continue: true
+    - matchers: ['alertname="Watchdog"']
+      receiver: recipes-watchdog
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 5m
+    # Host alerts go to hub, the identity owner.
+    - matchers: ['saf_app=~"hub|host"']
+      receiver: hub
+    - matchers: ['saf_app="recipes"']
+      receiver: recipes
+
+# A critical alert silences the matching warning (e.g. disk 90% over 80%).
+inhibit_rules:
+  - source_matchers: ['severity="critical"']
+    target_matchers: ['severity="warning"']
+    equal: [saf_app, alertname]
+
+receivers:
+  - name: hub
+    webhook_configs:
+      # Straight to the monolith over the ops network (the edge never routes here).
+      - url: http://hub-monolith:3001/ops/alerts/webhook
+        send_resolved: true
+        http_config:
+          authorization:
+            credentials_file: /etc/alertmanager/secrets/hub-alerts-token
+  - name: hub-watchdog
+    webhook_configs:
+      - url: http://hub-monolith:3001/ops/alerts/webhook
+        send_resolved: false
+        http_config:
+          authorization:
+            credentials_file: /etc/alertmanager/secrets/hub-alerts-token
+  - name: recipes
+    webhook_configs:
+      - url: http://recipes-monolith:3002/ops/alerts/webhook
+        send_resolved: true
+        http_config:
+          authorization:
+            credentials_file: /etc/alertmanager/secrets/recipes-alerts-token
+  - name: recipes-watchdog
+    webhook_configs:
+      - url: http://recipes-monolith:3002/ops/alerts/webhook
+        send_resolved: false
+        http_config:
+          authorization:
+            credentials_file: /etc/alertmanager/secrets/recipes-alerts-token
