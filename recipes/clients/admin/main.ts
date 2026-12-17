@@ -1,6 +1,6 @@
 import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
-import { configureOpsSdk } from "@saflib/ops-sdk/config/api-host";
+import { configureApiSubdomain } from "@saflib/sdk";
 import { RecipesAsyncPageError, vuetifyConfig } from "@sderickson/recipes-clients-common";
 import "@sderickson/recipes-clients-common/style-imports";
 import Spa from "./AdminSpa.vue";
@@ -9,8 +9,8 @@ import { admin_strings } from "./strings.ts";
 
 export const main = () => {
   setClientName("admin.recipes");
-  // The ops pages call the recipes API (api.recipes.<domain>).
-  configureOpsSdk({ apiSubdomain: "api.recipes" });
+  // Library SDKs (ops, users, jobs, ...) call the recipes API (api.recipes.<domain>).
+  configureApiSubdomain("api.recipes");
   const router = createAdminRouter();
   createVueApp(Spa, {
     router,

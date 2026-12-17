@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@saflib/links": "*",
+    "@saflib/sdk": "*",
     "@saflib/vue": "*",
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",

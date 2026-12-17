@@ -20,8 +20,9 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
-    "@saflib/ory-kratos-sdk": "*",
     "@saflib/links": "*",
+    "@saflib/ory-kratos-sdk": "*",
+    "@saflib/sdk": "*",
     "@saflib/vue": "*",
     "@sderickson/recipes-clients-common": "*",
     "@sderickson/recipes-links": "*",

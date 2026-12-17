@@ -21,6 +21,7 @@
     "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",
+    "@saflib/sdk": "*",
     "@saflib/vue": "*",
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",

@@ -17,9 +17,10 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@saflib/links": "*",
     "@saflib/ory-kratos-sdk": "*",
     "@saflib/ory-kratos-spa": "*",
-    "@saflib/links": "*",
+    "@saflib/sdk": "*",
     "@saflib/vue": "*",
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",

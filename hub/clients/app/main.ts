@@ -1,5 +1,6 @@
 import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
+import { configureApiSubdomain } from "@saflib/sdk";
 import { vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AppSpa.vue";
 import "vuetify/styles";
@@ -8,6 +9,8 @@ import { app_strings } from "./strings.ts";
 
 export const main = () => {
   setClientName("app");
+  // Library SDKs (ops, users, jobs, ...) call hub's API (hub.<domain>).
+  configureApiSubdomain("hub");
   const router = createAppRouter();
   createVueApp(Spa, {
     router,

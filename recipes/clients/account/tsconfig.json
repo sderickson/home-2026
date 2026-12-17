@@ -10,6 +10,9 @@
       "path": "../../../saflib/ory-kratos/ory-kratos-sdk"
     },
     {
+      "path": "../../../saflib/sdk"
+    },
+    {
       "path": "../../../saflib/vue"
     },
     {

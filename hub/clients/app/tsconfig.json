@@ -13,6 +13,9 @@
       "path": "../../../saflib/links"
     },
     {
+      "path": "../../../saflib/sdk"
+    },
+    {
       "path": "../../../saflib/vue"
     },
     {
