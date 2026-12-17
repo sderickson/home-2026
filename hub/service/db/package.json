@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
-    "./instances": "./instances.ts"
+    "./instances": "./instances.ts",
+    "./support-db": "./support-db.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -15,7 +16,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@saflib/drizzle": "*"
+    "@saflib/drizzle": "*",
+    "@saflib/support-db": "*"
   },
   "devDependencies": {
     "@saflib/vitest": "*"

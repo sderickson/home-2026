@@ -8,6 +8,7 @@ import {
   recipesJobOperations,
   recipesTriggerMap,
   runRecipesJobs,
+  recipesJobsApiSpec,
 } from "@sderickson/recipes-jobs";
 import { makeContext } from "@sderickson/recipes-service-common";
 import { jsonSpec } from "@sderickson/recipes-spec";
@@ -67,7 +68,7 @@ export async function startRecipesService() {
     const jobsApp = createJobsApp({
       triggerMap: recipesTriggerMap,
       operationConfig: recipesJobOperations,
-      apiSpec: jsonSpec,
+      apiSpec: recipesJobsApiSpec(jsonSpec),
       targetSocketPath: internalSocketPath,
       dbKey: getRecipesJobsDbKey(),
     });

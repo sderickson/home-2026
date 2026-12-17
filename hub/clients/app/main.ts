@@ -1,6 +1,8 @@
 import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
 import { configureApiSubdomain } from "@saflib/sdk";
+// App-wide context for tickets filed from the Help dialog.
+import "@sderickson/hub-clients-common/clients/support";
 import { vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AppSpa.vue";
 import "vuetify/styles";

@@ -17,9 +17,12 @@
   "dependencies": {
     "@saflib/drizzle": "*",
     "@saflib/env": "*",
+    "@saflib/errors-spec": "*",
     "@saflib/jobs-db": "*",
     "@saflib/jobs-http": "*",
     "@saflib/openapi": "*",
+    "@saflib/ops-spec": "*",
+    "@saflib/support-spec": "*",
     "@sderickson/recipes-cron": "*",
     "@sderickson/recipes-service-common": "*"
   },

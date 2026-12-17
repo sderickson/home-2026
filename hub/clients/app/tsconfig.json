@@ -16,6 +16,9 @@
       "path": "../../../saflib/sdk"
     },
     {
+      "path": "../../../saflib/support/support-vue"
+    },
+    {
       "path": "../../../saflib/vue"
     },
     {

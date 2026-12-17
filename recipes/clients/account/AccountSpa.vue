@@ -8,7 +8,7 @@ const loggedIn = computed(() => !!sessionQuery.data.value?.identity);
 </script>
 
 <template>
-  <DynamicRecipesLayout :logged-in="loggedIn">
+  <DynamicRecipesLayout :logged-in="loggedIn" show-support>
     <router-view />
   </DynamicRecipesLayout>
 </template>

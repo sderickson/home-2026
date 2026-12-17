@@ -22,6 +22,15 @@
         >
           {{ link.name }}
         </v-btn>
+        <v-btn
+          v-if="supportShown"
+          variant="text"
+          class="text-uppercase font-weight-regular"
+          data-test="nav-help"
+          @click="supportOpen = true"
+        >
+          {{ t(hub_layout.nav_help) }}
+        </v-btn>
       </v-toolbar-items>
 
       <!-- Mobile Menu Button (hidden on desktop) -->
@@ -46,6 +55,15 @@
         :title="link.name"
         class="text-uppercase text-center py-4"
         :href="getNavHref(link)"
+      />
+      <v-list-item
+        v-if="supportShown"
+        :title="t(hub_layout.nav_help)"
+        class="text-uppercase text-center py-4"
+        @click="
+          supportOpen = true;
+          drawer = false;
+        "
       />
     </v-navigation-drawer>
 
@@ -79,6 +97,12 @@
       <slot v-else />
     </v-main>
 
+    <SupportDialog
+      v-if="supportShown"
+      v-model="supportOpen"
+      :ticket-href="supportTicketHref"
+    />
+
     <SnackbarQueue />
   </v-app>
 </template>
@@ -100,6 +124,8 @@ import type { ContentWidthVariant } from "@saflib/vue/components/ContentWidth.vu
 import SnackbarQueue from "@saflib/vue/components/SnackbarQueue.vue";
 import SpaLink from "@saflib/vue/components/SpaLink.vue";
 import { useSiteAdmin } from "../../composables/useSiteAdmin.ts";
+import SupportDialog from "@saflib/support-vue/components/SupportDialog.vue";
+import { useSupportDialog } from "@saflib/support-vue/composables/support-dialog";
 
 import {
   rootLinks,
@@ -121,6 +147,11 @@ const props = withDefaults(
     sidebarLinks?: SidebarLink[];
     /** Development-only observability links. */
     devSidebarLinks?: SidebarLink[];
+    /**
+     * Show "Help" when logged in: the support dialog, which files a ticket
+     * with the page's context. The SPA registers `support_vue_strings`.
+     */
+    showSupport?: boolean;
   }>(),
   { contentWidth: "wide", disableContainer: false },
 );
@@ -140,6 +171,12 @@ const hasSidebar = computed(
 );
 
 const drawer = ref(false);
+
+// Shared, so pages can open it too (useSupportDialog().open()).
+const { isOpen: supportOpen } = useSupportDialog();
+const supportShown = computed(() => !!props.showSupport && !!props.loggedIn);
+const supportTicketHref = (id: string) =>
+  linkToHrefWithHost(accountLinks.supportTicket!, { params: { id } });
 
 type LinkWithName = Link & { name: string };
 

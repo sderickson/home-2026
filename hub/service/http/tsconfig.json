@@ -2,10 +2,46 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
+      "path": "../../../saflib/email/email-service"
+    },
+    {
+      "path": "../../../saflib/env"
+    },
+    {
+      "path": "../../../saflib/errors/errors-http"
+    },
+    {
       "path": "../../../saflib/express"
     },
     {
+      "path": "../../../saflib/links"
+    },
+    {
       "path": "../../../saflib/monorepo"
+    },
+    {
+      "path": "../../../saflib/node-log/node-log-http"
+    },
+    {
+      "path": "../../../saflib/node-metrics/node-metrics-http"
+    },
+    {
+      "path": "../../../saflib/ops/ops-http"
+    },
+    {
+      "path": "../../../saflib/ory-kratos/ory-kratos-http"
+    },
+    {
+      "path": "../../../saflib/rate-limit"
+    },
+    {
+      "path": "../../../saflib/support/support-db"
+    },
+    {
+      "path": "../../../saflib/support/support-http"
+    },
+    {
+      "path": "../../../saflib/vendors/brevo"
     },
     {
       "path": "../common"
@@ -15,9 +51,6 @@
     },
     {
       "path": "../ops"
-    },
-    {
-      "path": "../../../saflib/ops/ops-http"
     },
     {
       "path": "../spec"

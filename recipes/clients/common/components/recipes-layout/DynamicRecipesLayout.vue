@@ -8,6 +8,7 @@
     :dev-sidebar-links="devSidebarLinks"
     :breadcrumb-bar="breadcrumbBar"
     :bare="bare"
+    :show-support="showSupport"
   >
     <template #app-bar-append>
       <v-btn
@@ -86,6 +87,8 @@ defineProps<{
   devSidebarLinks?: SidebarLink[];
   breadcrumbBar?: boolean;
   bare?: boolean;
+  /** Show "Help" (the support dialog) when logged in. */
+  showSupport?: boolean;
 }>();
 
 const { t } = useReverseT();

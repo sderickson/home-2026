@@ -11,6 +11,7 @@
     "@saflib/monorepo": "*",
     "@saflib/node": "*",
     "@saflib/ory-kratos-http": "*",
+    "@saflib/vendors-infisical": "*",
     "@saflib/vendors-sentry-node": "*",
     "@sderickson/hub-kratos-courier": "*",
     "@sderickson/recipes-ops": "*",

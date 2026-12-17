@@ -30,6 +30,7 @@ onMounted(async () => {
     :logged-in="loggedIn"
     :breadcrumb-bar="!bare"
     :bare="bare"
+    show-support
   >
     <router-view />
   </DynamicRecipesLayout>

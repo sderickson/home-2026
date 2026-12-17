@@ -1,12 +1,25 @@
-import { createCronHealthCheck, createCronRouter } from "@saflib/cron-http";
+import { createCronHealthCheck, createCronRouter, cronDigestTile } from "@saflib/cron-http";
+import { cronDb } from "@saflib/cron-db";
 import type { DbKey } from "@saflib/drizzle";
 import { isDevelopmentDeployment } from "@saflib/env";
+import { createEmailsRouter } from "@saflib/email-service";
+import { resolveEmailServiceFromEnv } from "@saflib/vendors-brevo";
 import { createDevErrorsRouter, createErrorsRouter } from "@saflib/errors-http";
 import { createProductHttpApp, type HttpRouterMount } from "@saflib/express";
-import { createJobsHealthCheck, createJobsRouter } from "@saflib/jobs-http";
+import { createJobsHealthCheck, createJobsRouter, jobsDiagnosticProbe, jobsDigestTile } from "@saflib/jobs-http";
+import { jobsDb } from "@saflib/jobs-db";
 import { kratosCheck, probeCheck } from "@saflib/ops-http";
 import { recipesDbManager } from "@sderickson/recipes-db/instances";
-import { createRecipesOpsRouter, isOpsApiRequest } from "@sderickson/recipes-ops";
+import { recipesDb } from "@sderickson/recipes-db";
+import { createRecipesOpsRouter, getRecipesRateLimitDbPath, isOpsApiRequest } from "@sderickson/recipes-ops";
+import { createSqliteStore } from "@saflib/rate-limit";
+import { supportDb } from "@saflib/support-db";
+import { createSupportRouter } from "@saflib/support-http/router";
+import { opsSupportSource } from "@saflib/support-http/lib/ops-support-source";
+import { supportDigestTile } from "@saflib/support-http/lib/digest-tile";
+import { getRecipesSupportDbKey } from "@sderickson/recipes-db/support-db";
+import { getEmailClient } from "@sderickson/recipes-service-common";
+import { recipesSupportNotifier } from "./support.ts";
 import { createDevLogsRouter } from "@saflib/node-log-http";
 import { createMetricsRouter } from "@saflib/node-metrics-http";
 import type express from "express";
@@ -46,7 +59,7 @@ export type RecipesHttpAppLease = {
 /**
  * The recipes service's HTTP app: `createProductHttpApp` with the recipes
  * service context, error reporting (and dev observability) before the auth
- * gate, and the jobs and cron routers after the feature routers.
+ * gate, and the ops, jobs and cron routers after the feature routers.
  */
 export function buildRecipesHttpApp(
   options: BuildRecipesHttpAppOptions,
@@ -65,6 +78,8 @@ export function buildRecipesHttpApp(
         ? [
             createDevErrorsRouter(),
             createDevLogsRouter(),
+            // Sent emails, for admin's Emails page.
+            createEmailsRouter({ emailService: resolveEmailServiceFromEnv() }),
             createMetricsRouter(),
           ]
         : []),
@@ -84,6 +99,32 @@ export function buildRecipesHttpApp(
           createCronHealthCheck({ getDbKey: getRecipesCronDbKey }),
           kratosCheck(),
         ],
+        // Overview tiles beyond the ops API's own.
+        digestTiles: [
+          jobsDigestTile({ getDbKey: getRecipesJobsDbKey }),
+          cronDigestTile({ getDbKey: getRecipesCronDbKey, jobs: recipesCronJobs }),
+          supportDigestTile({ getDbKey: getRecipesSupportDbKey }),
+        ],
+        // Self-test probes beyond the ops API's own: a job that fails on
+        // purpose (allowed in recipes-jobs' trigger map).
+        diagnosticProbes: [jobsDiagnosticProbe({ getDbKey: getRecipesJobsDbKey })],
+        // Support tickets for agents: read, note, draft (GET/POST /ops/support/*),
+        // and marked deployed by commits' Support-Ticket: trailers.
+        support: opsSupportSource({ getDbKey: getRecipesSupportDbKey }),
+        // App-managed backups (ops is added by recipes-ops).
+        backupDatabases: [
+          { name: "main", path: () => recipesDb.getDbPath(context.recipesDbKey) ?? null },
+          { name: "jobs", path: () => jobsDb.getDbPath(getRecipesJobsDbKey()) ?? null },
+          { name: "cron", path: () => cronDb.getDbPath(getRecipesCronDbKey()) ?? null },
+          { name: "support", path: () => supportDb.getDbPath(getRecipesSupportDbKey()) ?? null },
+        ],
+      }),
+      // Support tickets: users' own (/support), site admins' (/admin/support)
+      // and the daily reminder/auto-close job's target.
+      createSupportRouter({
+        dbKey: getRecipesSupportDbKey(),
+        rateLimitStore: createSqliteStore({ path: getRecipesRateLimitDbPath(), name: "support-writes" }),
+        notifier: recipesSupportNotifier(getEmailClient),
       }),
       createJobsRouter({ dbKey: getRecipesJobsDbKey() }),
       createCronRouter({

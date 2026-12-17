@@ -1,6 +1,8 @@
 import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
 import { configureApiSubdomain } from "@saflib/sdk";
+// App-wide context for tickets filed from the Help dialog.
+import "@sderickson/recipes-clients-common/clients/support";
 import { isDemoMode, vuetifyConfig } from "@sderickson/recipes-clients-common";
 import "@sderickson/recipes-clients-common/style-imports";
 import Spa from "./AppSpa.vue";

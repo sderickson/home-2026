@@ -1,3 +1,4 @@
+import { support_vue_strings } from "@saflib/support-vue/strings";
 import { recipes_common_strings } from "@sderickson/recipes-clients-common/strings";
 
 // BEGIN WORKFLOW AREA string-imports FOR vue/add-view sdk/add-component
@@ -29,8 +30,11 @@ import { share_recipes } from "./pages/share/recipes/Recipes.strings.ts";
 import { share_recipes_error } from "./pages/share/recipes/RecipesError.strings.ts";
 // END WORKFLOW AREA
 
+/** Every string the app SPA shows, its own and its libraries', for i18n. */
 export const app_strings = {
   ...recipes_common_strings,
+  // The Help dialog's and support pages' copy.
+  ...support_vue_strings,
   // BEGIN WORKFLOW AREA string-object FOR vue/add-view sdk/add-component
   collections_detail,
   archived_recipes_section,

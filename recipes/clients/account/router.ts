@@ -7,6 +7,8 @@ import { createRouter, createWebHistory, type RouterHistory } from "vue-router";
 import { accountLinks } from "@sderickson/recipes-links";
 import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 import { scrollBehavior } from "@saflib/vue/lib/scroll-behavior";
+import SupportTicketsAsync from "@saflib/support-vue/pages/SupportTicketsAsync.vue";
+import SupportTicketAsync from "@saflib/support-vue/pages/SupportTicketAsync.vue";
 
 // BEGIN SORTED WORKFLOW AREA page-imports FOR vue/add-view
 import HomeAsync from "./pages/home/HomeAsync.vue";
@@ -29,6 +31,9 @@ export const createAccountRouter = (options?: { history?: RouterHistory }) => {
     //   component: AccountProfilePageAsync,
     // },
     // END WORKFLOW AREA
+    // The user's support tickets (filed from the Help dialog).
+    { path: accountLinks.support!.path, component: SupportTicketsAsync },
+    { path: accountLinks.supportTicket!.path, component: SupportTicketAsync },
     { path: "/:pathMatch(.*)*", component: PageNotFound },
   ];
   return createRouter({

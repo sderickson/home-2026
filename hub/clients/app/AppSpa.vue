@@ -8,7 +8,7 @@ const loggedIn = computed(() => !!sessionQuery.data.value?.identity);
 </script>
 
 <template>
-  <HubLayout :logged-in="loggedIn">
+  <HubLayout :logged-in="loggedIn" show-support>
     <router-view />
   </HubLayout>
 </template>

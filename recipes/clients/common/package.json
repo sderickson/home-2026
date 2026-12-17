@@ -16,7 +16,8 @@
     "./i18n": "./i18n.ts",
     "./fixtures": "./fixtures/index.ts",
     "./playwright.config": "./playwright.config.ts",
-    "./seed": "./seed/index.ts"
+    "./seed": "./seed/index.ts",
+    "./clients/support": "./clients/support.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -31,6 +32,7 @@
     "@saflib/ory-kratos-sdk": "*",
     "@saflib/ory-kratos-spa": "*",
     "@saflib/sdk": "*",
+    "@saflib/support-vue": "*",
     "@saflib/vendors-sentry-client": "*",
     "@saflib/vue": "*",
     "@sderickson/hub-links": "*",
