@@ -4,6 +4,12 @@
   ],
   "references": [
     {
+      "path": "../../../notebook/clients/links"
+    },
+    {
+      "path": "../../../recipes/clients/links"
+    },
+    {
       "path": "../../../recipes/service/sdk"
     },
     {
