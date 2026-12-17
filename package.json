@@ -10,7 +10,10 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
-    "typecheck": "vue-tsc -b"
+    "typecheck": "NODE_OPTIONS='--max-old-space-size=8192' vue-tsc -b",
+    "verify": "saf-verify",
+    "publish": "saf-dev-site review publish --url http://localhost:3299 --submodule saflib",
+    "land": "saf-dev-site review land --url http://localhost:3299 --submodule saflib --check 'npm run verify'"
   },
   "author": "Scott Erickson <sderickson@gmail.com>",
   "workspaces": [
@@ -22,7 +25,7 @@
     "saflib/**"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "devDependencies": {
     "@saflib/monorepo": "*",
@@ -31,8 +34,8 @@
   "overrides": {
     "vue-router": "^5.0.0",
     "vuetify": "^4.1.6",
-    "vite": "8.1.7",
-    "rolldown": "~1.1.7",
+    "vite": "8.3.6",
+    "rolldown": "~1.2.16",
     "better-sqlite3": "12.11.1",
     "vue": "3.5.45",
     "@vue/compiler-core": "3.5.45",
@@ -44,16 +47,16 @@
     "@vue/runtime-dom": "3.5.45",
     "@vue/server-renderer": "3.5.45",
     "@vue/shared": "3.5.45",
-    "@types/node": "^24.3.0",
+    "@types/node": "^26.0.0",
     "typescript": "~6.0.0",
-    "msw": "2.12.7",
+    "msw": "2.15.0",
     "drizzle-kit": "^0.31.10",
+    "eslint": "10.16.0",
     "@tanstack/vue-query": "5.85.9",
     "@vitejs/plugin-vue": "6.0.10",
     "editorconfig": {
       "commander": "^15.0.0"
-    },
-    "eslint": "10.11.0"
+    }
   },
   "safImports": {
     "boundaries": {
@@ -63,5 +66,15 @@
         "dir:notebook/**"
       ]
     }
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "@parcel/watcher": false,
+    "core-js": false,
+    "esbuild": false,
+    "fsevents": false,
+    "msw": false,
+    "protobufjs": false,
+    "vue-demi": false
   }
 }
