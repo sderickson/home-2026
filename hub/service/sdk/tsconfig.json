@@ -4,6 +4,9 @@
   ],
   "references": [
     {
+      "path": "../../../saflib/links"
+    },
+    {
       "path": "../../../saflib/monorepo"
     },
     {

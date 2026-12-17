@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@saflib/links": "*",
+    "@saflib/ory-kratos-sdk": "*",
     "@saflib/sdk": "*",
     "@saflib/support-vue": "*",
     "@saflib/vue": "*",

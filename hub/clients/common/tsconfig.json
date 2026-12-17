@@ -28,6 +28,9 @@
       "path": "../../../saflib/vue"
     },
     {
+      "path": "../../service/sdk"
+    },
+    {
       "path": "../../service/spec"
     }
   ],

@@ -22,11 +22,12 @@
     "@saflib/vitest": "*"
   },
   "dependencies": {
+    "@saflib/links": "*",
     "@saflib/monorepo": "*",
     "@saflib/sdk": "*",
-    "@sderickson/hub-spec": "*",
     "@saflib/vite": "*",
-    "@saflib/vue": "*"
+    "@saflib/vue": "*",
+    "@sderickson/hub-spec": "*"
   },
   "msw": {
     "workerDirectory": [

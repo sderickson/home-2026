@@ -13,6 +13,9 @@
       "path": "../../../saflib/links"
     },
     {
+      "path": "../../../saflib/ory-kratos/ory-kratos-sdk"
+    },
+    {
       "path": "../../../saflib/sdk"
     },
     {

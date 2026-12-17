@@ -5,6 +5,9 @@
       "path": "../../../saflib/env"
     },
     {
+      "path": "../../../saflib/express"
+    },
+    {
       "path": "../../../saflib/monorepo"
     },
     {

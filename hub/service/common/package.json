@@ -13,9 +13,11 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@saflib/drizzle": "*",
     "@saflib/email-service": "*",
     "@saflib/monorepo": "*",
     "@saflib/node": "*",
-    "@saflib/vendors-brevo": "*"
+    "@saflib/vendors-brevo": "*",
+    "@sderickson/hub-db": "*"
   }
 }
