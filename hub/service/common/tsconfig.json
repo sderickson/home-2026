@@ -2,10 +2,16 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
+      "path": "../../../saflib/email/email-service"
+    },
+    {
       "path": "../../../saflib/monorepo"
     },
     {
       "path": "../../../saflib/node"
+    },
+    {
+      "path": "../../../saflib/vendors/brevo"
     }
   ],
   "exclude": [

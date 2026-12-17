@@ -12,10 +12,23 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@saflib/analytics-http": "*",
+    "@saflib/email-service": "*",
+    "@saflib/env": "*",
+    "@saflib/errors-http": "*",
     "@saflib/express": "*",
+    "@saflib/links": "*",
     "@saflib/monorepo": "*",
+    "@saflib/node-log-http": "*",
+    "@saflib/node-metrics-http": "*",
     "@saflib/ops-http": "*",
+    "@saflib/ory-kratos-http": "*",
+    "@saflib/rate-limit": "*",
+    "@saflib/support-db": "*",
+    "@saflib/support-http": "*",
+    "@saflib/vendors-brevo": "*",
     "@sderickson/hub-db": "*",
+    "@sderickson/hub-links": "*",
     "@sderickson/hub-ops": "*",
     "@sderickson/hub-service-common": "*",
     "@sderickson/hub-spec": "*"

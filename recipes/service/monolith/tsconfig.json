@@ -20,16 +20,19 @@
       "path": "../../../saflib/ory-kratos/ory-kratos-http"
     },
     {
+      "path": "../../../saflib/vendors/infisical"
+    },
+    {
       "path": "../../../saflib/vendors/sentry-node"
     },
     {
       "path": "../common"
     },
     {
-      "path": "../recipes-service"
+      "path": "../ops"
     },
     {
-      "path": "../ops"
+      "path": "../recipes-service"
     }
   ],
   "exclude": [

@@ -2,10 +2,19 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
+      "path": "../../../saflib/analytics/analytics-http"
+    },
+    {
+      "path": "../../../saflib/cron/cron-db"
+    },
+    {
       "path": "../../../saflib/cron/cron-http"
     },
     {
       "path": "../../../saflib/drizzle"
+    },
+    {
+      "path": "../../../saflib/email/email-service"
     },
     {
       "path": "../../../saflib/env"
@@ -17,7 +26,13 @@
       "path": "../../../saflib/express"
     },
     {
+      "path": "../../../saflib/jobs/jobs-db"
+    },
+    {
       "path": "../../../saflib/jobs/jobs-http"
+    },
+    {
+      "path": "../../../saflib/links"
     },
     {
       "path": "../../../saflib/monorepo"
@@ -30,6 +45,24 @@
     },
     {
       "path": "../../../saflib/ops/ops-http"
+    },
+    {
+      "path": "../../../saflib/ory-kratos/ory-kratos-http"
+    },
+    {
+      "path": "../../../saflib/rate-limit"
+    },
+    {
+      "path": "../../../saflib/support/support-db"
+    },
+    {
+      "path": "../../../saflib/support/support-http"
+    },
+    {
+      "path": "../../../saflib/vendors/brevo"
+    },
+    {
+      "path": "../../clients/links"
     },
     {
       "path": "../common"
@@ -45,6 +78,9 @@
     },
     {
       "path": "../ops"
+    },
+    {
+      "path": "../spec"
     }
   ],
   "exclude": [

@@ -64,6 +64,12 @@
               :title="link.name"
               :href="toHref(link, link.options)"
             />
+            <v-list-item
+              v-if="supportShown"
+              :title="recipes_layout.nav_help"
+              data-test="nav-help"
+              @click="supportOpen = true"
+            />
           </v-list>
         </v-menu>
       </template>
@@ -93,6 +99,15 @@
         >
           {{ link.name }}
         </v-btn>
+        <v-btn
+          v-if="supportShown"
+          variant="text"
+          color="muted"
+          data-test="nav-help"
+          @click="supportOpen = true"
+        >
+          {{ recipes_layout.nav_help }}
+        </v-btn>
       </nav>
 
       <template #append>
@@ -119,6 +134,15 @@
         :title="link.name"
         class="text-uppercase text-center py-4"
         :href="toHref(link, link.options)"
+      />
+      <v-list-item
+        v-if="supportShown"
+        :title="recipes_layout.nav_help"
+        class="text-uppercase text-center py-4"
+        @click="
+          supportOpen = true;
+          drawer = false;
+        "
       />
     </v-navigation-drawer>
 
@@ -154,6 +178,12 @@
         <slot />
       </v-container>
     </v-main>
+
+    <SupportDialog
+      v-if="supportShown"
+      v-model="supportOpen"
+      :ticket-href="supportTicketHref"
+    />
   </v-app>
 </template>
 
@@ -161,7 +191,10 @@
 import { computed, onMounted, ref } from "vue";
 import { recipes_layout } from "./RecipesLayout.strings.ts";
 import { type Link, linkToHrefWithHost, type LinkOptions } from "@saflib/links";
+import SupportDialog from "@saflib/support-vue/components/SupportDialog.vue";
+import { useSupportDialog } from "@saflib/support-vue/composables/support-dialog";
 import {
+  accountLinks,
   adminLinks,
   appLinks,
   authLinks,
@@ -185,7 +218,18 @@ const props = defineProps<{
   breadcrumbBar?: boolean;
   /** Skip app bars and nav drawer chrome (e.g. public share page). */
   bare?: boolean;
+  /**
+   * Show "Help" when logged in: the support dialog, which files a ticket with
+   * the page's context. The SPA registers `support_vue_strings`.
+   */
+  showSupport?: boolean;
 }>();
+
+// Shared, so pages can open it too (useSupportDialog().open()).
+const { isOpen: supportOpen } = useSupportDialog();
+const supportShown = computed(() => !!props.showSupport && !!props.loggedIn);
+const supportTicketHref = (id: string) =>
+  linkToHrefWithHost(accountLinks.supportTicket!, { params: { id } });
 
 const pageCrumbs = useCurrentBreadcrumbs();
 const crumbs = computed<Breadcrumb[]>(() => [

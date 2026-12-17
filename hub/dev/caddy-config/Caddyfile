@@ -27,7 +27,7 @@ http://admin.docker.localhost {
 
 http://hub.docker.localhost {
 	import cors docker.localhost
-	@public_monolith path /health /ops/*
+	@public_monolith path /health /ops/* /csp-violations /errors/record /product-events /dev/logs /dev/logs/stream
 	handle @public_monolith {
 		reverse_proxy monolith:3001 {
 			import reverse_proxy_common

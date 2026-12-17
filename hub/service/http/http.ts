@@ -1,60 +1,96 @@
-import { createErrorMiddleware, createGlobalMiddleware } from "@saflib/express";
-import express from "express";
+import { createProductHttpApp } from "@saflib/express";
+import { isDevelopmentDeployment } from "@saflib/env";
+import { createEmailsRouter } from "@saflib/email-service";
+import { resolveEmailServiceFromEnv } from "@saflib/vendors-brevo";
+import { createDevErrorsRouter, createErrorsRouter } from "@saflib/errors-http";
+import { createDevLogsRouter } from "@saflib/node-log-http";
+import { createMetricsRouter } from "@saflib/node-metrics-http";
+import { createKratosAdminRouter } from "@saflib/ory-kratos-http";
+import { kratosCheck, probeCheck } from "@saflib/ops-http";
 import { hubDb } from "@sderickson/hub-db";
 import { hubDbManager } from "@sderickson/hub-db/instances";
-import { createHubOpsRouter } from "@sderickson/hub-ops";
-import { kratosCheck, probeCheck } from "@saflib/ops-http";
+import { createHubOpsRouter, getHubRateLimitDbPath, isOpsApiRequest } from "@sderickson/hub-ops";
+import { createSqliteStore } from "@saflib/rate-limit";
+import { createProductEventsRouter, productEventNames } from "@saflib/analytics-http";
+import { jsonSpec } from "@sderickson/hub-spec";
+import { supportDb } from "@saflib/support-db";
+import { createSupportRouter } from "@saflib/support-http/router";
+import { opsSupportSource } from "@saflib/support-http/lib/ops-support-source";
+import { supportDigestTile } from "@saflib/support-http/lib/digest-tile";
+import { getHubSupportDbKey } from "@sderickson/hub-db/support-db";
+import { getEmailClient } from "@sderickson/hub-service-common";
+import { hubSupportNotifier } from "./support.ts";
 import {
   hubServiceStorage,
+  makeContext,
   type HubServiceContextOptions,
 } from "@sderickson/hub-service-common";
 
-// BEGIN SORTED WORKFLOW AREA router-imports FOR express/add-handler
-
-// END WORKFLOW AREA
-
 /**
- * Creates the HTTP server for the hub service.
+ * Creates the HTTP server for the hub service: `createProductHttpApp` with
+ * hub's context, error reporting (and dev observability) before the auth
+ * gate, and the platform routers (ops, support, site-admin identities) after
+ * it. Hub has no feature routers of its own.
  */
 export function createHubHttpApp(options: HubServiceContextOptions) {
-  let dbKey = options.hubDbKey;
-  if (!dbKey) {
-    dbKey = hubDb.connect();
-  }
+  const context = makeContext({ hubDbKey: options.hubDbKey ?? hubDb.connect() });
 
-  const app = express();
-  app.use(
-    createGlobalMiddleware({
-      disableCors: true,
-    }),
-  );
-  app.set("trust proxy", 1);
-
-  const context = { hubDbKey: dbKey };
-  app.use((_req, _res, next) => {
-    hubServiceStorage.run(context, () => {
-      next();
-    });
+  return createProductHttpApp({
+    globalMiddleware: { disableCors: true },
+    runInContext: (next) => hubServiceStorage.run(context, next),
+    publicRouters: [
+      // Always-on error chrome (CSP ingest + admin test-error).
+      createErrorsRouter(),
+      // Browser product events: only names declared in the spec's ProductEvent.
+      createProductEventsRouter({
+        allowedEvents: productEventNames(jsonSpec),
+        rateLimitDbPath: getHubRateLimitDbPath(),
+      }),
+      // Development-only observability routes (DEPLOYMENT_NAME=development).
+      ...(isDevelopmentDeployment()
+        ? [
+            createDevErrorsRouter(),
+            createDevLogsRouter(),
+            // Sent emails, for admin's Emails page.
+            createEmailsRouter({ emailService: resolveEmailServiceFromEnv() }),
+            createMetricsRouter(),
+          ]
+        : []),
+    ],
+    // Every other hub route needs a session.
+    isPublicRoute: () => false,
+    // The ops API (/ops/*) checks its own security: an ops token, or a site
+    // admin's session.
+    deferAuth: isOpsApiRequest,
+    mounts: [],
+    platformRouters: [
+      createHubOpsRouter({
+        healthChecks: [
+          probeCheck("hub-db", async () => {
+            hubDbManager.get(context.hubDbKey)!.$client.prepare("select 1").get();
+          }),
+          kratosCheck(),
+        ],
+        // Overview tiles beyond the ops API's own.
+        digestTiles: [supportDigestTile({ getDbKey: getHubSupportDbKey })],
+        // Support tickets for agents: read, note, draft (GET/POST /ops/support/*),
+        // and marked deployed by commits' Support-Ticket: trailers.
+        support: opsSupportSource({ getDbKey: getHubSupportDbKey }),
+        // Kratos's database is hub's (the identity owner), so hub backs it up.
+        backupDatabases: [
+          { name: "main", path: () => hubDb.getDbPath(context.hubDbKey) ?? null },
+          { name: "support", path: () => supportDb.getDbPath(getHubSupportDbKey()) ?? null },
+        ],
+      }),
+      // Support tickets: users' own (/support), site admins' (/admin/support)
+      // and the daily reminder/auto-close job's target.
+      createSupportRouter({
+        dbKey: getHubSupportDbKey(),
+        rateLimitStore: createSqliteStore({ path: getHubRateLimitDbPath(), name: "support-writes" }),
+        notifier: hubSupportNotifier(getEmailClient),
+      }),
+      // Site-admin identity routes (UserRef lookups, Users page).
+      createKratosAdminRouter(),
+    ],
   });
-
-  // BEGIN WORKFLOW AREA app-use-routes FOR express/add-handler
-
-  // END WORKFLOW AREA
-
-  // Ops API (/ops/*, by ops token) and token admin (/admin/ops-tokens).
-  // The hub has no global session gate, so nothing needs deferring.
-  app.use(
-    createHubOpsRouter({
-      healthChecks: [
-        probeCheck("hub-db", async () => {
-          hubDbManager.get(dbKey)!.$client.prepare("select 1").get();
-        }),
-        kratosCheck(),
-      ],
-    }),
-  );
-
-  app.use(createErrorMiddleware());
-
-  return app;
 }

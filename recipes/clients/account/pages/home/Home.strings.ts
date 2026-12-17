@@ -3,4 +3,5 @@ export const home_page = {
   subtitle: "Manage your account settings.",
   link_profile: "Profile",
   link_password: "Password",
+  link_support: "Support",
 };

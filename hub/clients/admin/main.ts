@@ -1,24 +1,22 @@
-import { createVueApp } from "@saflib/vue/lib/app";
-import { setClientName } from "@saflib/links";
-import { configureOpsSdk } from "@saflib/ops-sdk/config/api-host";
+import { createSpaMain } from "@saflib/vue/lib/spa-bootstrap";
 import { HubAsyncPageError, vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AdminSpa.vue";
 import "vuetify/styles";
 import { createAdminRouter } from "./router.ts";
 import { admin_strings } from "./strings.ts";
 
-export const main = () => {
-  setClientName("admin");
-  // The hub's API is served at hub.<domain>, not api.<domain>.
-  configureOpsSdk({ apiSubdomain: "hub" });
-  const router = createAdminRouter();
-  createVueApp(Spa, {
-    router,
-    vuetifyConfig,
-    // MFA-gated pages (ops tokens) link to step-up or MFA setup.
-    asyncPageError: HubAsyncPageError,
-    i18nMessages: {
-      ...admin_strings,
-    },
-  });
-};
+/**
+ * Starts the SPA: client name, the API host every library SDK calls, and
+ * browser product events sent to that API (see createSpaMain).
+ */
+export const main = createSpaMain({
+  clientName: "admin",
+  // Library SDKs (ops, users, jobs, ...) call hub's API (hub.<domain>).
+  apiSubdomain: "hub",
+  spa: Spa,
+  createRouter: createAdminRouter,
+  strings: admin_strings,
+  vuetifyConfig,
+  // MFA-gated pages (ops tokens) link to step-up or MFA setup.
+  asyncPageError: HubAsyncPageError,
+});

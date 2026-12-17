@@ -3,6 +3,9 @@
   "references": [
     {
       "path": "../../../saflib/drizzle"
+    },
+    {
+      "path": "../../../saflib/support/support-db"
     }
   ],
   "exclude": [

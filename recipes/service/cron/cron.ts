@@ -9,6 +9,23 @@ import {
 // END WORKFLOW AREA
 
 export const recipesCronJobs: JobsMap = {
+  // The app's daily backups (Status: Backups). Disabled until an admin turns it on.
+  backups: {
+    schedule: "0 3 * * *",
+    enqueue: {
+      operationId: "runOpsBackupsMaintenance",
+      request: { body: {} },
+    },
+  },
+  // Support tickets waiting on the user: a reminder after a week, closed a
+  // week after that. Disabled until an admin turns it on.
+  supportAutoClose: {
+    schedule: "0 15 * * *",
+    enqueue: {
+      operationId: "runSupportAutoCloseMaintenance",
+      request: { body: {} },
+    },
+  },
   // BEGIN WORKFLOW AREA job-map FOR cron/add-job
   // END WORKFLOW AREA
 };

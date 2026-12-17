@@ -23,6 +23,9 @@
       "path": "../../../saflib/vendors/infisical"
     },
     {
+      "path": "../../../saflib/vendors/posthog"
+    },
+    {
       "path": "../common"
     },
     {

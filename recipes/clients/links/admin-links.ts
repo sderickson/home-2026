@@ -19,10 +19,6 @@ export const adminLinks: LinkMap = {
     subdomain,
     path: "/jobs",
   },
-  metrics: {
-    subdomain,
-    path: "/metrics",
-  },
   opsIssues: {
     subdomain,
     path: "/ops-issues",
@@ -46,6 +42,50 @@ export const adminLinks: LinkMap = {
   opsTokens: {
     subdomain,
     path: "/ops-tokens",
+  },
+  support: {
+    subdomain,
+    path: "/support",
+  },
+  supportTicket: {
+    subdomain,
+    path: "/support/:id",
+  },
+  emails: {
+    subdomain,
+    path: "/emails",
+  },
+  diagnostics: {
+    subdomain,
+    path: "/diagnostics",
+  },
+  statusHealth: {
+    subdomain,
+    path: "/status",
+  },
+  statusBuild: {
+    subdomain,
+    path: "/status/build",
+  },
+  scans: {
+    subdomain,
+    path: "/scans",
+  },
+  opsMetricsProcess: {
+    subdomain,
+    path: "/ops-metrics/process",
+  },
+  analytics: {
+    subdomain,
+    path: "/analytics",
+  },
+  backups: {
+    subdomain,
+    path: "/backups",
+  },
+  analyticsTrends: {
+    subdomain,
+    path: "/analytics/trends",
   },
   // BEGIN WORKFLOW AREA page-links FOR vue/add-view
   // END WORKFLOW AREA

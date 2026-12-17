@@ -4,7 +4,7 @@
     <p>{{ t(strings.description) }}</p>
 
     <!-- What the daily check sees: health, alerts, issues, traffic, graphs. -->
-    <OpsOverview class="mt-4" :links="opsLinks" />
+    <OpsOverview class="mt-4" :links="opsLinks" :repos="repos" />
 
     <div class="mt-4 text-body-2">
       <p class="text-medium-emphasis mb-1">{{ t(strings.gitHashesHeading) }}</p>
@@ -98,6 +98,7 @@
 </template>
 
 <script setup lang="ts">
+import { adminRepos as repos } from "../../repos.ts";
 import OpsOverview from "@saflib/ops-vue/components/OpsOverview.vue";
 import { adminLinks } from "@sderickson/recipes-links";
 import { getGitHashes } from "@saflib/vue/lib/git-hash";
@@ -134,12 +135,19 @@ const {
 
 /** Where each Overview tile and attention item leads. */
 const opsLinks = {
+  health: adminLinks.statusHealth.path,
+  backups: adminLinks.backups.path,
   issues: adminLinks.opsIssues.path,
   alerts: adminLinks.opsAlerts.path,
   heartbeat: adminLinks.opsAlerts.path,
   logs: `${adminLinks.opsLogs.path}?level=warn`,
   metrics: adminLinks.opsMetrics.path,
   dependencies: adminLinks.opsDependencies.path,
+  "security-scans": adminLinks.scans.path,
+  jobs: `${adminLinks.jobs.path}?status=dead`,
+  cron: adminLinks.cronJobs.path,
+  support: adminLinks.support.path,
+  diagnostics: adminLinks.diagnostics.path,
 };
 
 const git_hashes = getGitHashes();

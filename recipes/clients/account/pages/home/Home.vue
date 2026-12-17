@@ -8,6 +8,9 @@
     <v-btn v-bind="passwordLinkProps" variant="outlined">
       {{ t(strings.link_password) }}
     </v-btn>
+    <v-btn v-bind="supportLinkProps" variant="outlined" class="ml-2">
+      {{ t(strings.link_support) }}
+    </v-btn>
   </v-container>
 </template>
 
@@ -17,6 +20,8 @@ import { useHomeLoader } from "./Home.loader.ts";
 import { useReverseT } from "@sderickson/recipes-account-spa/i18n";
 import { linkToProps } from "@saflib/links";
 import { accountLinks } from "@sderickson/recipes-links";
+// Profile and password are hub's (the identity owner's) account pages.
+import { accountLinks as hubAccountLinks } from "@sderickson/hub-links";
 
 const { t } = useReverseT();
 const { sessionQuery } = useHomeLoader();
@@ -25,6 +30,7 @@ if (!sessionQuery.data.value?.identity) {
   throw new Error("Failed to load session");
 }
 
-const profileLinkProps = linkToProps(accountLinks.profile);
-const passwordLinkProps = linkToProps(accountLinks.password);
+const profileLinkProps = linkToProps(hubAccountLinks.profile!);
+const passwordLinkProps = linkToProps(hubAccountLinks.password!);
+const supportLinkProps = linkToProps(accountLinks.support!);
 </script>

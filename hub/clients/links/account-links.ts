@@ -50,6 +50,16 @@ export const accountLinks: LinkMap = {
     path: "/new-verification",
     params: ["return_to"],
   },
+  /** The user's support tickets, and a way to open one. */
+  support: {
+    subdomain,
+    path: "/support",
+  },
+  /** One of the user's support tickets (`:id`); support emails link here. */
+  supportTicket: {
+    subdomain,
+    path: "/support/:id",
+  },
   // BEGIN WORKFLOW AREA page-links FOR vue/add-view
   // END WORKFLOW AREA
 };

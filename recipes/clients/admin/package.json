@@ -20,10 +20,17 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@saflib/cron-vue": "*",
+    "@saflib/email-vue": "*",
+    "@saflib/errors-vue": "*",
+    "@saflib/jobs-vue": "*",
     "@saflib/links": "*",
     "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",
+    "@saflib/ory-kratos-vue": "*",
+    "@saflib/sdk": "*",
+    "@saflib/support-vue": "*",
     "@saflib/vue": "*",
     "@sderickson/recipes-clients-common": "*",
     "@sderickson/recipes-links": "*",

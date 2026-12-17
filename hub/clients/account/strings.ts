@@ -1,3 +1,4 @@
+import { support_vue_strings } from "@saflib/support-vue/strings";
 import { hub_common_strings } from "../common/strings.ts";
 import { auth_strings as kratos_auth_strings } from "@saflib/ory-kratos-spa/strings";
 import { home } from "./pages/home/Home.strings.ts";
@@ -7,8 +8,11 @@ import { account_settings_section } from "./pages/account-settings/AccountSettin
 // BEGIN SORTED WORKFLOW AREA string-imports FOR vue/add-view sdk/add-component
 // END WORKFLOW AREA
 
+/** Every string the account SPA shows, its own and its libraries', for i18n. */
 export const account_strings = {
   ...hub_common_strings,
+  // The Help dialog's and support pages' copy.
+  ...support_vue_strings,
   ...kratos_auth_strings,
   home,
   home_nav_list,

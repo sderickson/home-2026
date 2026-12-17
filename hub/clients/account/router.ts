@@ -9,6 +9,8 @@ import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 import HomeAsync from "./pages/home/HomeAsync.vue";
 import AccountSettingsSection from "./pages/account-settings/AccountSettingsSection.vue";
 import { settingsSectionForFlow } from "./pages/account-settings/settings-flow-return.ts";
+import SupportTicketsAsync from "@saflib/support-vue/pages/SupportTicketsAsync.vue";
+import SupportTicketAsync from "@saflib/support-vue/pages/SupportTicketAsync.vue";
 
 // BEGIN SORTED WORKFLOW AREA page-imports FOR vue/add-view
 // END WORKFLOW AREA
@@ -54,6 +56,14 @@ export const createAccountRouter = (options?: {
           path: accountPathSegment(accountLinks.sessions.path),
           component: AccountSettingsSection,
           props: { section: "sessions" },
+        },
+        {
+          path: accountPathSegment(accountLinks.support!.path),
+          component: SupportTicketsAsync,
+        },
+        {
+          path: accountPathSegment(accountLinks.supportTicket!.path),
+          component: SupportTicketAsync,
         },
       ],
     },

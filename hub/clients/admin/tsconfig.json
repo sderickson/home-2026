@@ -13,6 +13,12 @@
       "path": "../../../recipes/service/sdk"
     },
     {
+      "path": "../../../saflib/email/email-vue"
+    },
+    {
+      "path": "../../../saflib/errors/errors-vue"
+    },
+    {
       "path": "../../../saflib/links"
     },
     {
@@ -23,6 +29,15 @@
     },
     {
       "path": "../../../saflib/ory-kratos/ory-kratos-sdk"
+    },
+    {
+      "path": "../../../saflib/ory-kratos/ory-kratos-vue"
+    },
+    {
+      "path": "../../../saflib/sdk"
+    },
+    {
+      "path": "../../../saflib/support/support-vue"
     },
     {
       "path": "../../../saflib/vue"

@@ -27,6 +27,7 @@ const loginHref = computed(() => {
   <HubLayout
     :logged-in="loggedIn"
     disable-container
+    show-support
   >
     <div v-if="isPending" class="text-center py-12">
       <v-progress-circular indeterminate />

@@ -61,7 +61,10 @@
 	handle @platform_ingest {
 		respond 404
 	}
-	@public_monolith path /health /ops/*
+	# /ops/* checks its own security (an ops token, or a site admin's session
+	# looked up from the Kratos cookie); browsers report errors and product
+	# events signed in or not.
+	@public_monolith path /health /ops/* /csp-violations /errors/record /product-events
 	handle @public_monolith {
 		reverse_proxy hub-monolith-{$SAF_COLOR}:3001 {
 			import reverse_proxy_common

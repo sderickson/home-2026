@@ -7,6 +7,9 @@
       "path": "../../../saflib/links"
     },
     {
+      "path": "../../../saflib/ops/ops-vue"
+    },
+    {
       "path": "../../../saflib/ory-kratos/ory-kratos-sdk"
     },
     {
@@ -16,6 +19,9 @@
       "path": "../../../saflib/sdk"
     },
     {
+      "path": "../../../saflib/support/support-vue"
+    },
+    {
       "path": "../../../saflib/vendors/sentry-client"
     },
     {
@@ -23,9 +29,6 @@
     },
     {
       "path": "../../service/spec"
-    },
-    {
-      "path": "../../../saflib/ops/ops-vue"
     }
   ],
   "exclude": [

@@ -12,6 +12,7 @@
     "@saflib/ory-kratos-http": "*",
     "@saflib/vendors-brevo": "*",
     "@saflib/vendors-infisical": "*",
+    "@saflib/vendors-posthog": "*",
     "@saflib/vendors-sentry-node": "*",
     "@sderickson/hub-db": "*",
     "@sderickson/hub-http": "*",

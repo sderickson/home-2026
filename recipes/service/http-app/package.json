@@ -14,21 +14,33 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "@saflib/analytics-http": "*",
+    "@saflib/cron-db": "*",
     "@saflib/cron-http": "*",
     "@saflib/drizzle": "*",
+    "@saflib/email-service": "*",
     "@saflib/env": "*",
     "@saflib/errors-http": "*",
     "@saflib/express": "*",
+    "@saflib/jobs-db": "*",
     "@saflib/jobs-http": "*",
+    "@saflib/links": "*",
     "@saflib/monorepo": "*",
     "@saflib/node-log-http": "*",
     "@saflib/node-metrics-http": "*",
     "@saflib/ops-http": "*",
+    "@saflib/ory-kratos-http": "*",
+    "@saflib/rate-limit": "*",
+    "@saflib/support-db": "*",
+    "@saflib/support-http": "*",
+    "@saflib/vendors-brevo": "*",
     "@sderickson/recipes-cron": "*",
     "@sderickson/recipes-db": "*",
     "@sderickson/recipes-jobs": "*",
+    "@sderickson/recipes-links": "*",
     "@sderickson/recipes-ops": "*",
-    "@sderickson/recipes-service-common": "*"
+    "@sderickson/recipes-service-common": "*",
+    "@sderickson/recipes-spec": "*"
   },
   "devDependencies": {
     "@saflib/vitest": "*"

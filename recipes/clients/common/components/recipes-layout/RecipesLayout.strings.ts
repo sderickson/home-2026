@@ -5,6 +5,7 @@ export const recipes_layout = {
   breadcrumb_root: "Recipes",
   back_to: "Back to",
   open_menu: "Open menu",
+  nav_help: "Help",
   demo_mode: "Demo",
   demo_dialog_title: "Demo mode",
   demo_banner_message:

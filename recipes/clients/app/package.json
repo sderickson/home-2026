@@ -25,6 +25,7 @@
     "@saflib/links": "*",
     "@saflib/ory-kratos-sdk": "*",
     "@saflib/sdk": "*",
+    "@saflib/support-vue": "*",
     "@saflib/vue": "*",
     "@sderickson/recipes-clients-common": "*",
     "@sderickson/recipes-links": "*",
