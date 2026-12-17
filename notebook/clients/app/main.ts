@@ -1,4 +1,4 @@
-import { createSpaMain } from "@saflib/vue";
+import { createSpaMain } from "@saflib/vue/lib/spa-bootstrap";
 import Spa from "./AppSpa.vue";
 import "@sderickson/notebook-clients-common/style-imports";
 import { vuetifyConfig } from "@sderickson/notebook-clients-common/vuetify-config";

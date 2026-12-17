@@ -44,7 +44,7 @@
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useDisplay } from "vuetify";
-import { ContentWidth } from "@saflib/vue/components";
+import ContentWidth from "@saflib/vue/components/ContentWidth.vue";
 import { useReverseT } from "@sderickson/hub-account-spa/i18n";
 import {
   buildAccountHomeNavItems,

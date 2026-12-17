@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory, type RouterHistory } from "vue-router";
 import { rootLinks } from "@sderickson/hub-links";
-import { PageNotFound } from "@saflib/vue/components";
+import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 
 // BEGIN SORTED WORKFLOW AREA page-imports FOR vue/add-view
 import HomeAsync from "./pages/home/HomeAsync.vue";

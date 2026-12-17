@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { AsyncPageError } from "@saflib/vue/components";
+import AsyncPageError from "@saflib/vue/components/AsyncPageError.vue";
 import { useReverseT } from "@sderickson/recipes-app-spa/i18n";
 import { home_page as strings } from "./Home.strings.ts";
 import {

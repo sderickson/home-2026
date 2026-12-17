@@ -1,4 +1,4 @@
-import { createVueApp } from "@saflib/vue";
+import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
 import { isDemoMode, vuetifyConfig } from "@sderickson/recipes-clients-common";
 import "@sderickson/recipes-clients-common/style-imports";

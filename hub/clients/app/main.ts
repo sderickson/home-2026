@@ -1,4 +1,4 @@
-import { createVueApp } from "@saflib/vue";
+import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
 import { vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AppSpa.vue";

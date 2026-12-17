@@ -106,7 +106,7 @@ import { useRoute } from "vue-router";
 import { useDisplay } from "vuetify";
 import { appLinks } from "@sderickson/recipes-links";
 import { constructPath, linkToHrefWithHost } from "@saflib/links";
-import { showInfo } from "@saflib/vue";
+import { showInfo } from "@saflib/vue/lib/snackbar";
 import { menus_detail as strings } from "./Detail.strings.ts";
 import { useDetailLoader } from "./Detail.loader.ts";
 import {

@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { AsyncPageError } from "@saflib/vue/components";
+import AsyncPageError from "@saflib/vue/components/AsyncPageError.vue";
 import { useReverseT } from "@sderickson/recipes-app-spa/i18n";
 import { isSharedRecipeNotFound } from "./Recipes.logic.ts";
 import { share_recipes_error as strings } from "./RecipesError.strings.ts";
