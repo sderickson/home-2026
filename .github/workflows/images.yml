@@ -1,0 +1,53 @@
+# Build each product's images and start its monolith once, with no
+# environment. Node resolves every static import before running any code, so
+# an undeclared dependency missing from the image fails here (as a module
+# error in the logs), not in a deploy. Rejecting the empty environment, or
+# running, is fine.
+name: Images
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  images:
+    name: images (${{ matrix.product }})
+    timeout-minutes: 30
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        product:
+          - hub
+          - recipes
+          - notebook
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+      - name: Install submodules
+        run: git submodule update --init
+      - name: Install dependencies
+        run: npm install
+      # GitHub Actions hangs on `npm exec saf-docker generate`, so run the script directly.
+      - name: Generate Docker
+        run: node --experimental-strip-types --disable-warning=ExperimentalWarning saflib/docker/bin/saf-docker/index.ts generate
+      - name: Build platform images
+        run: npm run build
+        working-directory: ./deploy
+      - name: Build ${{ matrix.product }} images
+        run: npm run build
+        working-directory: ./${{ matrix.product }}/deploy
+      - name: Start the monolith
+        run: |
+          image="sderickson-${{ matrix.product }}-monolith:latest"
+          cid=$(docker run -d "$image")
+          sleep 20
+          out=$(docker logs "$cid" 2>&1)
+          docker rm -f "$cid" > /dev/null
+          if grep -qE "ERR_MODULE_NOT_FOUND|ERR_PACKAGE_PATH_NOT_EXPORTED|does not provide an export named|SyntaxError" <<<"$out"; then
+            echo "$image failed to load its modules:"
+            echo "$out" | tail -40
+            exit 1
+          fi
+          echo "$image loaded every module."
