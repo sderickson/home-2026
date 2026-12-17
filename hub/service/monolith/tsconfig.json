@@ -2,9 +2,6 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
-      "path": "../ops"
-    },
-    {
       "path": "../../../saflib/env"
     },
     {
@@ -23,6 +20,9 @@
       "path": "../../../saflib/vendors/infisical"
     },
     {
+      "path": "../../../saflib/vendors/posthog"
+    },
+    {
       "path": "../../../saflib/vendors/sentry-node"
     },
     {
@@ -39,6 +39,9 @@
     },
     {
       "path": "../kratos-courier"
+    },
+    {
+      "path": "../ops"
     }
   ],
   "exclude": [

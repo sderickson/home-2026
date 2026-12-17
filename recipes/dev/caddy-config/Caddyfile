@@ -71,7 +71,7 @@ http://dev.docker.localhost {
 http://api.recipes.docker.localhost, http://api.docker.localhost {
 	import transport-security
 	import cors {$DOMAIN}
-	@public_monolith path /health /csp-violations /errors/record /product-events/record /dev/logs /dev/logs/stream /admin/metrics/snapshot /admin/product-events /admin/errors /recipes/*/shared /recipes/*/shared/files/*/blob /menus/*/shared
+	@public_monolith path /health /ops/* /csp-violations /errors/record /product-events /dev/logs /dev/logs/stream /admin/metrics/snapshot /admin/product-events /admin/errors /recipes/*/shared /recipes/*/shared/files/*/blob /menus/*/shared
 	handle @public_monolith {
 		reverse_proxy monolith:3002 {
 			import reverse_proxy_common
@@ -85,6 +85,13 @@ http://api.recipes.docker.localhost, http://api.docker.localhost {
 http://hub.docker.localhost {
 	import transport-security
 	import cors {$DOMAIN}
+	# Public paths skip forward_auth; /ops/* checks its own security.
+	@public_monolith path /health /ops/* /csp-violations /errors/record /product-events /dev/logs /dev/logs/stream
+	handle @public_monolith {
+		reverse_proxy hub-monolith:3001 {
+			import reverse_proxy_common
+		}
+	}
 	import kratos-api-proxy hub-monolith:3001
 }
 

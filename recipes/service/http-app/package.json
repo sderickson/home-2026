@@ -14,6 +14,7 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "@saflib/analytics-http": "*",
     "@saflib/cron-db": "*",
     "@saflib/cron-http": "*",
     "@saflib/drizzle": "*",
@@ -38,7 +39,8 @@
     "@sderickson/recipes-jobs": "*",
     "@sderickson/recipes-links": "*",
     "@sderickson/recipes-ops": "*",
-    "@sderickson/recipes-service-common": "*"
+    "@sderickson/recipes-service-common": "*",
+    "@sderickson/recipes-spec": "*"
   },
   "devDependencies": {
     "@saflib/vitest": "*"

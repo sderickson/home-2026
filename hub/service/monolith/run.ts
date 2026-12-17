@@ -12,6 +12,7 @@ import {
   getSecretStore,
 } from "@saflib/vendors-infisical";
 import { configureEmail } from "@saflib/vendors-brevo";
+import { configureAnalytics } from "@saflib/vendors-posthog";
 import {
   configureHubBackups,
   enableHubPersistentLogs,
@@ -42,6 +43,9 @@ await configureHubBackups(getSecretStore());
 const email = await configureEmail(getSecretStore());
 // For the support notifier (hub-http), which emails on ticket changes.
 setEmailClient(email);
+// Product events: PostHog when POSTHOG_PROJECT_API_KEY is set, else
+// in-memory. Either way each event is logged and counted.
+configureAnalytics();
 // Batched, rate-limited email to site admins for new alerts and errors.
 startHubOpsNotifier(email, "scotterickson.info alerts <noreply@scotterickson.info>");
 startOryKratosService({ callbacks: createCourierCallbacks(email) });

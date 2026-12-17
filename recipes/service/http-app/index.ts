@@ -13,6 +13,8 @@ import { recipesDbManager } from "@sderickson/recipes-db/instances";
 import { recipesDb } from "@sderickson/recipes-db";
 import { createRecipesOpsRouter, getRecipesRateLimitDbPath, isOpsApiRequest } from "@sderickson/recipes-ops";
 import { createSqliteStore } from "@saflib/rate-limit";
+import { createProductEventsRouter, productEventNames } from "@saflib/analytics-http";
+import { jsonSpec } from "@sderickson/recipes-spec";
 import { supportDb } from "@saflib/support-db";
 import { createSupportRouter } from "@saflib/support-http/router";
 import { opsSupportSource } from "@saflib/support-http/lib/ops-support-source";
@@ -73,6 +75,11 @@ export function buildRecipesHttpApp(
     publicRouters: [
       // Always-on error chrome (CSP ingest + admin test-error).
       createErrorsRouter(),
+      // Browser product events: only names declared in the spec's ProductEvent.
+      createProductEventsRouter({
+        allowedEvents: productEventNames(jsonSpec),
+        rateLimitDbPath: getRecipesRateLimitDbPath(),
+      }),
       // Development-only observability routes (DEPLOYMENT_NAME=development).
       ...(isDevelopmentDeployment()
         ? [

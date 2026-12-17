@@ -1,6 +1,4 @@
-import { createVueApp } from "@saflib/vue/lib/app";
-import { setClientName } from "@saflib/links";
-import { configureApiSubdomain } from "@saflib/sdk";
+import { createSpaMain } from "@saflib/vue/lib/spa-bootstrap";
 // App-wide context for tickets filed from the Help dialog.
 import "@sderickson/hub-clients-common/clients/support";
 import { vuetifyConfig } from "@sderickson/hub-clients-common";
@@ -9,16 +7,16 @@ import "vuetify/styles";
 import { createAppRouter } from "./router.ts";
 import { app_strings } from "./strings.ts";
 
-export const main = () => {
-  setClientName("app");
+/**
+ * Starts the SPA: client name, the API host every library SDK calls, and
+ * browser product events sent to that API (see createSpaMain).
+ */
+export const main = createSpaMain({
+  clientName: "app",
   // Library SDKs (ops, users, jobs, ...) call hub's API (hub.<domain>).
-  configureApiSubdomain("hub");
-  const router = createAppRouter();
-  createVueApp(Spa, {
-    router,
-    vuetifyConfig,
-    i18nMessages: {
-      ...app_strings,
-    },
-  });
-};
+  apiSubdomain: "hub",
+  spa: Spa,
+  createRouter: createAppRouter,
+  strings: app_strings,
+  vuetifyConfig,
+});

@@ -25,6 +25,7 @@
     "@saflib/node": "*",
     "@saflib/vendors-brevo": "*",
     "@saflib/vendors-infisical": "*",
+    "@saflib/vendors-posthog": "*",
     "@sderickson/recipes-cron": "*",
     "@sderickson/recipes-db": "*",
     "@sderickson/recipes-http": "*",

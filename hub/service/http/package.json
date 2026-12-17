@@ -12,6 +12,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@saflib/analytics-http": "*",
     "@saflib/email-service": "*",
     "@saflib/env": "*",
     "@saflib/errors-http": "*",

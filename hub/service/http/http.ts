@@ -11,6 +11,8 @@ import { hubDb } from "@sderickson/hub-db";
 import { hubDbManager } from "@sderickson/hub-db/instances";
 import { createHubOpsRouter, getHubRateLimitDbPath, isOpsApiRequest } from "@sderickson/hub-ops";
 import { createSqliteStore } from "@saflib/rate-limit";
+import { createProductEventsRouter, productEventNames } from "@saflib/analytics-http";
+import { jsonSpec } from "@sderickson/hub-spec";
 import { supportDb } from "@saflib/support-db";
 import { createSupportRouter } from "@saflib/support-http/router";
 import { opsSupportSource } from "@saflib/support-http/lib/ops-support-source";
@@ -39,6 +41,11 @@ export function createHubHttpApp(options: HubServiceContextOptions) {
     publicRouters: [
       // Always-on error chrome (CSP ingest + admin test-error).
       createErrorsRouter(),
+      // Browser product events: only names declared in the spec's ProductEvent.
+      createProductEventsRouter({
+        allowedEvents: productEventNames(jsonSpec),
+        rateLimitDbPath: getHubRateLimitDbPath(),
+      }),
       // Development-only observability routes (DEPLOYMENT_NAME=development).
       ...(isDevelopmentDeployment()
         ? [
