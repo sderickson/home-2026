@@ -1,0 +1,71 @@
+# Weekly security scans of the production server. `saf-ops run-scans` runs
+# each tool in Docker and reports every result to hub's and recipes' admin
+# (Scans), which alert through the notifier when a scan fails or stops
+# reporting. This file only schedules it: any machine with Node and Docker
+# can run the same commands.
+#
+# - deploy/security/scans.json: the server (nmap, testssl, the platform's images)
+#
+# Secrets: SAF_OPS_TOKEN_HUB and SAF_OPS_TOKEN_RECIPES, ops tokens with only
+# ops:report (each product's admin → Ops tokens). Each tool runs as its own
+# job, side by side; the tools' full reports are kept as artifacts.
+name: Security scans
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # Mondays 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: security-scans-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "nmap (server)", config: deploy/security/scans.json, only: nmap, out: platform-nmap }
+          - { name: "testssl", config: deploy/security/scans.json, only: testssl, out: platform-testssl }
+          - { name: "Trivy (platform images)", config: deploy/security/scans.json, only: trivy, out: platform-trivy }
+    env:
+      SAF_OPS_TOKEN_HUB: ${{ secrets.SAF_OPS_TOKEN_HUB }}
+      SAF_OPS_TOKEN_RECIPES: ${{ secrets.SAF_OPS_TOKEN_RECIPES }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+      - name: Install dependencies
+        run: npm install
+
+      # Trivy pulls the images with the runner's docker login.
+      - name: Log in to GHCR
+        if: ${{ matrix.only == 'trivy' }}
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Scan and report
+        run: npm exec saf-ops -- run-scans --config ${{ matrix.config }} --only ${{ matrix.only }} --out scan-reports --commit "${{ github.sha }}"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: security-scan-reports-${{ matrix.out }}
+          path: scan-reports/
+          retention-days: 90
+          if-no-files-found: ignore

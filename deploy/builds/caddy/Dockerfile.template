@@ -1,0 +1,16 @@
+# Edge reverse proxy (platform deploy). Holds no product files: products serve
+# their clients from their own web containers and register routes into
+# /etc/caddy/sites (see caddy/Caddyfile).
+
+# Stock Caddy: its release builds use a current Go toolchain, so there's no
+# need to recompile it.
+FROM caddy:2.11.9-alpine
+# A new week rebuilds this layer and the image, to pick up OS security fixes
+# published since (saf-docker passes the week).
+ARG SAF_OS_PATCH_WEEK
+RUN apk upgrade --no-cache && rm -rf /var/cache/apk/*
+
+COPY ./deploy/caddy/Caddyfile ./deploy/caddy/common.Caddyfile /etc/caddy/
+COPY ./deploy/caddy/evil /etc/caddy/evil
+
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

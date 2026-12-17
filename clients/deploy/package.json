@@ -3,11 +3,11 @@
   "saf": {
     "kind": "other"
   },
-  "description": "Blog and resume deploy: one static web container. Joins the platform's (hub/deploy) edge and registers its routes there.",
+  "description": "Blog and resume deploy: one static web container. Joins the platform's (deploy/) edge and registers its routes there.",
   "type": "module",
   "scripts": {
     "generate": "saf-docker generate",
-    "prod-local": "sh ../../hub/deploy/scripts/prod-local-claim-edge.sh clients-prod-local && . ./env.remote && export CONTAINER_REGISTRY && docker compose -f docker-compose.prod-local.yaml up --detach --remove-orphans && (cd ../../hub/deploy && saf-deploy register-sites --local) && saf-deploy register-sites --local && docker compose -f docker-compose.prod-local.yaml logs --follow --since 1m $(docker compose -f docker-compose.prod-local.yaml config --services | grep -v kratos-migrate)",
+    "prod-local": "sh ../../deploy/scripts/prod-local-claim-edge.sh clients-prod-local && . ./env.remote && export CONTAINER_REGISTRY && docker compose -f docker-compose.prod-local.yaml up --detach --remove-orphans && (cd ../../deploy && saf-deploy register-sites --local) && (cd ../../hub/deploy && saf-deploy register-sites --local) && saf-deploy register-sites --local && docker compose -f docker-compose.prod-local.yaml logs --follow --since 1m $(docker compose -f docker-compose.prod-local.yaml config --services | grep -v kratos-migrate)",
     "build": "saf-deploy build",
     "build:native": "saf-deploy build --platform native",
     "status": "saf-deploy status",

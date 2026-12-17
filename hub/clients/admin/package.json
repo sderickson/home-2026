@@ -25,6 +25,8 @@
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",
     "@sderickson/hub-sdk": "*",
+    "@sderickson/notebook-links": "*",
+    "@sderickson/recipes-links": "*",
     "@sderickson/recipes-sdk": "*",
     "vue-router": "*"
   }

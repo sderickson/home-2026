@@ -1,4 +1,4 @@
-# Recipes deploy. Requires the platform deploy (hub/deploy): its services
+# Recipes deploy. Requires the platform deploy (deploy/): its services
 # (docker-compose.blue-green.yaml) join the edge network and use its Kratos, and
 # caddy/recipes.Caddyfile is registered with the edge. Nothing else runs here.
 services: {}

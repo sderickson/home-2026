@@ -1,4 +1,4 @@
-# Blog and resume deploy. Requires the platform deploy (hub/deploy): its web
+# Blog and resume deploy. Requires the platform deploy (deploy/): its web
 # container (docker-compose.blue-green.yaml) joins the edge network, and
 # caddy/clients.Caddyfile is registered with the edge. Nothing else runs here.
 services: {}

@@ -1,2 +1,4 @@
 .env.hub.secrets
+# Kratos secrets from before the platform had its own deploy (deploy/); keep
+# ignoring any local copy.
 .env.kratos.secrets

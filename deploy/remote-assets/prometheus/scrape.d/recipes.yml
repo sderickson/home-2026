@@ -1,0 +1,39 @@
+# Recipes' monolith (deployed separately, blue-green, on the edge network).
+# The compose service name resolves to every running color, so DNS discovery
+# scrapes exactly the live containers.
+scrape_configs:
+  - job_name: recipes
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["recipes-monolith"]
+        type: A
+        port: 3002
+        refresh_interval: 30s
+    relabel_configs:
+      - target_label: saf_app
+        replacement: recipes
+    # A stable instance per color (recipes-blue, recipes-green) rather than the
+    # container's IP, so a deploy continues the same series.
+    metric_relabel_configs:
+      - source_labels: [saf_color]
+        regex: (.+)
+        target_label: instance
+        replacement: recipes-$1
+      - regex: saf_color
+        action: labeldrop
+  # The edge's HTTP series for Recipes' hosts (Caddy labels them by host; the
+  # platform's caddy job drops them). Every product shares the domain, so
+  # the hosts are listed.
+  - job_name: caddy-recipes
+    static_configs:
+      - targets: ["caddy:2020"]
+    relabel_configs:
+      - target_label: saf_app
+        replacement: recipes
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: caddy_http_.+
+        action: keep
+      - source_labels: [host]
+        regex: '((app|admin|account|api)\.)?recipes\.scotterickson\.info'
+        action: keep

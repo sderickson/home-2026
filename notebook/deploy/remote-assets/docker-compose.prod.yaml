@@ -1,4 +1,4 @@
-# Notebook deploy. Requires the platform deploy (hub/deploy): its services
+# Notebook deploy. Requires the platform deploy (deploy/): its services
 # (docker-compose.blue-green.yaml) join the edge network and use its Kratos, and
 # caddy/notebook.Caddyfile is registered with the edge. Nothing else runs here.
 services: {}

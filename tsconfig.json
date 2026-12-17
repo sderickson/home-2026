@@ -5,6 +5,9 @@
   },
   "references": [
     {
+      "path": "./deploy"
+    },
+    {
       "path": "./hub/clients/account"
     },
     {

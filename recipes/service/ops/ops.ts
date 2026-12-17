@@ -99,6 +99,9 @@ export function createRecipesOpsRouter(options: CreateRecipesOpsRouterOptions = 
     // PromQL via the host's prom-label-proxy, confined to saf_app="recipes"
     // (set by this app's scrape config) plus host metrics.
     metrics: { app: "recipes" },
+    // The tokens the platform's Alertmanager and log shipper post with (one
+    // each), kept in the data volume; saf-deploy up hands them over.
+    ingestTokenDir: path.join(dataDir, "ingest-tokens"),
   });
 }
 
