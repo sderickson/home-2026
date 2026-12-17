@@ -33,15 +33,19 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
-    "@sderickson/notebook-links": "*",
-    "@sderickson/notebook-sdk": "*",
-    "@sderickson/notebook-spec": "*",
+    "@saflib/audit-vue": "*",
+    "@saflib/cron-vue": "*",
     "@saflib/errors-vue": "*",
+    "@saflib/jobs-vue": "*",
     "@saflib/links": "*",
+    "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",
     "@saflib/ory-kratos-spa": "*",
     "@saflib/sdk": "*",
-    "@saflib/vue": "*"
+    "@saflib/vue": "*",
+    "@sderickson/notebook-links": "*",
+    "@sderickson/notebook-sdk": "*",
+    "@sderickson/notebook-spec": "*"
   },
   "sideEffects": [
     "./clients/events.ts",

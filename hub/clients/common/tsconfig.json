@@ -16,6 +16,9 @@
       "path": "../../../saflib/ory-kratos/ory-kratos-spa"
     },
     {
+      "path": "../../../saflib/ory-kratos/ory-kratos-vue"
+    },
+    {
       "path": "../../../saflib/sdk"
     },
     {

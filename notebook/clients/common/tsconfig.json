@@ -19,10 +19,22 @@
   ],
   "references": [
     {
+      "path": "../../../saflib/audit/audit-vue"
+    },
+    {
+      "path": "../../../saflib/cron/cron-vue"
+    },
+    {
       "path": "../../../saflib/errors/errors-vue"
     },
     {
+      "path": "../../../saflib/jobs/jobs-vue"
+    },
+    {
       "path": "../../../saflib/links"
+    },
+    {
+      "path": "../../../saflib/ops/ops-vue"
     },
     {
       "path": "../../../saflib/ory-kratos/ory-kratos-sdk"
