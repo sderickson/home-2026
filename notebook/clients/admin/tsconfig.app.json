@@ -22,9 +22,6 @@
   ],
   "references": [
     {
-      "path": "../../../saflib/analytics/analytics-vue"
-    },
-    {
       "path": "../../../saflib/audit/audit-vue"
     },
     {
@@ -43,10 +40,7 @@
       "path": "../../../saflib/links"
     },
     {
-      "path": "../../../saflib/node-log/node-log-vue"
-    },
-    {
-      "path": "../../../saflib/node-metrics/node-metrics-vue"
+      "path": "../../../saflib/ops/ops-vue"
     },
     {
       "path": "../../../saflib/ory-kratos/ory-kratos-sdk"

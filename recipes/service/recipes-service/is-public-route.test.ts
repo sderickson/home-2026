@@ -27,7 +27,7 @@ describe("isPublicRecipesRoute", () => {
     ["POST", "/recipes/abc/versions"],
     ["GET", "/menus/abc"],
     ["GET", "/collections"],
-    ["GET", "/admin/users/by-id"],
+    ["GET", "/admin/identities"],
   ])("denies %s %s", (method, path) => {
     expect(isPublicRecipesRoute(req(method, path))).toBe(false);
   });

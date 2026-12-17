@@ -10,8 +10,8 @@
 import { computed, defineAsyncComponent } from "vue";
 import { useRecipesLoader } from "./Recipes.loader.ts";
 import { share_recipes as strings } from "./Recipes.strings.ts";
-import { AsyncPage } from "@saflib/vue/components";
-import { useAsyncPageDocumentTitle } from "@saflib/vue";
+import AsyncPage from "@saflib/vue/components/AsyncPage.vue";
+import { useAsyncPageDocumentTitle } from "@saflib/vue/composables/useAsyncPageDocumentTitle";
 import RecipesError from "./RecipesError.vue";
 
 const loader = useRecipesLoader();

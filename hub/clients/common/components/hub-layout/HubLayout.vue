@@ -94,13 +94,11 @@ import {
   getHost,
   type Link,
 } from "@saflib/links";
-import { events } from "@saflib/vue";
-import {
-  ContentWidth,
-  SnackbarQueue,
-  SpaLink,
-  type ContentWidthVariant,
-} from "@saflib/vue/components";
+import { events } from "@saflib/vue/lib/events";
+import ContentWidth from "@saflib/vue/components/ContentWidth.vue";
+import type { ContentWidthVariant } from "@saflib/vue/components/ContentWidth.vue";
+import SnackbarQueue from "@saflib/vue/components/SnackbarQueue.vue";
+import SpaLink from "@saflib/vue/components/SpaLink.vue";
 import { useSiteAdmin } from "../../composables/useSiteAdmin.ts";
 
 import {

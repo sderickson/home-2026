@@ -60,6 +60,8 @@ export const runNotebookJobs = (
     validateCronTriggerKeys(baseTriggerMap, Object.keys(baseJobs));
 
     return runJobs({
+      // No change events are published yet, so there is nothing to forward.
+      publishChange: () => {},
       triggerMap: baseTriggerMap,
       operationConfig: baseJobOperations,
       apiSpec,

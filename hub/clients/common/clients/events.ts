@@ -1,4 +1,5 @@
-import { commonEventLogger, makeProductEventLogger } from "@saflib/vue";
+import { commonEventLogger } from "@saflib/vue/lib/events";
+import { makeProductEventLogger } from "@saflib/vue/lib/events";
 import type { ProductEvent } from "@sderickson/hub-spec";
 
 export const eventLogger = makeProductEventLogger<ProductEvent>();

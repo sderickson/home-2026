@@ -44,7 +44,7 @@ Authenticated product routes (`/recipes`, `/collections`, `/menus`, …) require
 
 | Spec | Probes |
 | --- | --- |
-| `authz.spec.ts` | Unauthenticated `/recipes` + `/admin/users/by-id`; non-admin admin route |
+| `authz.spec.ts` | Unauthenticated `/recipes` + `/admin/identities`; non-admin admin route |
 | `share-public.spec.ts` | Unauthenticated recipe + menu share GET 200/404 + shared blob 200; authenticated `/recipes/{id}`, blob, and `/menus/{id}` still 401 |
 | `csrf.spec.ts` | Double-submit on `POST /recipes`; public CSP ingest; evil-origin leak |
 | `cors.spec.ts` | Allowlist for `app.recipes`; deny `evil.localhost` |

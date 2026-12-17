@@ -204,7 +204,7 @@
 import { computed } from "vue";
 import { linkToHrefWithHost } from "@saflib/links";
 import { useKratosSession } from "@saflib/ory-kratos-sdk";
-import { useResolvedHref } from "@saflib/vue/useResolvedHref";
+import { useResolvedHref } from "@saflib/vue/composables/useResolvedHref";
 import { appLinks } from "@sderickson/recipes-links";
 import { authLinks } from "@sderickson/hub-links";
 

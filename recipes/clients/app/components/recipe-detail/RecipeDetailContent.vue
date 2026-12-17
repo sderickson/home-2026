@@ -275,7 +275,7 @@ import { useRouter } from "vue-router";
 import { recipe_detail_content as strings } from "./RecipeDetailContent.strings.ts";
 import { appLinks } from "@sderickson/recipes-links";
 import { constructPath, linkToHrefWithHost } from "@saflib/links";
-import { showInfo } from "@saflib/vue";
+import { showInfo } from "@saflib/vue/lib/snackbar";
 import { useDetailFilesFlow } from "../../pages/recipes/detail/useDetailFilesFlow.ts";
 import {
   listMenusQuery,

@@ -18,30 +18,5 @@
     "noEmit": false,
     "emitDeclarationOnly": true
   },
-  "references": [
-    {
-      "path": "../../saflib/drizzle"
-    },
-    {
-      "path": "../../saflib/express"
-    },
-    {
-      "path": "../../saflib/integrations"
-    },
-    {
-      "path": "../../saflib/openapi"
-    },
-    {
-      "path": "../../saflib/processes"
-    },
-    {
-      "path": "../../saflib/sdk"
-    },
-    {
-      "path": "../../saflib/vue"
-    },
-    {
-      "path": "../../saflib/workflows"
-    }
-  ]
+  "references": []
 }

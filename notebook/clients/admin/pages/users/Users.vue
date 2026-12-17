@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { ContentWidth } from "@saflib/vue/components";
+import ContentWidth from "@saflib/vue/components/ContentWidth.vue";
 import { users as strings } from "./Users.strings.ts";
 import { useUsersLoader } from "./Users.loader.ts";
 import { useReverseT } from "@sderickson/notebook-admin-spa/i18n";

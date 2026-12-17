@@ -10,8 +10,8 @@
 import { computed, defineAsyncComponent } from "vue";
 import { useMenusLoader } from "./Menus.loader.ts";
 import { share_menus as strings } from "./Menus.strings.ts";
-import { AsyncPage } from "@saflib/vue/components";
-import { useAsyncPageDocumentTitle } from "@saflib/vue";
+import AsyncPage from "@saflib/vue/components/AsyncPage.vue";
+import { useAsyncPageDocumentTitle } from "@saflib/vue/composables/useAsyncPageDocumentTitle";
 import MenusError from "./MenusError.vue";
 
 const loader = useMenusLoader();

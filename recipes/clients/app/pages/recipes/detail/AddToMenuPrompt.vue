@@ -45,7 +45,7 @@
 import { computed, ref, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { listMenusQuery } from "@sderickson/recipes-sdk";
-import { showInfo } from "@saflib/vue";
+import { showInfo } from "@saflib/vue/lib/snackbar";
 import { useReverseT } from "@sderickson/recipes-app-spa/i18n";
 import MenuPlacementPicker from "../../../components/menus/MenuPlacementPicker.vue";
 import { useAddRecipeToMenu } from "../../../components/menus/useAddRecipeToMenu.ts";

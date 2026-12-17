@@ -19,21 +19,9 @@ export const adminLinks: LinkMap = {
     subdomain,
     path: "/jobs",
   },
-  logs: {
-    subdomain,
-    path: "/logs",
-  },
   metrics: {
     subdomain,
     path: "/metrics",
-  },
-  events: {
-    subdomain,
-    path: "/events",
-  },
-  errors: {
-    subdomain,
-    path: "/errors",
   },
   opsIssues: {
     subdomain,

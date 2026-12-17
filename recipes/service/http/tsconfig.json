@@ -2,9 +2,6 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
-      "path": "../../../saflib/base/product/service/spec"
-    },
-    {
       "path": "../../../saflib/drizzle"
     },
     {
@@ -18,6 +15,9 @@
     },
     {
       "path": "../../../saflib/object-store"
+    },
+    {
+      "path": "../../../saflib/ory-kratos/ory-kratos-http"
     },
     {
       "path": "../common"

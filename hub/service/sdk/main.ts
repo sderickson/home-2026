@@ -1,7 +1,6 @@
 import App from "./App.vue";
-import { createVueApp } from "@saflib/vue";
+import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
-import "@saflib/vue/components";
 import { hub_sdk_strings } from "./strings";
 import { setupWorker } from "msw/browser";
 import { hubServiceFakeHandlers } from "./fakes.ts";

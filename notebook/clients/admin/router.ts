@@ -5,18 +5,16 @@ import {
   type RouteRecordRaw,
 } from "vue-router";
 import { adminLinks } from "@sderickson/notebook-links";
-import { PageNotFound } from "@saflib/vue/components";
-import { isDevelopmentDeployment, scrollBehavior } from "@saflib/vue";
-import { CronJobsAsync } from "@saflib/cron-vue";
-import { JobsAsync } from "@saflib/jobs-vue";
-import { SentEmailsAsync } from "@saflib/email-vue";
-import { ProductEventsAsync } from "@saflib/analytics-vue";
-import { MetricsAsync } from "@saflib/node-metrics-vue";
-import { ErrorsAsync } from "@saflib/errors-vue";
-import { AuditLogsAsync } from "@saflib/audit-vue";
+import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
+import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
+import { scrollBehavior } from "@saflib/vue/lib/scroll-behavior";
+import CronJobsAsync from "@saflib/cron-vue/pages/CronJobsAsync.vue";
+import JobsAsync from "@saflib/jobs-vue/pages/JobsAsync.vue";
+import SentEmailsAsync from "@saflib/email-vue/pages/SentEmailsAsync.vue";
+import ProcessMetricsAsync from "@saflib/ops-vue/pages/ProcessMetricsAsync.vue";
+import AuditLogsAsync from "@saflib/audit-vue/pages/AuditLogsAsync.vue";
 import HomeAsync from "./pages/home/HomeAsync.vue";
 import UsersAsync from "./pages/users/UsersAsync.vue";
-import DevLogsAsync from "./pages/logs/DevLogsAsync.vue";
 
 // BEGIN WORKFLOW AREA page-imports FOR vue/add-view
 // END WORKFLOW AREA
@@ -24,24 +22,12 @@ import DevLogsAsync from "./pages/logs/DevLogsAsync.vue";
 const devObservabilityRoutes: RouteRecordRaw[] = isDevelopmentDeployment()
   ? [
       {
-        path: adminLinks.errors.path,
-        component: ErrorsAsync,
-      },
-      {
         path: adminLinks.emails.path,
         component: SentEmailsAsync,
       },
       {
-        path: adminLinks.logs.path,
-        component: DevLogsAsync,
-      },
-      {
         path: adminLinks.metrics.path,
-        component: MetricsAsync,
-      },
-      {
-        path: adminLinks.events.path,
-        component: ProductEventsAsync,
+        component: ProcessMetricsAsync,
       },
     ]
   : [];

@@ -1,4 +1,3 @@
-import { createDevAnalyticsRouter } from "@saflib/analytics-http";
 import { createCronHealthCheck, createCronRouter } from "@saflib/cron-http";
 import type { DbKey } from "@saflib/drizzle";
 import { isDevelopmentDeployment } from "@saflib/env";
@@ -66,7 +65,6 @@ export function buildRecipesHttpApp(
         ? [
             createDevErrorsRouter(),
             createDevLogsRouter(),
-            createDevAnalyticsRouter(),
             createMetricsRouter(),
           ]
         : []),

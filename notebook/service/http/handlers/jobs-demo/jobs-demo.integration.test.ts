@@ -159,6 +159,8 @@ describe("jobs-demo integration", () => {
     const context = makeContext({ baseDbKey });
     runtime = await baseServiceStorage.run(context, () =>
       runJobs({
+        // No change events are published yet, so there is nothing to forward.
+        publishChange: () => {},
         triggerMap: baseTriggerMap,
         operationConfig: baseJobOperations,
         apiSpec: jsonSpec,

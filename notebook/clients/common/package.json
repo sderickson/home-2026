@@ -33,7 +33,6 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
-    "@saflib/analytics-vue": "*",
     "@sderickson/notebook-links": "*",
     "@sderickson/notebook-sdk": "*",
     "@sderickson/notebook-spec": "*",

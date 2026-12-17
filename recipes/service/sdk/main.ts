@@ -1,7 +1,6 @@
 import App from "./App.vue";
-import { createVueApp } from "@saflib/vue";
+import { createVueApp } from "@saflib/vue/lib/app";
 import { setClientName } from "@saflib/links";
-import "@saflib/vue/components";
 import { recipes_sdk_strings } from "./strings";
 import { setupWorker } from "msw/browser";
 import { recipesServiceFakeHandlers } from "./fakes.ts";

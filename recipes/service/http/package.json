@@ -22,12 +22,12 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@saflib/base-spec": "*",
     "@saflib/drizzle": "*",
     "@saflib/express": "*",
     "@saflib/monorepo": "*",
     "@saflib/node": "*",
     "@saflib/object-store": "*",
+    "@saflib/ory-kratos-http": "*",
     "@sderickson/recipes-db": "*",
     "@sderickson/recipes-markdown": "*",
     "@sderickson/recipes-service-common": "*",

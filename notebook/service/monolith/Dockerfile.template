@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:labs
-FROM node:24-slim
+FROM node:26-trixie-slim
 
 RUN npm install -g npm@11.14.1
 

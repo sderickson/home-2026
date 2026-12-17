@@ -128,7 +128,7 @@ import {
   isRecipeFormValid,
   shouldSaveRecipeVersionInPlace,
 } from "./RecipeForm.logic.ts";
-import { showWarning } from "@saflib/vue";
+import { showWarning } from "@saflib/vue/lib/snackbar";
 import { useReverseT } from "@sderickson/recipes-app-spa/i18n";
 import {
   useCreateRecipeMutation,

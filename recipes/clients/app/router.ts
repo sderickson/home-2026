@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory, type RouterHistory } from "vue-router";
 import { appLinks } from "@sderickson/recipes-links";
-import { PageNotFound } from "@saflib/vue/components";
-import { scrollBehavior } from "@saflib/vue";
+import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
+import { scrollBehavior } from "@saflib/vue/lib/scroll-behavior";
 
 // BEGIN WORKFLOW AREA page-imports FOR vue/add-view
 import CollectionLayout from "./layouts/CollectionLayout.vue";

@@ -5,7 +5,7 @@ import {
   type RouteRecordRaw,
 } from "vue-router";
 import { accountLinks } from "@sderickson/hub-links";
-import { PageNotFound } from "@saflib/vue/components";
+import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 import HomeAsync from "./pages/home/HomeAsync.vue";
 import AccountSettingsSection from "./pages/account-settings/AccountSettingsSection.vue";
 import { settingsSectionForFlow } from "./pages/account-settings/settings-flow-return.ts";

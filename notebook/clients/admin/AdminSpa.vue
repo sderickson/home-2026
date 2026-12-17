@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { DynamicNotebookLayout } from "@sderickson/notebook-clients-common/components";
 import { adminLinks } from "@sderickson/notebook-links";
-import { isDevelopmentDeployment } from "@saflib/vue";
+import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
 
 const adminSidebarLinks = [
   { ...adminLinks.home, name: "Home" },
@@ -17,11 +17,8 @@ const devObservabilitySidebarLinks = computed(() => {
     return [];
   }
   return [
-    { ...adminLinks.errors, name: "Errors" },
     { ...adminLinks.emails, name: "Emails" },
-    { ...adminLinks.logs, name: "Logs" },
-    { ...adminLinks.metrics, name: "Metrics" },
-    { ...adminLinks.events, name: "Events" },
+    { ...adminLinks.metrics, name: "This process" },
   ];
 });
 </script>

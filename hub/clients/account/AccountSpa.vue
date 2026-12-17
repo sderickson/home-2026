@@ -4,7 +4,7 @@ import { HubLayout } from "@sderickson/hub-clients-common";
 import { useKratosSession } from "@saflib/ory-kratos-sdk";
 import { linkToHrefWithHost } from "@saflib/links";
 import { appLinks, authLinks } from "@sderickson/hub-links";
-import { configureAuthApp } from "@saflib/ory-kratos-spa";
+import { configureAuthApp } from "@saflib/ory-kratos-spa/configureAuthApp";
 
 // Without this, the library default derives the app URL by stripping "auth."
 // from the host, which on account.<domain> gives app.account.<domain>.

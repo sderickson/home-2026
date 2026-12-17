@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { stubGlobals, mountWithPlugins } from "@saflib/vue/testing";
 import { createRouter, createMemoryHistory } from "vue-router";
-import { PageNotFound } from "@saflib/vue/components";
+import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 import AccountSpa from "./AccountSpa.vue";
 import { testAppHandlers } from "./test-app.ts";
 import { account_strings } from "./strings.ts";
