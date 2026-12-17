@@ -35,8 +35,14 @@ services:
       timeout: 3s
       retries: 3
       start_period: 30s
+    # The folder of ops tokens the app keeps for the platform (ingestTokenDir
+    # in service/ops/ops.ts); saf-deploy up copies them to the platform.
+    labels:
+      saf.ops-ingest-tokens: /app/hub/service/ops/data/ingest-tokens
+    # ops: the platform's Alertmanager and log shipper post here.
     networks:
       - edge
+      - ops
 
   hub-web:
     image: $CONTAINER_REGISTRY/sderickson-hub-deploy-web:latest
@@ -56,4 +62,8 @@ services:
 networks:
   edge:
     name: sderickson-edge
+    external: true
+  # The platform's monitoring network (deploy/), joined only by the monolith.
+  ops:
+    name: sderickson-ops
     external: true
