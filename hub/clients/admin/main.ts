@@ -1,7 +1,7 @@
 import { createSpaMain } from "@saflib/vue/lib/spa-bootstrap";
 import { HubAsyncPageError, vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AdminSpa.vue";
-import "vuetify/styles";
+import "@sderickson/hub-clients-common/style-imports";
 import { createAdminRouter } from "./router.ts";
 import { admin_strings } from "./strings.ts";
 

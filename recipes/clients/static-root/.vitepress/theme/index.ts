@@ -5,6 +5,7 @@ import { VueQueryPlugin } from "@tanstack/vue-query";
 import { createTanstackQueryClient } from "@saflib/sdk";
 import { vuetifyConfig } from "@sderickson/recipes-clients-common/vuetify-config";
 import "vuetify/styles";
+import "@sderickson/recipes-clients-common/fonts";
 import "./style.css";
 import StaticSiteLayout from "./components/StaticSiteLayout.vue";
 import RootHomePage from "./components/RootHomePage.vue";

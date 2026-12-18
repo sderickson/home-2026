@@ -13,7 +13,8 @@
     "./i18n": "./i18n.ts",
     "./fixtures": "./fixtures/index.ts",
     "./playwright.config": "./playwright.config.ts",
-    "./clients/support": "./clients/support.ts"
+    "./clients/support": "./clients/support.ts",
+    "./style-imports": "./style-imports.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -22,6 +23,7 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.3.1",
     "@mdi/js": "^7.4.47",
     "@saflib/cron-vue": "*",
     "@saflib/jobs-vue": "*",

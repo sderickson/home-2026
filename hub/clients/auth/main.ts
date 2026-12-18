@@ -1,7 +1,7 @@
 import { createSpaMain } from "@saflib/vue/lib/spa-bootstrap";
 import { vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AuthSpa.vue";
-import "vuetify/styles";
+import "@sderickson/hub-clients-common/style-imports";
 import { createAuthRouter } from "./router.ts";
 import { auth_strings } from "./strings.ts";
 

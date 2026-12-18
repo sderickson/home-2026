@@ -15,9 +15,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/source-serif-4": "^5.3.1",
     "@saflib/dev-tools": "*",
-    "@saflib/vitepress": "*",
     "@saflib/vendors-posthog-client": "*",
+    "@saflib/vitepress": "*",
     "sass-embedded": "*",
     "vite-plugin-vuetify": "*",
     "vuetify": "*"

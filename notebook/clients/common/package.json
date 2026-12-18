@@ -28,6 +28,7 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.3.1",
     "@saflib/audit-vue": "*",
     "@saflib/cron-vue": "*",
     "@saflib/errors-vue": "*",
@@ -50,6 +51,7 @@
     "./clients/support.ts",
     "./components/marketing/marketing.css",
     "./style-imports.ts",
+    "./fonts.ts",
     "**/*.scss",
     "**/*.css"
   ],

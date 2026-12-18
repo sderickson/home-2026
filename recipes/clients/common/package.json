@@ -17,7 +17,8 @@
     "./fixtures": "./fixtures/index.ts",
     "./playwright.config": "./playwright.config.ts",
     "./seed": "./seed/index.ts",
-    "./clients/support": "./clients/support.ts"
+    "./clients/support": "./clients/support.ts",
+    "./fonts": "./fonts.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -26,6 +27,9 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
     "@mdi/js": "^7.4.47",
     "@saflib/cron-vue": "*",
     "@saflib/jobs-vue": "*",
@@ -45,6 +49,7 @@
   },
   "sideEffects": [
     "./style-imports.ts",
+    "./fonts.ts",
     "**/*.scss",
     "**/*.css"
   ],

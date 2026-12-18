@@ -3,7 +3,7 @@ import { createSpaMain } from "@saflib/vue/lib/spa-bootstrap";
 import "@sderickson/hub-clients-common/clients/support";
 import { vuetifyConfig } from "@sderickson/hub-clients-common";
 import Spa from "./AccountSpa.vue";
-import "vuetify/styles";
+import "@sderickson/hub-clients-common/style-imports";
 import { createAccountRouter } from "./router.ts";
 import { account_strings } from "./strings.ts";
 
