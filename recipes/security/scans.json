@@ -16,10 +16,6 @@
       "rules": "zap/spa.tsv"
     },
     {
-      "host": "account.recipes.scotterickson.info",
-      "rules": "zap/spa.tsv"
-    },
-    {
       "host": "admin.recipes.scotterickson.info",
       "rules": "zap/spa.tsv"
     },

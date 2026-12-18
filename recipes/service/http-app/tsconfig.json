@@ -53,16 +53,7 @@
       "path": "../../../saflib/rate-limit"
     },
     {
-      "path": "../../../saflib/support/support-db"
-    },
-    {
-      "path": "../../../saflib/support/support-http"
-    },
-    {
       "path": "../../../saflib/vendors/brevo"
-    },
-    {
-      "path": "../../clients/links"
     },
     {
       "path": "../common"

@@ -21,11 +21,9 @@ http://admin.recipes.docker.localhost {
 	}
 }
 
+# Recipes' account moved to hub's.
 http://account.recipes.docker.localhost {
-	import security-headers
-	reverse_proxy recipes-clients:5173 {
-		import reverse_proxy_common
-	}
+	redir http://account.docker.localhost{path}?from=recipes
 }
 
 # Hub client subdomains → static builds served by caddy

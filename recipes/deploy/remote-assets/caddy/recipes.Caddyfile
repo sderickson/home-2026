@@ -34,10 +34,11 @@
 	reverse_proxy recipes-web-{$SAF_COLOR}:80
 }
 
+# Recipes' account moved to hub's (one account for every product); old
+# links, such as support emails, land on the same page there.
 {$PROTOCOL}://account.recipes.{$DOMAIN} {
 	import access-log
-	import recipes-security-headers-spa
-	reverse_proxy recipes-web-{$SAF_COLOR}:80
+	redir {$PROTOCOL}://account.{$DOMAIN}{path}?from=recipes
 }
 
 # API: forward_auth to Kratos whoami, then proxy to the recipes service.

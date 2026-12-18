@@ -116,9 +116,6 @@
       "path": "./notebook/service/test"
     },
     {
-      "path": "./recipes/clients/account"
-    },
-    {
       "path": "./recipes/clients/admin"
     },
     {

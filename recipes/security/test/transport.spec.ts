@@ -10,7 +10,6 @@ const PUBLIC_HOSTS = [
   domain,
   `app.recipes.${domain}`,
   `admin.recipes.${domain}`,
-  `account.recipes.${domain}`,
   `app.${domain}`,
   `auth.${domain}`,
   `admin.${domain}`,

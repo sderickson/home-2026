@@ -31,13 +31,10 @@
     "@saflib/ops-http": "*",
     "@saflib/ory-kratos-http": "*",
     "@saflib/rate-limit": "*",
-    "@saflib/support-db": "*",
-    "@saflib/support-http": "*",
     "@saflib/vendors-brevo": "*",
     "@sderickson/recipes-cron": "*",
     "@sderickson/recipes-db": "*",
     "@sderickson/recipes-jobs": "*",
-    "@sderickson/recipes-links": "*",
     "@sderickson/recipes-ops": "*",
     "@sderickson/recipes-service-common": "*",
     "@sderickson/recipes-spec": "*"

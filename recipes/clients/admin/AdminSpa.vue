@@ -5,6 +5,8 @@ import {
   type AdminNavGroup,
 } from "@sderickson/recipes-clients-common/components";
 import { adminLinks } from "@sderickson/recipes-links";
+import { adminLinks as hubAdminLinks } from "@sderickson/hub-links";
+import { linkToHrefWithHost } from "@saflib/links";
 import { configureIdLinks } from "@saflib/vue/lib/id-links";
 import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
 import { adminRepos as repos } from "./repos.ts";
@@ -22,7 +24,8 @@ useRefreshOpsAfterMutations();
 
 // UserRef hover cards and the Users page link to a person's pages.
 configureUserLinks({
-  user: (id) => `${adminLinks.users.path}?id=${encodeURIComponent(id)}`,
+  // Users live in hub's admin (one sign-in for every product).
+  user: (id) => `${linkToHrefWithHost(hubAdminLinks.users)}?id=${encodeURIComponent(id)}`,
   serverLogs: (id) => `${adminLinks.opsLogs.path}?user=${encodeURIComponent(id)}`,
   jobs: (id) => `${adminLinks.jobs.path}?user=${encodeURIComponent(id)}`,
 });
@@ -48,14 +51,6 @@ const groups = computed<AdminNavGroup[]>(() => [
         badge: badges.value.attention,
         badgeColor: badges.value.attentionBad ? "error" : "warning",
       },
-    ],
-  },
-  {
-    label: "Customers",
-    items: [
-      { ...adminLinks.users, name: "Users" },
-      { ...adminLinks.support, name: "Support", badge: badges.value.tiles["support"], badgeColor: "primary" },
-      { ...adminLinks.analytics, name: "Analytics", match: sectionMatch("analytics") },
     ],
   },
   {
@@ -97,6 +92,14 @@ const groups = computed<AdminNavGroup[]>(() => [
           { ...adminLinks.emails, name: "Emails" },
         ]
       : [],
+  },
+  {
+    // Users and support tickets are shared by every product, in hub's admin.
+    label: "Hub",
+    items: [
+      { ...hubAdminLinks.users, name: "Users", external: true },
+      { ...hubAdminLinks.support, name: "Support", external: true },
+    ],
   },
 ]);
 </script>

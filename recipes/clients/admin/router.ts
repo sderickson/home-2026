@@ -10,13 +10,10 @@ import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
 import { scrollBehavior } from "@saflib/vue/lib/scroll-behavior";
 import SentEmailsAsync from "@saflib/email-vue/pages/SentEmailsAsync.vue";
-import UsersAsync from "@saflib/ory-kratos-vue/pages/UsersAsync.vue";
 import BackupsAsync from "@saflib/ops-vue/pages/BackupsAsync.vue";
 import DependenciesAsync from "@saflib/ops-vue/pages/DependenciesAsync.vue";
 import SecurityScansAsync from "@saflib/ops-vue/pages/SecurityScansAsync.vue";
 import OpsTokensAsync from "@saflib/ops-vue/pages/OpsTokensAsync.vue";
-import AdminSupportTicketsAsync from "@saflib/support-vue/pages/AdminSupportTicketsAsync.vue";
-import AdminSupportTicketAsync from "@saflib/support-vue/pages/AdminSupportTicketAsync.vue";
 import HomeAsync from "./pages/home/HomeAsync.vue";
 
 // BEGIN WORKFLOW AREA page-imports FOR vue/add-view
@@ -50,18 +47,6 @@ export const createAdminRouter = (options?: {
     {
       path: adminLinks.scans.path,
       component: SecurityScansAsync,
-    },
-    {
-      path: adminLinks.users.path,
-      component: UsersAsync,
-    },
-    {
-      path: adminLinks.support.path,
-      component: AdminSupportTicketsAsync,
-    },
-    {
-      path: adminLinks.supportTicket.path,
-      component: AdminSupportTicketAsync,
     },
     ...devObservabilityRoutes,
     // System sections (Issues, Logs, Jobs, Metrics, Status): tabbed pages.

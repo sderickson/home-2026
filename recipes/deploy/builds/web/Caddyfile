@@ -39,10 +39,6 @@ http://admin.recipes.{$DOMAIN} {
 	import spa /recipes-clients /admin.recipes/index.html
 }
 
-http://account.recipes.{$DOMAIN} {
-	import spa /recipes-clients /account.recipes/index.html
-}
-
 # Health check for the container (docker-compose.blue-green.yaml).
 http://localhost {
 	respond /health 200
