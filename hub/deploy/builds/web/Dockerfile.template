@@ -1,6 +1,10 @@
 # Hub's SPAs (root, auth, app, admin, account). The edge proxies hub's hosts
 # here (see remote-assets/caddy/hub.Caddyfile).
-FROM caddy:2.11.2
+FROM caddy:2.11.9-alpine
+# A new week rebuilds this layer and the image, to pick up OS security fixes
+# published since (saf-docker passes the week).
+ARG SAF_OS_PATCH_WEEK
+RUN apk upgrade --no-cache && rm -rf /var/cache/apk/*
 
 COPY --from=#{ image @sderickson/hub-deploy/builds/hub-clients }# /dist /srv/hub-clients
 

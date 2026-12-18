@@ -1,6 +1,10 @@
 # Blog and resume static sites. The platform's edge proxies their hosts here
 # (see remote-assets/caddy/clients.Caddyfile).
-FROM caddy:2.11.2
+FROM caddy:2.11.9-alpine
+# A new week rebuilds this layer and the image, to pick up OS security fixes
+# published since (saf-docker passes the week).
+ARG SAF_OS_PATCH_WEEK
+RUN apk upgrade --no-cache && rm -rf /var/cache/apk/*
 
 COPY --from=#{ image @sderickson/clients-deploy/builds/blog }# /dist /srv/blog-client
 COPY --from=#{ image @sderickson/clients-deploy/builds/resume }# /dist /srv/resume-client
