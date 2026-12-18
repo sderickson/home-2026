@@ -1,7 +1,8 @@
 # This product's routes on the platform's edge. Registered by this deploy
 # (`saf-deploy up`), which fills in {$...} from notebook.env (or
 # notebook.prod-local.env with --local). Generic snippets
-# (html-edge-headers, transport-security, cors, kratos-api-proxy, redirect)
+# (html-edge-headers, transport-security, cors, kratos-api-proxy, redirect,
+# access-log)
 # come from the edge's common.Caddyfile.
 
 # SPAs: style-src needs 'unsafe-inline' for Vue/Vuetify runtime-injected styles.
@@ -22,16 +23,19 @@
 # Client subdomains (served by the web container)
 
 {$PROTOCOL}://notebook.{$DOMAIN} {
+	import access-log
 	import notebook-security-headers-marketing
 	reverse_proxy notebook-web-{$SAF_COLOR}:80
 }
 
 {$PROTOCOL}://app.notebook.{$DOMAIN} {
+	import access-log
 	import notebook-security-headers-spa
 	reverse_proxy notebook-web-{$SAF_COLOR}:80
 }
 
 {$PROTOCOL}://admin.notebook.{$DOMAIN} {
+	import access-log
 	import notebook-security-headers-spa
 	reverse_proxy notebook-web-{$SAF_COLOR}:80
 }
@@ -51,12 +55,22 @@
 # END WORKFLOW AREA
 
 # API subdomain
-# Public monolith paths skip Kratos forward_auth (health, CSP ingest, marketing unsubscribe).
+# Public monolith paths skip Kratos forward_auth (health, ops, CSP and error
+# ingest, product events, marketing unsubscribe).
 
 {$PROTOCOL}://api.notebook.{$DOMAIN} {
+	import access-log
 	import transport-security
 	import cors {$CORS_ORIGINS}
-	@public_monolith path /health /csp-violations /user-configs/unsubscribe-marketing
+	# The platform's Alertmanager and log shipper post to these over the ops
+	# network; from outside they're refused even with a token.
+	@platform_ingest path /ops/alerts/webhook /ops/logs/ingest
+	handle @platform_ingest {
+		respond 404
+	}
+	# /ops/* checks its own security (an ops token, or a site admin's session
+	# looked up from the Kratos cookie), so it skips forward_auth.
+	@public_monolith path /health /ops/* /csp-violations /errors/record /product-events /user-configs/unsubscribe-marketing
 	handle @public_monolith {
 		reverse_proxy notebook-monolith-{$SAF_COLOR}:3001 {
 			import reverse_proxy_common

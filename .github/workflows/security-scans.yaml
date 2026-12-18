@@ -1,14 +1,14 @@
 # Weekly security scans of the production server. `saf-ops run-scans` runs
-# each tool in Docker and reports every result to hub's and recipes' admin
+# each tool in Docker and reports every result to hub's, recipes' and notebook's admin
 # (Scans), which alert through the notifier when a scan fails or stops
 # reporting. This file only schedules it: any machine with Node and Docker
 # can run the same commands.
 #
 # - deploy/security/scans.json: the server (nmap, testssl, the platform's images)
-# - hub/security/scans.json, recipes/security/scans.json: each product's
+# - hub/, recipes/ and notebook/security/scans.json: each product's
 #   hosts (ZAP baseline) and images (Trivy), reported to that product only
 #
-# Secrets: SAF_OPS_TOKEN_HUB and SAF_OPS_TOKEN_RECIPES, ops tokens with only
+# Secrets: SAF_OPS_TOKEN_HUB, SAF_OPS_TOKEN_RECIPES and SAF_OPS_TOKEN_NOTEBOOK, ops tokens with only
 # ops:report (each product's admin → Ops tokens). Each tool runs as its own
 # job, side by side; the tools' full reports are kept as artifacts.
 name: Security scans
@@ -42,9 +42,12 @@ jobs:
           - { name: "Trivy (hub images)", config: hub/security/scans.json, only: trivy, out: hub-trivy }
           - { name: "ZAP (recipes)", config: recipes/security/scans.json, only: zap, out: recipes-zap }
           - { name: "Trivy (recipes images)", config: recipes/security/scans.json, only: trivy, out: recipes-trivy }
+          - { name: "ZAP (notebook)", config: notebook/security/scans.json, only: zap, out: notebook-zap }
+          - { name: "Trivy (notebook images)", config: notebook/security/scans.json, only: trivy, out: notebook-trivy }
     env:
       SAF_OPS_TOKEN_HUB: ${{ secrets.SAF_OPS_TOKEN_HUB }}
       SAF_OPS_TOKEN_RECIPES: ${{ secrets.SAF_OPS_TOKEN_RECIPES }}
+      SAF_OPS_TOKEN_NOTEBOOK: ${{ secrets.SAF_OPS_TOKEN_NOTEBOOK }}
     steps:
       - uses: actions/checkout@v7
         with:

@@ -28,13 +28,17 @@
     "@saflib/errors-vue": "*",
     "@saflib/jobs-vue": "*",
     "@saflib/links": "*",
+    "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",
-    "@saflib/ory-kratos-spa": "*",
+    "@saflib/ory-kratos-vue": "*",
+    "@saflib/sdk": "*",
+    "@saflib/support-vue": "*",
     "@saflib/vue": "*",
+    "@sderickson/hub-links": "*",
     "@sderickson/notebook-clients-common": "*",
     "@sderickson/notebook-links": "*",
-    "@sderickson/notebook-sdk": "*"
+    "vue-router": "*"
   },
   "devDependencies": {
     "@saflib/playwright": "*"

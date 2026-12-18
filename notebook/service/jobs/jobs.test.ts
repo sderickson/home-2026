@@ -10,6 +10,7 @@ import { baseJobs } from "@sderickson/notebook-cron";
 import {
   baseJobOperations,
   baseTriggerMap,
+  notebookJobsApiSpec,
   runNotebookJobs,
 } from "./jobs.ts";
 
@@ -57,7 +58,7 @@ describe("baseTriggerMap / baseJobOperations", () => {
       validateJobsStartup({
         triggerMap: baseTriggerMap,
         operationConfig: baseJobOperations,
-        operations: jsonSpec,
+        operations: notebookJobsApiSpec(jsonSpec),
       }),
     ).not.toThrow();
   });

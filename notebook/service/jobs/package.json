@@ -15,13 +15,15 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@sderickson/notebook-cron": "*",
-    "@sderickson/notebook-service-common": "*",
     "@saflib/drizzle": "*",
     "@saflib/env": "*",
+    "@saflib/errors-spec": "*",
     "@saflib/jobs-db": "*",
     "@saflib/jobs-http": "*",
-    "@saflib/openapi": "*"
+    "@saflib/openapi": "*",
+    "@saflib/ops-spec": "*",
+    "@sderickson/notebook-cron": "*",
+    "@sderickson/notebook-service-common": "*"
   },
   "devDependencies": {
     "@sderickson/notebook-spec": "*",

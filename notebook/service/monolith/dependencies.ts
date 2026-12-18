@@ -1,22 +1,16 @@
-import { createSecretStore, type SecretStore } from "@saflib/secret-store";
+import { configureSecretStore } from "@saflib/vendors-infisical";
 import { getEmailClient } from "@sderickson/notebook-service-common/email";
 // BEGIN WORKFLOW AREA integration-imports FOR integrations/init
 
 // END WORKFLOW AREA
 
-let secretStore: SecretStore | undefined;
 let initialized = false;
 
-function ensureSecretStore(): SecretStore {
-  if (!secretStore) {
-    secretStore = createSecretStore({ type: "env" });
-  }
-  return secretStore;
-}
-
 /**
- * Initializes all process-level dependencies for the notebook service: secret
- * store, then integration clients that need secrets. The composition root owns
+ * Initializes all process-level dependencies for the notebook service: the
+ * secret store (Infisical, as hub and recipes use; `getSecretStore` from
+ * `@saflib/vendors-infisical` reads it), then integration clients that need
+ * secrets. The composition root owns
  * this wiring; `integrations/init` adds each integration's configure call.
  *
  * Idempotent — safe to call from multiple entry points (HTTP, cron, CLI).
@@ -25,7 +19,7 @@ function ensureSecretStore(): SecretStore {
 export async function initializeDependencies(): Promise<void> {
   if (initialized) return;
 
-  ensureSecretStore();
+  configureSecretStore();
 
   // BEGIN WORKFLOW AREA integration-configure FOR integrations/init
 

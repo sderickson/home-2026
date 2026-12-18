@@ -38,6 +38,7 @@ import { jsonSpec } from "@sderickson/notebook-spec";
 import {
   baseJobOperations,
   baseTriggerMap,
+  notebookJobsApiSpec,
 } from "@sderickson/notebook-jobs";
 import {
   baseServiceStorage,
@@ -163,7 +164,7 @@ describe("jobs-demo integration", () => {
         publishChange: () => {},
         triggerMap: baseTriggerMap,
         operationConfig: baseJobOperations,
-        apiSpec: jsonSpec,
+        apiSpec: notebookJobsApiSpec(jsonSpec),
         targetSocketPath: internalSocketPath,
         dbKey: jobsDbKey,
       }),
@@ -172,7 +173,7 @@ describe("jobs-demo integration", () => {
     const jobsApp = createJobsApp({
       triggerMap: baseTriggerMap,
       operationConfig: baseJobOperations,
-      apiSpec: jsonSpec,
+      apiSpec: notebookJobsApiSpec(jsonSpec),
       targetSocketPath: internalSocketPath,
       dbKey: jobsDbKey,
     });

@@ -5,16 +5,16 @@ import {
   type RouteRecordRaw,
 } from "vue-router";
 import { adminLinks } from "@sderickson/notebook-links";
+import { adminSectionRoutes } from "./sections.ts";
 import PageNotFound from "@saflib/vue/components/PageNotFound.vue";
 import { isDevelopmentDeployment } from "@saflib/vue/lib/wip-env";
 import { scrollBehavior } from "@saflib/vue/lib/scroll-behavior";
-import CronJobsAsync from "@saflib/cron-vue/pages/CronJobsAsync.vue";
-import JobsAsync from "@saflib/jobs-vue/pages/JobsAsync.vue";
 import SentEmailsAsync from "@saflib/email-vue/pages/SentEmailsAsync.vue";
-import ProcessMetricsAsync from "@saflib/ops-vue/pages/ProcessMetricsAsync.vue";
-import AuditLogsAsync from "@saflib/audit-vue/pages/AuditLogsAsync.vue";
+import BackupsAsync from "@saflib/ops-vue/pages/BackupsAsync.vue";
+import DependenciesAsync from "@saflib/ops-vue/pages/DependenciesAsync.vue";
+import SecurityScansAsync from "@saflib/ops-vue/pages/SecurityScansAsync.vue";
+import OpsTokensAsync from "@saflib/ops-vue/pages/OpsTokensAsync.vue";
 import HomeAsync from "./pages/home/HomeAsync.vue";
-import UsersAsync from "./pages/users/UsersAsync.vue";
 
 // BEGIN WORKFLOW AREA page-imports FOR vue/add-view
 // END WORKFLOW AREA
@@ -24,10 +24,6 @@ const devObservabilityRoutes: RouteRecordRaw[] = isDevelopmentDeployment()
       {
         path: adminLinks.emails.path,
         component: SentEmailsAsync,
-      },
-      {
-        path: adminLinks.metrics.path,
-        component: ProcessMetricsAsync,
       },
     ]
   : [];
@@ -41,21 +37,23 @@ export const createAdminRouter = (options?: {
       component: HomeAsync,
     },
     {
-      path: adminLinks.users.path,
-      component: UsersAsync,
+      path: adminLinks.backups.path,
+      component: BackupsAsync,
     },
     {
-      path: adminLinks.cronJobs.path,
-      component: CronJobsAsync,
+      path: adminLinks.opsDependencies.path,
+      component: DependenciesAsync,
     },
     {
-      path: adminLinks.jobs.path,
-      component: JobsAsync,
+      path: adminLinks.scans.path,
+      component: SecurityScansAsync,
     },
     ...devObservabilityRoutes,
+    // System sections (Issues, Logs, Jobs, Metrics, Status): tabbed pages.
+    ...adminSectionRoutes,
     {
-      path: adminLinks.audit.path,
-      component: AuditLogsAsync,
+      path: adminLinks.opsTokens.path,
+      component: OpsTokensAsync,
     },
     // BEGIN WORKFLOW AREA page-routes FOR vue/add-view
     // END WORKFLOW AREA

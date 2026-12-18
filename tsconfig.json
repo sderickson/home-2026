@@ -104,6 +104,9 @@
       "path": "./notebook/service/monolith"
     },
     {
+      "path": "./notebook/service/ops"
+    },
+    {
       "path": "./notebook/service/sdk"
     },
     {

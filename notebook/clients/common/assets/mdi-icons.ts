@@ -14,6 +14,8 @@ import { auditVueMdiIconPaths } from "@saflib/audit-vue/mdi-icons";
 import { cronVueMdiIconPaths } from "@saflib/cron-vue/mdi-icons";
 import { jobsVueMdiIconPaths } from "@saflib/jobs-vue/mdi-icons";
 import { opsVueMdiIconPaths } from "@saflib/ops-vue/mdi-icons";
+import { oryKratosVueMdiIconPaths } from "@saflib/ory-kratos-vue/mdi-icons";
+import { supportVueMdiIconPaths } from "@saflib/support-vue/mdi-icons";
 import { vueMdiIconPaths } from "@saflib/vue/mdi-icons";
 
 export const mdiIconPaths: Record<string, string> = {
@@ -22,6 +24,8 @@ export const mdiIconPaths: Record<string, string> = {
   ...cronVueMdiIconPaths,
   ...jobsVueMdiIconPaths,
   ...opsVueMdiIconPaths,
+  ...oryKratosVueMdiIconPaths,
+  ...supportVueMdiIconPaths,
   ...vueMdiIconPaths,
   "mdi-arrow-right": mdiArrowRight,
   "mdi-close": mdiClose,

@@ -2,6 +2,15 @@
   "extends": "@saflib/monorepo/tsconfig.json",
   "references": [
     {
+      "path": "../../../saflib/analytics/analytics-http"
+    },
+    {
+      "path": "../../../saflib/audit/audit-db"
+    },
+    {
+      "path": "../../../saflib/cron/cron-db"
+    },
+    {
       "path": "../../../saflib/cron/cron-http"
     },
     {
@@ -20,6 +29,9 @@
       "path": "../../../saflib/express"
     },
     {
+      "path": "../../../saflib/jobs/jobs-db"
+    },
+    {
       "path": "../../../saflib/jobs/jobs-http"
     },
     {
@@ -30,6 +42,12 @@
     },
     {
       "path": "../../../saflib/node-metrics/node-metrics-http"
+    },
+    {
+      "path": "../../../saflib/ops/ops-http"
+    },
+    {
+      "path": "../../../saflib/ory-kratos/ory-kratos-http"
     },
     {
       "path": "../../../saflib/vendors/brevo"
@@ -48,6 +66,12 @@
     },
     {
       "path": "../jobs"
+    },
+    {
+      "path": "../ops"
+    },
+    {
+      "path": "../spec"
     }
   ],
   "compilerOptions": {
