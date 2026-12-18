@@ -48,7 +48,7 @@ services:
         condition: service_completed_successfully
     working_dir: /app/recipes/clients/build
     environment:
-      - CLIENT_SUBDOMAINS=recipes,app.recipes,admin.recipes,account.recipes
+      - CLIENT_SUBDOMAINS=recipes,app.recipes,admin.recipes
       - DOMAIN=docker.localhost
       - DEPLOYMENT_NAME=${DEPLOYMENT_NAME}
       - PROTOCOL=${PROTOCOL}

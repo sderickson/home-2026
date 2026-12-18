@@ -42,13 +42,7 @@
       "path": "../../../saflib/ory-kratos/ory-kratos-http"
     },
     {
-      "path": "../../../saflib/secret-store"
-    },
-    {
-      "path": "../../../saflib/vendors/loki"
-    },
-    {
-      "path": "../../../saflib/vendors/sentry-node"
+      "path": "../../../saflib/vendors/infisical"
     },
     {
       "path": "../audit"
@@ -70,6 +64,9 @@
     },
     {
       "path": "../jobs"
+    },
+    {
+      "path": "../ops"
     },
     {
       "path": "../spec"

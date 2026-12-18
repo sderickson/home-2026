@@ -14,6 +14,9 @@
       "path": "../../../saflib/ory-kratos/ory-kratos-spa"
     },
     {
+      "path": "../../../saflib/support/support-vue"
+    },
+    {
       "path": "../../../saflib/vue"
     },
     {

@@ -7,9 +7,18 @@ import { app_strings } from "./strings.ts";
 import { NotebookAsyncPageError } from "@sderickson/notebook-clients-common/components";
 import { createClientErrorCallback } from "@saflib/errors-vue/lib/createClientErrorCallback.ts";
 import "@sderickson/notebook-clients-common/clients/events";
+import "@sderickson/notebook-clients-common/clients/support";
 
+/**
+ * Starts the SPA: client name, the API host every library SDK calls (Help
+ * tickets go to hub's), and browser product events (see createSpaMain).
+ */
 export const main = createSpaMain({
-  clientName: "app",
+  clientName: "app.notebook",
+  // Library SDKs (ops, users, jobs, ...) call the notebook API (api.notebook.<domain>).
+  apiSubdomain: "api.notebook",
+  // Help tickets go to hub's API, which keeps every product's tickets.
+  libraryApiSubdomains: { support: "hub" },
   title: "Notebook App",
   spa: Spa,
   createRouter: createAppRouter,

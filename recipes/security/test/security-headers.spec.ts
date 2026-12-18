@@ -9,7 +9,6 @@ import { assertSecurityHeaders } from "@saflib/security/http/headers";
 const SPA_SUBDOMAINS = [
   "app.recipes",
   "admin.recipes",
-  "account.recipes",
   "auth",
   "account",
   "app",

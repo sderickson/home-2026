@@ -22,13 +22,14 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
-    "@sderickson/notebook-clients-common": "*",
-    "@sderickson/notebook-links": "*",
     "@saflib/errors-vue": "*",
     "@saflib/links": "*",
     "@saflib/ory-kratos-sdk": "*",
     "@saflib/ory-kratos-spa": "*",
-    "@saflib/vue": "*"
+    "@saflib/support-vue": "*",
+    "@saflib/vue": "*",
+    "@sderickson/notebook-clients-common": "*",
+    "@sderickson/notebook-links": "*"
   },
   "sideEffects": false,
   "imports": {

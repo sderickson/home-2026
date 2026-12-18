@@ -146,7 +146,6 @@ const opsLinks = {
   "security-scans": adminLinks.scans.path,
   jobs: `${adminLinks.jobs.path}?status=dead`,
   cron: adminLinks.cronJobs.path,
-  support: adminLinks.support.path,
   diagnostics: adminLinks.diagnostics.path,
 };
 

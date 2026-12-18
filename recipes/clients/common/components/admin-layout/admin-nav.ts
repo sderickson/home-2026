@@ -1,7 +1,7 @@
 import type { Link } from "@saflib/links";
 
 /** One sidebar entry: a link with its label, and an optional count badge. */
-export interface AdminNavItem extends Link {
+interface AdminNavItem extends Link {
   name: string;
   /** Count shown beside the item; hidden when 0 or undefined. */
   badge?: number;
@@ -9,6 +9,8 @@ export interface AdminNavItem extends Link {
   badgeColor?: string;
   /** Other paths this item is active for (a section's other tabs). */
   match?: string[];
+  /** Another app's page (e.g. hub's admin): a plain link to its full URL, not a route here. */
+  external?: boolean;
 }
 
 /** A labelled run of sidebar entries (e.g. Customers, System). */

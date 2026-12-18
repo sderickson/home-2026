@@ -32,6 +32,7 @@
     "@saflib/sdk": "*",
     "@saflib/support-vue": "*",
     "@saflib/vue": "*",
+    "@sderickson/hub-links": "*",
     "@sderickson/recipes-clients-common": "*",
     "@sderickson/recipes-links": "*",
     "@sderickson/recipes-sdk": "*",

@@ -2,6 +2,8 @@ import { adminLinks } from "@sderickson/hub-links";
 import { adminSectionPaths } from "@saflib/vue/components/admin/admin-section-route";
 import { adminSectionRoute } from "@saflib/vue/components/admin/admin-section-route";
 import type { AdminSectionRouteTab } from "@saflib/vue/components/admin/admin-section-route";
+import CronJobsAsync from "@saflib/cron-vue/pages/CronJobsAsync.vue";
+import JobsAsync from "@saflib/jobs-vue/pages/JobsAsync.vue";
 import AlertsAsync from "@saflib/ops-vue/pages/AlertsAsync.vue";
 import BuildAsync from "@saflib/ops-vue/pages/BuildAsync.vue";
 import DiagnosticsAsync from "@saflib/ops-vue/pages/DiagnosticsAsync.vue";
@@ -42,6 +44,14 @@ export const adminSections = {
       { label: "Server", path: adminLinks.opsLogs.path, component: LogsAsync },
     ],
   },
+  jobs: {
+    path: "/section/jobs",
+    title: "Jobs",
+    tabs: [
+      { label: "Queue", path: adminLinks.jobs.path, component: JobsAsync },
+      { label: "Schedules", path: adminLinks.cronJobs.path, component: CronJobsAsync },
+    ],
+  },
   metrics: {
     path: "/section/metrics",
     title: "Metrics",
@@ -64,6 +74,7 @@ export const adminSections = {
           links: {
             issues: adminLinks.opsIssues.path,
             logs: adminLinks.opsLogs.path,
+            jobs: adminLinks.jobs.path,
             alerts: adminLinks.opsAlerts.path,
             metrics: adminLinks.opsMetrics.path,
           },

@@ -16,7 +16,6 @@ import { recipesCronJobs } from "@sderickson/recipes-cron";
 import { operationJsonSpec as raiseTestErrorMaintenanceOperationJsonSpec } from "@saflib/errors-spec/operations/raiseTestErrorMaintenance";
 import { operationJsonSpec as runOpsDiagnosticProbeOperationJsonSpec } from "@saflib/ops-spec/operations/runOpsDiagnosticProbe";
 import { operationJsonSpec as runOpsBackupsMaintenanceOperationJsonSpec } from "@saflib/ops-spec/operations/runOpsBackupsMaintenance";
-import { operationJsonSpec as runSupportAutoCloseMaintenanceOperationJsonSpec } from "@saflib/support-spec/operations/runSupportAutoCloseMaintenance";
 
 /**
  * Reviewed map of which recipes operations may enqueue which operations.
@@ -29,7 +28,6 @@ export const recipesTriggerMap: TriggerMap = {
   // BEGIN WORKFLOW AREA trigger-map FOR jobs/add-job
   // END WORKFLOW AREA
   "cron:backups": ["runOpsBackupsMaintenance"],
-  "cron:supportAutoClose": ["runSupportAutoCloseMaintenance"],
   // Cron job names → background targets (cron/add-job).
   // BEGIN WORKFLOW AREA cron-trigger-map FOR cron/add-job
   // END WORKFLOW AREA
@@ -40,22 +38,18 @@ export const recipesJobOperations: JobOperationConfigMap = {
   raiseTestErrorMaintenance: { timeoutMs: 30_000 },
   // Backs up every database; if they grow past this, split per database.
   runOpsBackupsMaintenance: { timeoutMs: 120_000, maxAttempts: 2 },
-  // Safe to retry: a ticket already reminded or closed is skipped.
-  runSupportAutoCloseMaintenance: { timeoutMs: 60_000, maxAttempts: 3 },
 };
 
 /**
  * Every OpenAPI document jobs may target or be enqueued from: the recipes
  * spec, plus the errors test operation, the ops self-test (so the
- * Diagnostics failing-job probe validates), backups and the support
- * auto-close.
+ * Diagnostics failing-job probe validates) and backups.
  */
 export const recipesJobsApiSpec = (productSpec: OpenApiDocument): OpenApiDocument[] => [
   productSpec,
   raiseTestErrorMaintenanceOperationJsonSpec as unknown as OpenApiDocument,
   runOpsDiagnosticProbeOperationJsonSpec as unknown as OpenApiDocument,
   runOpsBackupsMaintenanceOperationJsonSpec as unknown as OpenApiDocument,
-  runSupportAutoCloseMaintenanceOperationJsonSpec as unknown as OpenApiDocument,
 ];
 
 const jobsDbAccessor = createOnDiskDbKeyAccessor({

@@ -5,3 +5,4 @@ export { appLinks } from "./app-links.ts";
 export { authLinks } from "./auth-links.ts";
 export { rootLinks } from "./root-links.ts";
 // END WORKFLOW AREA
+export { productLinks, type ProductLink } from "./product-links.ts";

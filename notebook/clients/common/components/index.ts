@@ -2,6 +2,8 @@
 export { default as NotebookLayout } from "./notebook-layout/NotebookLayout.vue";
 export { default as DynamicNotebookLayout } from "./notebook-layout/DynamicNotebookLayout.vue";
 export { default as NotebookAsyncPageError } from "./NotebookAsyncPageError.vue";
+export { default as DynamicAdminLayout } from "./admin-layout/DynamicAdminLayout.vue";
+export type { AdminNavGroup } from "./admin-layout/admin-nav.ts";
 export {
   baseAccessErrorAction,
   baseVerifyEmailHref,

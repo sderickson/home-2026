@@ -22,7 +22,6 @@
     "@saflib/jobs-http": "*",
     "@saflib/openapi": "*",
     "@saflib/ops-spec": "*",
-    "@saflib/support-spec": "*",
     "@sderickson/recipes-cron": "*",
     "@sderickson/recipes-service-common": "*"
   },

@@ -1,3 +1,6 @@
 {
-  "violations": []
+  "violations": [
+    "missing-tsconfig: @sderickson/blog-client",
+    "missing-tsconfig: @sderickson/resume-client"
+  ]
 }

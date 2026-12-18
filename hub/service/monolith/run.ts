@@ -1,5 +1,9 @@
 import { startHubService } from "./index.ts";
-import { collectSystemMetrics, setServiceName } from "@saflib/node";
+import {
+  collectSystemMetrics,
+  configureInternalAssertionKeys,
+  setServiceName,
+} from "@saflib/node";
 import { getGitHashes } from "@saflib/node/git-hashes";
 import { validateEnv } from "@saflib/env";
 import envSchema from "./env.schema.combined.json" with { type: "json" };
@@ -38,6 +42,8 @@ await initSentry();
 installHubIssueCollector();
 
 configureSecretStore();
+// Signs and checks internal calls: cron enqueuing jobs, jobs calling the API.
+await configureInternalAssertionKeys(getSecretStore());
 // The backups Space's key, from the secret store.
 await configureHubBackups(getSecretStore());
 const email = await configureEmail(getSecretStore());

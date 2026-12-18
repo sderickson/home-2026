@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-sdk",
+  "saf": {
+    "kind": "sdk"
+  },
   "description": "Tanstack queries and shared components for hub service",
   "private": true,
   "type": "module",

@@ -38,8 +38,8 @@ The product's monolith joins `sderickson-ops` and carries the
 
 ## Deploying what changed
 
-`npm run deploy` (from the repo root) releases the platform, then hub, then
-recipes, each with `saf-deploy release --if-changed`: it compares the
+`npm run deploy` (from the repo root) releases the platform, then hub,
+recipes and notebook, each with `saf-deploy release --if-changed`: it compares the
 checkout with what the server runs (image input hashes, the
 `remote-assets/` hash) and skips a package that matches. `npm run diff` in
 a deploy package shows the comparison without deploying. `npm run

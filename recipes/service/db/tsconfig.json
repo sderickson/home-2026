@@ -5,9 +5,6 @@
       "path": "../../../saflib/drizzle"
     },
     {
-      "path": "../../../saflib/support/support-db"
-    },
-    {
       "path": "../../../saflib/utils"
     }
   ],

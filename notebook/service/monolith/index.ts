@@ -10,6 +10,7 @@ import {
   baseJobOperations,
   baseTriggerMap,
   getNotebookJobsDbKey,
+  notebookJobsApiSpec,
   runNotebookJobs,
 } from "@sderickson/notebook-jobs";
 import { createJobsApp, makeCronEnqueuer } from "@saflib/jobs-http";
@@ -49,7 +50,7 @@ export async function startNotebookService() {
     const jobsApp = createJobsApp({
       triggerMap: baseTriggerMap,
       operationConfig: baseJobOperations,
-      apiSpec: jsonSpec,
+      apiSpec: notebookJobsApiSpec(jsonSpec),
       targetSocketPath: internalSocketPath,
       dbKey: getNotebookJobsDbKey(),
     });

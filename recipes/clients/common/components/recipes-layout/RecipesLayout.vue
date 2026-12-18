@@ -194,7 +194,6 @@ import { type Link, linkToHrefWithHost, type LinkOptions } from "@saflib/links";
 import SupportDialog from "@saflib/support-vue/components/SupportDialog.vue";
 import { useSupportDialog } from "@saflib/support-vue/composables/support-dialog";
 import {
-  accountLinks,
   adminLinks,
   appLinks,
   authLinks,
@@ -229,7 +228,7 @@ const props = defineProps<{
 const { isOpen: supportOpen } = useSupportDialog();
 const supportShown = computed(() => !!props.showSupport && !!props.loggedIn);
 const supportTicketHref = (id: string) =>
-  linkToHrefWithHost(accountLinks.supportTicket!, { params: { id } });
+  linkToHrefWithHost(hubAccountLinks.supportTicket!, { params: { id } });
 
 const pageCrumbs = useCurrentBreadcrumbs();
 const crumbs = computed<Breadcrumb[]>(() => [

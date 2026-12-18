@@ -6,6 +6,11 @@ import { VApp } from "vuetify/components";
 import { initPostHogIfConfigured } from "@saflib/vendors-posthog-client/init";
 // Intercepted by vite-plugin-vuetify using vuetify-settings.scss
 import "vuetify/styles";
+import "@fontsource/source-serif-4/400.css";
+import "@fontsource/source-serif-4/600.css";
+import "@fontsource/source-serif-4/700.css";
+import "@fontsource/source-serif-4/400-italic.css";
+import "@fontsource/source-serif-4/600-italic.css";
 import "./style.css";
 import CaptionedImage from "./components/CaptionedImage.vue";
 

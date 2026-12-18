@@ -23,10 +23,16 @@
       "path": "./hub/clients/common"
     },
     {
+      "path": "./hub/clients/links"
+    },
+    {
       "path": "./hub/clients/root"
     },
     {
       "path": "./hub/service/common"
+    },
+    {
+      "path": "./hub/service/cron"
     },
     {
       "path": "./hub/service/db"
@@ -36,6 +42,9 @@
     },
     {
       "path": "./hub/service/hub-service"
+    },
+    {
+      "path": "./hub/service/jobs"
     },
     {
       "path": "./hub/service/kratos-courier"
@@ -101,6 +110,9 @@
       "path": "./notebook/service/monolith"
     },
     {
+      "path": "./notebook/service/ops"
+    },
+    {
       "path": "./notebook/service/sdk"
     },
     {
@@ -111,9 +123,6 @@
     },
     {
       "path": "./notebook/service/test"
-    },
-    {
-      "path": "./recipes/clients/account"
     },
     {
       "path": "./recipes/clients/admin"

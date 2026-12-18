@@ -2,7 +2,8 @@
   "$comment": "The production server's security scans, run by `npm exec saf-ops -- run-scans --config deploy/security/scans.json` (weekly in .github/workflows/security-scans.yaml). They scan the server, not one product, so each result goes to every product on it: add a `report` entry (and its token secret) when a product joins.",
   "report": [
     { "url": "https://hub.scotterickson.info", "tokenEnv": "SAF_OPS_TOKEN_HUB" },
-    { "url": "https://api.recipes.scotterickson.info", "tokenEnv": "SAF_OPS_TOKEN_RECIPES" }
+    { "url": "https://api.recipes.scotterickson.info", "tokenEnv": "SAF_OPS_TOKEN_RECIPES" },
+    { "url": "https://api.notebook.scotterickson.info", "tokenEnv": "SAF_OPS_TOKEN_NOTEBOOK" }
   ],
   "nmap": [{ "host": "scotterickson.info", "target": "vm", "allowedPorts": [22, 80, 443] }],
   "testssl": [
@@ -11,7 +12,9 @@
     "kratos.scotterickson.info",
     "hub.scotterickson.info",
     "recipes.scotterickson.info",
-    "api.recipes.scotterickson.info"
+    "api.recipes.scotterickson.info",
+    "notebook.scotterickson.info",
+    "api.notebook.scotterickson.info"
   ],
   "trivy": {
     "composeFiles": ["../remote-assets/docker-compose.prod.yaml"],

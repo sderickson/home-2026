@@ -69,6 +69,19 @@ transforms:
       }
       host == "" || match(host, r'^(((app|admin|account|api)\.)?recipes|kratos)\.scotterickson\.info(:\d+)?$')
 
+  lines-notebook:
+    type: filter
+    inputs: [lines]
+    condition: |
+      host = ""
+      if .source == "caddy" {
+        parsed, err = parse_json(.line)
+        if err == null && is_object(parsed) {
+          host = to_string(parsed.request.host) ?? ""
+        }
+      }
+      host == "" || match(host, r'^(((app|admin|api)\.)?notebook|kratos)\.scotterickson\.info(:\d+)?$')
+
 sinks:
   hub:
     type: http
@@ -105,6 +118,33 @@ sinks:
     auth:
       strategy: bearer
       token: "SECRET[files.recipes-logs-token]"
+    encoding:
+      codec: json
+    # The JSON codec sends a batch as an array; the route takes {lines: [...]}.
+    payload_prefix: '{"lines":'
+    payload_suffix: "}"
+    # Under the app's 100 KB JSON body limit, with room for the wrapper.
+    batch:
+      max_events: 500
+      max_bytes: 80000
+      timeout_secs: 5
+    # Lines wait in memory while the app is away (a deploy, a restart), and
+    # the newest are dropped past that rather than holding up the services.
+    buffer:
+      type: memory
+      max_events: 10000
+      when_full: drop_newest
+    request:
+      retry_attempts: 10
+
+  notebook:
+    type: http
+    inputs: [lines-notebook]
+    uri: http://notebook-monolith:3001/ops/logs/ingest
+    method: post
+    auth:
+      strategy: bearer
+      token: "SECRET[files.notebook-logs-token]"
     encoding:
       codec: json
     # The JSON codec sends a batch as an array; the route takes {lines: [...]}.

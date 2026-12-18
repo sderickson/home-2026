@@ -77,9 +77,10 @@
             <v-list-item
               v-for="item in group.items"
               :key="item.path"
-              :to="item.path"
+              :to="item.external ? undefined : item.path"
+              :href="item.external ? linkToHrefWithHost(item) : undefined"
               :exact="item.path === '/'"
-              :active="isNavItemActive(item, route.path)"
+              :active="!item.external && isNavItemActive(item, route.path)"
               :title="item.name"
               color="primary"
               rounded="lg"
@@ -112,7 +113,8 @@ import { useDisplay } from "vuetify";
 import { useRoute } from "vue-router";
 import AdminScope from "@saflib/vue/components/admin/AdminScope.vue";
 import { linkToHrefWithHost } from "@saflib/links";
-import { accountLinks, appLinks, authLinks } from "@sderickson/recipes-links";
+import { appLinks, authLinks } from "@sderickson/recipes-links";
+import { accountLinks } from "@sderickson/hub-links";
 import BuildChip from "@saflib/ops-vue/components/BuildChip.vue";
 import type { BuildRepoUrls } from "@saflib/ops-vue/types/build-repos";
 import { useRequireAuth } from "../../composables/useRequireAuth.ts";

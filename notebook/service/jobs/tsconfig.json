@@ -8,6 +8,9 @@
       "path": "../../../saflib/env"
     },
     {
+      "path": "../../../saflib/errors/errors-spec"
+    },
+    {
       "path": "../../../saflib/jobs/jobs-db"
     },
     {
@@ -15,6 +18,9 @@
     },
     {
       "path": "../../../saflib/openapi"
+    },
+    {
+      "path": "../../../saflib/ops/ops-spec"
     },
     {
       "path": "../common"

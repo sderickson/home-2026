@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-links",
+  "saf": {
+    "kind": "lib"
+  },
   "description": "Links for the hub root client",
   "private": true,
   "type": "module",

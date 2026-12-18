@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-http",
+  "saf": {
+    "kind": "http-app"
+  },
   "description": "HTTP server for the hub service",
   "type": "module",
   "exports": {
@@ -13,10 +16,14 @@
   },
   "dependencies": {
     "@saflib/analytics-http": "*",
+    "@saflib/cron-db": "*",
+    "@saflib/cron-http": "*",
     "@saflib/email-service": "*",
     "@saflib/env": "*",
     "@saflib/errors-http": "*",
     "@saflib/express": "*",
+    "@saflib/jobs-db": "*",
+    "@saflib/jobs-http": "*",
     "@saflib/links": "*",
     "@saflib/monorepo": "*",
     "@saflib/node-log-http": "*",
@@ -27,7 +34,9 @@
     "@saflib/support-db": "*",
     "@saflib/support-http": "*",
     "@saflib/vendors-brevo": "*",
+    "@sderickson/hub-cron": "*",
     "@sderickson/hub-db": "*",
+    "@sderickson/hub-jobs": "*",
     "@sderickson/hub-links": "*",
     "@sderickson/hub-ops": "*",
     "@sderickson/hub-service-common": "*",

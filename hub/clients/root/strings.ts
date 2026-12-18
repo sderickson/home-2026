@@ -1,4 +1,4 @@
-import { hub_common_strings } from "../common/strings.ts";
+import { hub_common_strings } from "@sderickson/hub-clients-common/strings";
 
 // BEGIN SORTED WORKFLOW AREA string-imports FOR vue/add-view sdk/add-component
 import { home_page } from "./pages/home/Home.strings.ts";

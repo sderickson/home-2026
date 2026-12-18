@@ -4,6 +4,15 @@
   ],
   "references": [
     {
+      "path": "../../../hub/clients/links"
+    },
+    {
+      "path": "../../../saflib/cron/cron-vue"
+    },
+    {
+      "path": "../../../saflib/jobs/jobs-vue"
+    },
+    {
       "path": "../../../saflib/links"
     },
     {
@@ -14,6 +23,9 @@
     },
     {
       "path": "../../../saflib/ory-kratos/ory-kratos-spa"
+    },
+    {
+      "path": "../../../saflib/ory-kratos/ory-kratos-vue"
     },
     {
       "path": "../../../saflib/sdk"

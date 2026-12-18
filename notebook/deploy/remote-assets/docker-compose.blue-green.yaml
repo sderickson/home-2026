@@ -11,6 +11,9 @@ services:
         max-file: "3"
     image: $CONTAINER_REGISTRY/sderickson-notebook-monolith:latest
     container_name: notebook-monolith-${SAF_COLOR:-blue}
+    environment:
+      # Recorded on each boot (ops API deploys), so restarts show their color.
+      - SAF_COLOR=${SAF_COLOR:-blue}
     restart: unless-stopped
     deploy:
       resources:
@@ -20,11 +23,18 @@ services:
           memory: 128M
     memswap_limit: 2G
     volumes:
+      # The deploy's release stamp (saf-deploy), recorded on each boot.
+      - ./release:/etc/saf/release:ro
+      # Ops tokens, persisted logs and issues (the ops API).
+      - /opt/notebook/ops:/app/notebook/service/ops/data
       - /opt/notebook/cron:/app/notebook/service/cron/data
+      - /opt/notebook/jobs:/app/notebook/service/jobs/data
+      - /opt/notebook/audit:/app/notebook/service/audit/data
       - /opt/notebook/db:/app/notebook/service/db/data
       - /opt/notebook/identity:/app/notebook/service/identity/data
       - /opt/notebook/identity-http:/app/saflib/identity/identity-http/data
     env_file:
+      - ./env.notebook.config
       - ./.env.notebook.secrets
     # The old color gets SIGTERM; in-flight requests and jobs get time to finish.
     stop_grace_period: 30s
@@ -34,8 +44,14 @@ services:
       timeout: 3s
       retries: 3
       start_period: 30s
+    # The folder of ops tokens the app keeps for the platform (ingestTokenDir
+    # in service/ops/ops.ts); saf-deploy up copies them to the platform.
+    labels:
+      saf.ops-ingest-tokens: /app/notebook/service/ops/data/ingest-tokens
+    # ops: the platform's Alertmanager and log shipper post here.
     networks:
       - edge
+      - ops
 
   notebook-web:
     logging:
@@ -60,4 +76,8 @@ services:
 networks:
   edge:
     name: sderickson-edge
+    external: true
+  # The platform's monitoring network (deploy/), joined only by the monolith.
+  ops:
+    name: sderickson-ops
     external: true

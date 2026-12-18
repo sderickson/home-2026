@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-service",
+  "saf": {
+    "kind": "app"
+  },
   "description": "Service package for hub",
   "type": "module",
   "exports": {
@@ -17,11 +20,15 @@
   "dependencies": {
     "@saflib/env": "*",
     "@saflib/express": "*",
+    "@saflib/jobs-http": "*",
     "@saflib/monorepo": "*",
     "@saflib/node": "*",
+    "@sderickson/hub-cron": "*",
     "@sderickson/hub-db": "*",
     "@sderickson/hub-http": "*",
-    "@sderickson/hub-service-common": "*"
+    "@sderickson/hub-jobs": "*",
+    "@sderickson/hub-service-common": "*",
+    "@sderickson/hub-spec": "*"
   },
   "devDependencies": {
     "@saflib/vitest": "*"

@@ -7,10 +7,6 @@ export const adminLinks: LinkMap = {
     subdomain,
     path: "/",
   },
-  users: {
-    subdomain,
-    path: "/users",
-  },
   cronJobs: {
     subdomain,
     path: "/cron-jobs",
@@ -42,14 +38,6 @@ export const adminLinks: LinkMap = {
   opsTokens: {
     subdomain,
     path: "/ops-tokens",
-  },
-  support: {
-    subdomain,
-    path: "/support",
-  },
-  supportTicket: {
-    subdomain,
-    path: "/support/:id",
   },
   emails: {
     subdomain,

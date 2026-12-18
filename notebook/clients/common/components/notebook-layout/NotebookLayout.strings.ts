@@ -1,3 +1,4 @@
+/** Copy for NotebookLayout: the app bar, menus and Help. */
 export const base_layout = {
   nav_title: "Notebook Logo",
   nav_app: "App",
@@ -6,5 +7,6 @@ export const base_layout = {
   nav_login: "Login",
   nav_sign_up: "Sign Up",
   nav_logout: "Logout",
+  nav_help: "Help",
   dev_sidebar_title: "Development",
 } as const;

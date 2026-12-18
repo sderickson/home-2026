@@ -3,7 +3,7 @@ import { DynamicNotebookLayout } from "@sderickson/notebook-clients-common/compo
 </script>
 
 <template>
-  <DynamicNotebookLayout require-auth>
+  <DynamicNotebookLayout require-auth show-support>
     <router-view />
   </DynamicNotebookLayout>
 </template>

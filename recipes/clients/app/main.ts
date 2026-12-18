@@ -14,6 +14,8 @@ const startSpa = createSpaMain({
   clientName: "app.recipes",
   // Library SDKs (ops, users, jobs, ...) call the recipes API (api.recipes.<domain>).
   apiSubdomain: "api.recipes",
+  // Help tickets go to hub's API, which keeps every product's tickets.
+  libraryApiSubdomains: { support: "hub" },
   spa: Spa,
   createRouter: createAppRouter,
   strings: app_strings,

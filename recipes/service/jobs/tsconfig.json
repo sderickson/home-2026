@@ -23,9 +23,6 @@
       "path": "../../../saflib/ops/ops-spec"
     },
     {
-      "path": "../../../saflib/support/support-spec"
-    },
-    {
       "path": "../common"
     },
     {

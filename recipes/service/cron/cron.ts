@@ -17,15 +17,6 @@ export const recipesCronJobs: JobsMap = {
       request: { body: {} },
     },
   },
-  // Support tickets waiting on the user: a reminder after a week, closed a
-  // week after that. Disabled until an admin turns it on.
-  supportAutoClose: {
-    schedule: "0 15 * * *",
-    enqueue: {
-      operationId: "runSupportAutoCloseMaintenance",
-      request: { body: {} },
-    },
-  },
   // BEGIN WORKFLOW AREA job-map FOR cron/add-job
   // END WORKFLOW AREA
 };

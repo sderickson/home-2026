@@ -14,7 +14,7 @@
     "verify": "saf-verify",
     "publish": "saf-dev-site review publish --url http://localhost:3299 --submodule saflib",
     "land": "saf-dev-site review land --url http://localhost:3299 --submodule saflib --check 'npm run verify'",
-    "deploy": "npm run deploy-if-changed -w @sderickson/deploy && npm run deploy-if-changed -w @sderickson/hub-deploy && npm run deploy-if-changed -w @sderickson/recipes-deploy",
+    "deploy": "npm run deploy-if-changed -w @sderickson/deploy && npm run deploy-if-changed -w @sderickson/hub-deploy && npm run deploy-if-changed -w @sderickson/recipes-deploy && npm run deploy-if-changed -w @sderickson/notebook-deploy",
     "land-and-deploy": "npm run land && if [ \"$(git rev-parse HEAD)\" != \"$(git rev-parse origin/main)\" ]; then echo 'land-and-deploy: not on origin/main after land (uncommitted changes?); deploy with npm run deploy once it is.' >&2; exit 1; fi && npm run deploy",
     "ops-session:hub": "node saflib/ops/ops-http/bin/ops-session.ts start --name hub --api https://hub.scotterickson.info --op-ref 'op://Private/scotterickson.info hub token/credential'",
     "ops:hub": "node saflib/ops/ops-http/bin/ops-session.ts call --name hub",
@@ -41,8 +41,8 @@
   "overrides": {
     "vue-router": "^5.0.0",
     "vuetify": "^4.1.6",
-    "vite": "8.3.6",
-    "rolldown": "~1.2.16",
+    "vite": "8.3.7",
+    "rolldown": "~1.2.18",
     "better-sqlite3": "12.11.1",
     "vue": "3.5.45",
     "@vue/compiler-core": "3.5.45",
@@ -70,7 +70,9 @@
       "baseline": "recipes/import-boundaries.baseline.json",
       "scope": [
         "dir:recipes/**",
-        "dir:notebook/**"
+        "dir:notebook/**",
+        "dir:hub/**",
+        "dir:clients/**"
       ]
     }
   },

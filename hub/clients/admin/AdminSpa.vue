@@ -24,12 +24,18 @@ useRefreshOpsAfterMutations();
 configureUserLinks({
   user: (id) => `${adminLinks.users.path}?id=${encodeURIComponent(id)}`,
   serverLogs: (id) => `${adminLinks.opsLogs.path}?user=${encodeURIComponent(id)}`,
+  jobs: (id) => `${adminLinks.jobs.path}?user=${encodeURIComponent(id)}`,
 });
 
 // Request and job ids link to where you'd look next while debugging.
 configureIdLinks({
   r: (id) => [
     { label: "Server logs for this request", to: `${adminLinks.opsLogs.path}?id=${encodeURIComponent(id)}` },
+    { label: "Jobs from this request", to: `${adminLinks.jobs.path}?request=${encodeURIComponent(id)}` },
+  ],
+  j: (id) => [
+    { label: "Open job", to: `${adminLinks.jobs.path}?job=${encodeURIComponent(id)}` },
+    { label: "Server logs for this job", to: `${adminLinks.opsLogs.path}?id=${encodeURIComponent(id)}` },
   ],
 });
 
@@ -63,6 +69,13 @@ const groups = computed<AdminNavGroup[]>(() => [
         match: sectionMatch("issues"),
       },
       { ...adminLinks.opsLogs, name: "Logs", match: sectionMatch("logs") },
+      {
+        ...adminLinks.jobs,
+        name: "Jobs",
+        badge: badges.value.tiles["jobs"],
+        badgeColor: "error",
+        match: sectionMatch("jobs"),
+      },
       { ...adminLinks.opsMetrics, name: "Metrics", match: sectionMatch("metrics") },
       {
         ...adminLinks.opsDependencies,

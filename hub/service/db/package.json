@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-db",
+  "saf": {
+    "kind": "db"
+  },
   "description": "Database package for hub.",
   "private": true,
   "type": "module",

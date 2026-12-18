@@ -2,10 +2,13 @@ import { configureSupport } from "@saflib/support-vue/composables/support-contex
 import { getDeploymentName } from "@saflib/vue/lib/wip-env";
 
 /**
- * App-wide context for support tickets filed from the Help dialog. Import
- * once from each SPA that shows it (`showSupport` on the layout); pages add
- * their own with `useSupportContext`.
+ * Support for SPAs that show the Help dialog (`showSupport` on the layout):
+ * import once from each, and pass `libraryApiSubdomains: { support: "hub" }`
+ * to `createSpaMain`. Tickets go to hub's API, which keeps every product's
+ * tickets, so a user has one support history (in hub's account) and staff
+ * answer them in hub's admin. Each ticket says it came from recipes; pages
+ * add their own context with `useSupportContext`.
  */
 configureSupport({
-  collectContext: () => ({ deployment: getDeploymentName() ?? null }),
+  collectContext: () => ({ product: "recipes", deployment: getDeploymentName() ?? null }),
 });

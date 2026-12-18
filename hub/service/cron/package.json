@@ -1,0 +1,30 @@
+{
+  "name": "@sderickson/hub-cron",
+  "saf": {
+    "kind": "domain"
+  },
+  "description": "Cron service for the hub product",
+  "type": "module",
+  "exports": {
+    ".": "./cron.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@saflib/cron-db": "*",
+    "@saflib/cron-http": "*",
+    "@saflib/drizzle": "*",
+    "@saflib/env": "*",
+    "@saflib/monorepo": "*",
+    "@saflib/node": "*",
+    "@sderickson/hub-service-common": "*"
+  },
+  "devDependencies": {
+    "@saflib/vitest": "*"
+  },
+  "sideEffects": false
+}

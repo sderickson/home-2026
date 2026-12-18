@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-auth-spa",
+  "saf": {
+    "kind": "spa"
+  },
   "private": true,
   "type": "module",
   "exports": {

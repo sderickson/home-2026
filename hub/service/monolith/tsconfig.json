@@ -29,12 +29,6 @@
       "path": "../common"
     },
     {
-      "path": "../db"
-    },
-    {
-      "path": "../http"
-    },
-    {
       "path": "../hub-service"
     },
     {

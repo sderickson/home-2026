@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-admin-spa",
+  "saf": {
+    "kind": "spa"
+  },
   "private": true,
   "type": "module",
   "exports": {
@@ -17,8 +20,10 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@saflib/cron-vue": "*",
     "@saflib/email-vue": "*",
     "@saflib/errors-vue": "*",
+    "@saflib/jobs-vue": "*",
     "@saflib/links": "*",
     "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",
@@ -29,7 +34,6 @@
     "@saflib/vue": "*",
     "@sderickson/hub-clients-common": "*",
     "@sderickson/hub-links": "*",
-    "@sderickson/hub-sdk": "*",
     "@sderickson/notebook-links": "*",
     "@sderickson/recipes-links": "*",
     "@sderickson/recipes-sdk": "*",

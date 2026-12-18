@@ -15,14 +15,6 @@
     "./run": "./run.ts"
   },
   "dependencies": {
-    "@sderickson/notebook-audit": "*",
-    "@sderickson/notebook-cron": "*",
-    "@sderickson/notebook-db": "*",
-    "@sderickson/notebook-http": "*",
-    "@sderickson/notebook-http-app": "*",
-    "@sderickson/notebook-jobs": "*",
-    "@sderickson/notebook-service-common": "*",
-    "@sderickson/notebook-spec": "*",
     "@saflib/env": "*",
     "@saflib/errors-service": "*",
     "@saflib/express": "*",
@@ -30,9 +22,16 @@
     "@saflib/monorepo": "*",
     "@saflib/node": "*",
     "@saflib/ory-kratos-http": "*",
-    "@saflib/secret-store": "*",
-    "@saflib/vendors-loki": "*",
-    "@saflib/vendors-sentry-node": "*"
+    "@saflib/vendors-infisical": "*",
+    "@sderickson/notebook-audit": "*",
+    "@sderickson/notebook-cron": "*",
+    "@sderickson/notebook-db": "*",
+    "@sderickson/notebook-http": "*",
+    "@sderickson/notebook-http-app": "*",
+    "@sderickson/notebook-jobs": "*",
+    "@sderickson/notebook-ops": "*",
+    "@sderickson/notebook-service-common": "*",
+    "@sderickson/notebook-spec": "*"
   },
   "sideEffects": false,
   "imports": {

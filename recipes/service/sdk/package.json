@@ -34,7 +34,7 @@
     "@saflib/vue": "*",
     "@sderickson/recipes-markdown": "*",
     "@sderickson/recipes-spec": "*",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "msw": "^2.0.0"
   },
   "msw": {

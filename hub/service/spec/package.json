@@ -1,5 +1,8 @@
 {
   "name": "@sderickson/hub-spec",
+  "saf": {
+    "kind": "spec"
+  },
   "description": "API specs for the hub service",
   "type": "module",
   "exports": {
