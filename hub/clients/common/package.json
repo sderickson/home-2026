@@ -23,6 +23,8 @@
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
+    "@saflib/cron-vue": "*",
+    "@saflib/jobs-vue": "*",
     "@saflib/links": "*",
     "@saflib/ops-vue": "*",
     "@saflib/ory-kratos-sdk": "*",

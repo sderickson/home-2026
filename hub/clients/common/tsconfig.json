@@ -4,6 +4,12 @@
   ],
   "references": [
     {
+      "path": "../../../saflib/cron/cron-vue"
+    },
+    {
+      "path": "../../../saflib/jobs/jobs-vue"
+    },
+    {
       "path": "../../../saflib/links"
     },
     {

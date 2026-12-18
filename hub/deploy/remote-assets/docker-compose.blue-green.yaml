@@ -26,6 +26,9 @@ services:
       - /opt/hub/identity:/app/hub/service/identity/data
       - /opt/hub/identity-http:/app/saflib/identity/identity-http/data
       - /opt/hub/ops:/app/hub/service/ops/data
+      # Jobs queue and cron schedules (on/off, last run).
+      - /opt/hub/jobs:/app/hub/service/jobs/data
+      - /opt/hub/cron:/app/hub/service/cron/data
       # The platform Kratos's SQLite directory, so app backups include
       # identities (the app user needs write access for SQLite's -shm file).
       - /opt/kratos/data:/kratos-data

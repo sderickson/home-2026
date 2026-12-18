@@ -1,4 +1,10 @@
+import { createCronHealthCheck, createCronRouter, cronDigestTile } from "@saflib/cron-http";
+import { cronDb } from "@saflib/cron-db";
 import { createProductHttpApp } from "@saflib/express";
+import { createJobsHealthCheck, createJobsRouter, jobsDiagnosticProbe, jobsDigestTile } from "@saflib/jobs-http";
+import { jobsDb } from "@saflib/jobs-db";
+import { getHubCronDbKey, hubCronJobs } from "@sderickson/hub-cron";
+import { getHubJobsDbKey } from "@sderickson/hub-jobs";
 import { isDevelopmentDeployment } from "@saflib/env";
 import { createEmailsRouter } from "@saflib/email-service";
 import { resolveEmailServiceFromEnv } from "@saflib/vendors-brevo";
@@ -29,8 +35,8 @@ import {
 /**
  * Creates the HTTP server for the hub service: `createProductHttpApp` with
  * hub's context, error reporting (and dev observability) before the auth
- * gate, and the platform routers (ops, support, site-admin identities) after
- * it. Hub has no feature routers of its own.
+ * gate, and the platform routers (ops, support, jobs, cron, site-admin
+ * identities) after it. Hub has no feature routers of its own.
  */
 export function createHubHttpApp(options: HubServiceContextOptions) {
   const context = makeContext({ hubDbKey: options.hubDbKey ?? hubDb.connect() });
@@ -69,10 +75,19 @@ export function createHubHttpApp(options: HubServiceContextOptions) {
           probeCheck("hub-db", async () => {
             hubDbManager.get(context.hubDbKey)!.$client.prepare("select 1").get();
           }),
+          createJobsHealthCheck({ getDbKey: getHubJobsDbKey }),
+          createCronHealthCheck({ getDbKey: getHubCronDbKey }),
           kratosCheck(),
         ],
         // Overview tiles beyond the ops API's own.
-        digestTiles: [supportDigestTile({ getDbKey: getHubSupportDbKey })],
+        digestTiles: [
+          supportDigestTile({ getDbKey: getHubSupportDbKey }),
+          jobsDigestTile({ getDbKey: getHubJobsDbKey }),
+          cronDigestTile({ getDbKey: getHubCronDbKey, jobs: hubCronJobs }),
+        ],
+        // Self-test probes beyond the ops API's own: a job that fails on
+        // purpose (allowed in hub-jobs' trigger map).
+        diagnosticProbes: [jobsDiagnosticProbe({ getDbKey: getHubJobsDbKey })],
         // Support tickets for agents: read, note, draft (GET/POST /ops/support/*),
         // and marked deployed by commits' Support-Ticket: trailers.
         support: opsSupportSource({ getDbKey: getHubSupportDbKey }),
@@ -80,7 +95,16 @@ export function createHubHttpApp(options: HubServiceContextOptions) {
         backupDatabases: [
           { name: "main", path: () => hubDb.getDbPath(context.hubDbKey) ?? null },
           { name: "support", path: () => supportDb.getDbPath(getHubSupportDbKey()) ?? null },
+          { name: "jobs", path: () => jobsDb.getDbPath(getHubJobsDbKey()) ?? null },
+          { name: "cron", path: () => cronDb.getDbPath(getHubCronDbKey()) ?? null },
         ],
+      }),
+      createJobsRouter({ dbKey: getHubJobsDbKey() }),
+      createCronRouter({
+        dbKey: getHubCronDbKey(),
+        jobs: hubCronJobs,
+        // Ticks enqueue via runHubCron in the service; the router is admin-only.
+        enqueueJob: async () => ({}),
       }),
       // Support tickets: users' own (/support), site admins' (/admin/support)
       // and the daily reminder/auto-close job's target.

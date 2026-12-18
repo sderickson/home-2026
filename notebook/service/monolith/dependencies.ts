@@ -1,4 +1,8 @@
-import { configureSecretStore } from "@saflib/vendors-infisical";
+import {
+  configureSecretStore,
+  getSecretStore,
+} from "@saflib/vendors-infisical";
+import { configureInternalAssertionKeys } from "@saflib/node";
 import { getEmailClient } from "@sderickson/notebook-service-common/email";
 // BEGIN WORKFLOW AREA integration-imports FOR integrations/init
 
@@ -20,6 +24,8 @@ export async function initializeDependencies(): Promise<void> {
   if (initialized) return;
 
   configureSecretStore();
+  // Signs and checks internal calls: cron enqueuing jobs, jobs calling the API.
+  await configureInternalAssertionKeys(getSecretStore());
 
   // BEGIN WORKFLOW AREA integration-configure FOR integrations/init
 

@@ -60,6 +60,8 @@ const opsLinks = {
   dependencies: adminLinks.opsDependencies.path,
   "security-scans": adminLinks.scans.path,
   support: adminLinks.support.path,
+  jobs: `${adminLinks.jobs.path}?status=dead`,
+  cron: adminLinks.cronJobs.path,
   diagnostics: adminLinks.diagnostics.path,
 };
 

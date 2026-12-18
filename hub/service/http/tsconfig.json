@@ -5,6 +5,12 @@
       "path": "../../../saflib/analytics/analytics-http"
     },
     {
+      "path": "../../../saflib/cron/cron-db"
+    },
+    {
+      "path": "../../../saflib/cron/cron-http"
+    },
+    {
       "path": "../../../saflib/email/email-service"
     },
     {
@@ -15,6 +21,12 @@
     },
     {
       "path": "../../../saflib/express"
+    },
+    {
+      "path": "../../../saflib/jobs/jobs-db"
+    },
+    {
+      "path": "../../../saflib/jobs/jobs-http"
     },
     {
       "path": "../../../saflib/links"
@@ -53,7 +65,13 @@
       "path": "../common"
     },
     {
+      "path": "../cron"
+    },
+    {
       "path": "../db"
+    },
+    {
+      "path": "../jobs"
     },
     {
       "path": "../ops"

@@ -20,8 +20,10 @@
     "typecheck": "vue-tsc -b"
   },
   "dependencies": {
+    "@saflib/cron-vue": "*",
     "@saflib/email-vue": "*",
     "@saflib/errors-vue": "*",
+    "@saflib/jobs-vue": "*",
     "@saflib/links": "*",
     "@saflib/ops-sdk": "*",
     "@saflib/ops-vue": "*",

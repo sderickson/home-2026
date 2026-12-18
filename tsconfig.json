@@ -32,6 +32,9 @@
       "path": "./hub/service/common"
     },
     {
+      "path": "./hub/service/cron"
+    },
+    {
       "path": "./hub/service/db"
     },
     {
@@ -39,6 +42,9 @@
     },
     {
       "path": "./hub/service/hub-service"
+    },
+    {
+      "path": "./hub/service/jobs"
     },
     {
       "path": "./hub/service/kratos-courier"

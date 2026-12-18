@@ -3,6 +3,7 @@ import {
   getSecretStore,
 } from "@saflib/vendors-infisical";
 import { configureEmail } from "@saflib/vendors-brevo";
+import { configureInternalAssertionKeys } from "@saflib/node";
 import { configureAnalytics } from "@saflib/vendors-posthog";
 import { setEmailClient } from "@sderickson/recipes-service-common";
 import { configureUnsplash } from "@sderickson/recipes-unsplash";
@@ -23,6 +24,8 @@ export async function initializeDependencies(): Promise<void> {
 
   configureSecretStore();
   const store = getSecretStore();
+  // Signs and checks internal calls: cron enqueuing jobs, jobs calling the API.
+  await configureInternalAssertionKeys(store);
   setEmailClient(await configureEmail(store));
   await configureUnsplash(store);
   // Product events: PostHog when POSTHOG_PROJECT_API_KEY is set, else

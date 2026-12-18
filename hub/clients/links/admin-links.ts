@@ -7,6 +7,14 @@ export const adminLinks: LinkMap = {
     subdomain,
     path: "/",
   },
+  cronJobs: {
+    subdomain,
+    path: "/cron-jobs",
+  },
+  jobs: {
+    subdomain,
+    path: "/jobs",
+  },
   users: {
     subdomain,
     path: "/users",
