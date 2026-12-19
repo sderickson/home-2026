@@ -19,7 +19,9 @@
     "ops-session:hub": "node saflib/ops/ops-http/bin/ops-session.ts start --name hub --api https://hub.scotterickson.info --op-ref 'op://Private/scotterickson.info hub token/credential'",
     "ops:hub": "node saflib/ops/ops-http/bin/ops-session.ts call --name hub",
     "ops-session:recipes": "node saflib/ops/ops-http/bin/ops-session.ts start --name recipes --api https://api.recipes.scotterickson.info --op-ref 'op://Private/scotterickson.info recipes bot token/credential'",
-    "ops:recipes": "node saflib/ops/ops-http/bin/ops-session.ts call --name recipes"
+    "ops:recipes": "node saflib/ops/ops-http/bin/ops-session.ts call --name recipes",
+    "ops-session:notebook": "node saflib/ops/ops-http/bin/ops-session.ts start --name notebook --api https://api.notebook.scotterickson.info --op-ref 'op://Private/scotterickson.info notebook bot token/credential'",
+    "ops:notebook": "node saflib/ops/ops-http/bin/ops-session.ts call --name notebook"
   },
   "author": "Scott Erickson <sderickson@gmail.com>",
   "workspaces": [
