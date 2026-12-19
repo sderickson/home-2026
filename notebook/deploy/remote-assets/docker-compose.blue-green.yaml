@@ -26,13 +26,13 @@ services:
       # The deploy's release stamp (saf-deploy), recorded on each boot.
       - ./release:/etc/saf/release:ro
       # Ops tokens, persisted logs and issues (the ops API).
-      - /opt/notebook/ops:/app/notebook/service/ops/data
-      - /opt/notebook/cron:/app/notebook/service/cron/data
-      - /opt/notebook/jobs:/app/notebook/service/jobs/data
-      - /opt/notebook/audit:/app/notebook/service/audit/data
-      - /opt/notebook/db:/app/notebook/service/db/data
-      - /opt/notebook/identity:/app/notebook/service/identity/data
-      - /opt/notebook/identity-http:/app/saflib/identity/identity-http/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/ops:/app/notebook/service/ops/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/cron:/app/notebook/service/cron/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/jobs:/app/notebook/service/jobs/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/audit:/app/notebook/service/audit/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/db:/app/notebook/service/db/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/identity:/app/notebook/service/identity/data
+      - ${SAF_DATA_DIR:-/opt}/notebook/identity-http:/app/saflib/identity/identity-http/data
     env_file:
       - ./env.notebook.config
       - ./.env.notebook.secrets

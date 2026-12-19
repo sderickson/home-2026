@@ -22,16 +22,16 @@ services:
     volumes:
       # The deploy's release stamp (saf-deploy), recorded on each boot.
       - ./release:/etc/saf/release:ro
-      - /opt/hub/db:/app/hub/service/db/data
-      - /opt/hub/identity:/app/hub/service/identity/data
-      - /opt/hub/identity-http:/app/saflib/identity/identity-http/data
-      - /opt/hub/ops:/app/hub/service/ops/data
+      - ${SAF_DATA_DIR:-/opt}/hub/db:/app/hub/service/db/data
+      - ${SAF_DATA_DIR:-/opt}/hub/identity:/app/hub/service/identity/data
+      - ${SAF_DATA_DIR:-/opt}/hub/identity-http:/app/saflib/identity/identity-http/data
+      - ${SAF_DATA_DIR:-/opt}/hub/ops:/app/hub/service/ops/data
       # Jobs queue and cron schedules (on/off, last run).
-      - /opt/hub/jobs:/app/hub/service/jobs/data
-      - /opt/hub/cron:/app/hub/service/cron/data
+      - ${SAF_DATA_DIR:-/opt}/hub/jobs:/app/hub/service/jobs/data
+      - ${SAF_DATA_DIR:-/opt}/hub/cron:/app/hub/service/cron/data
       # The platform Kratos's SQLite directory, so app backups include
       # identities (the app user needs write access for SQLite's -shm file).
-      - /opt/kratos/data:/kratos-data
+      - ${SAF_DATA_DIR:-/opt}/kratos/data:/kratos-data
     env_file:
       - ./env.hub.config
       - ./.env.hub.secrets
