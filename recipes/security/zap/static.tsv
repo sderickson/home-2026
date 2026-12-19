@@ -3,4 +3,5 @@
 10015	IGNORE	(Re-examine Cache-control: hashed static assets are meant to be cached)
 10049	IGNORE	(Storable and Cacheable Content: static HTML and hashed assets are meant to be cached)
 10050	IGNORE	(Retrieved from Cache: expected for cacheable static assets behind a CDN)
+10055	IGNORE	(CSP: VitePress pages need inline scripts and styles, and connect-src allows https: for analytics. Same policy as the hub root, scanned with spa.tsv)
 10109	IGNORE	(Modern Web Application: informational spider hint)
