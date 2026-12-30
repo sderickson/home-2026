@@ -1,11 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { kratosPublicOrigin } from "@saflib/security/origins/urls";
+import { kratosPublicOrigin, spaOrigin } from "@saflib/security/origins/urls";
 
 /**
  * Kratos must reject off-site return_to values (kratos.yml allowed_return_urls).
  */
-const domain = process.env.DOMAIN ?? "docker.localhost";
-const protocol = process.env.PROTOCOL ?? "http";
 
 test.describe("open redirect", () => {
   test("Kratos login browser flow rejects external https return_to", async ({
@@ -32,7 +30,7 @@ test.describe("open redirect", () => {
   test("Kratos login browser flow accepts same-site app.recipes return_to", async ({
     request,
   }) => {
-    const okReturn = `${protocol}://app.recipes.${domain}/`;
+    const okReturn = `${spaOrigin("app.recipes")}/`;
     const res = await request.get(
       `${kratosPublicOrigin()}/self-service/login/browser?${new URLSearchParams(
         {
@@ -55,7 +53,7 @@ test.describe("open redirect", () => {
   }) => {
     await context.clearCookies();
     await page.goto(
-      `${protocol}://auth.${domain}/new-login?${new URLSearchParams({
+      `${spaOrigin("auth")}/new-login?${new URLSearchParams({
         return_to: "https://evil.example/account",
       })}`,
       { waitUntil: "domcontentloaded" },

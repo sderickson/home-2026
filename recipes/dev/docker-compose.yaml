@@ -10,8 +10,9 @@ services:
       dockerfile: ./recipes/dev/Dockerfile
     env_file:
       - ./env.caddy
+    # On this machine only, at the repo's own port (PUBLIC_HTTP_PORT in env.dev).
     ports:
-      - 80:80
+      - "127.0.0.1:8110:80"
     # The dev-site runs as its own stack (`npm run dev-site`) on host port 3099.
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -50,6 +51,7 @@ services:
     environment:
       - CLIENT_SUBDOMAINS=recipes,app.recipes,admin.recipes
       - DOMAIN=docker.localhost
+      - PUBLIC_HTTP_PORT=8110
       - DEPLOYMENT_NAME=${DEPLOYMENT_NAME}
       - PROTOCOL=${PROTOCOL}
       - SERVICE_SUBDOMAINS=api.recipes

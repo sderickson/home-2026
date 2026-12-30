@@ -5,6 +5,7 @@ import {
   type LoginPageFixture,
   type RegistrationPageFixture,
 } from "@saflib/ory-kratos-spa/fixtures";
+import { publicHost } from "@saflib/env";
 import { getUniqueEmail } from "@saflib/playwright";
 
 type RegisterFixtures = {
@@ -24,7 +25,7 @@ test("register, logout, and login", async ({
 }) => {
   const uniqueEmail = getUniqueEmail();
 
-  await page.goto("http://docker.localhost/");
+  await page.goto(`http://${publicHost()}/`);
   await page.getByRole("link", { name: "Register" }).click();
   await registrationPage.toBeVisible();
   await registrationPage.completeRegistration(uniqueEmail, "packtofu");

@@ -1,8 +1,9 @@
 services:
   caddy:
     image: caddy:2.11.2
+    # On this machine only, at the repo's own port (PUBLIC_HTTP_PORT in env.dev).
     ports:
-      - 80:80
+      - "127.0.0.1:8110:80"
     volumes:
       - ./caddy-config:/etc/caddy/
       # Satellite products' routes (notebook): their dev stacks include this one
@@ -43,6 +44,7 @@ services:
     environment:
       - CLIENT_SUBDOMAINS=,app,auth,account,admin
       - DOMAIN=docker.localhost
+      - PUBLIC_HTTP_PORT=8110
       - DEPLOYMENT_NAME=${DEPLOYMENT_NAME}
       - PROTOCOL=${PROTOCOL}
       - SERVICE_SUBDOMAINS=hub

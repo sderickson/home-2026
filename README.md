@@ -65,7 +65,7 @@ Once you have completed the `product/init` workflow, you can run various tests t
   - Run `npm run test`.
 
 - **Run site locally**
-  - In `{product-name}/dev`, run `npm run dev`. Navigate to `http://{product-name}.docker.localhost/` in your browser to test the stub site.
+  - In `{product-name}/dev`, run `npm run dev`. Navigate to `http://{product-name}.docker.localhost:8110/` in your browser to test the stub site.
   - In `deploy`, run `npm run build`, and then `npm run prod-local`. Navigate to `http://{productName}.docker.localhost/` in your browser to test the production build locally.
 
 At this point you should be able to make changes and see them reflected in the browser. If you run `npm run dev`, the frontend uses Vite's HMR so changes will be reflected in real time. Server-side changes will require a dev server restart, and seeing any changes in `prod-local` will require another `npm run build`.

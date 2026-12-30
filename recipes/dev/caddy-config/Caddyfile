@@ -23,7 +23,7 @@ http://admin.recipes.docker.localhost {
 
 # Recipes' account moved to hub's.
 http://account.recipes.docker.localhost {
-	redir http://account.docker.localhost{path}?from=recipes
+	redir http://account.docker.localhost:8110{path}?from=recipes
 }
 
 # Hub client subdomains → static builds served by caddy

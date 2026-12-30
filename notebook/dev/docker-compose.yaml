@@ -1,7 +1,7 @@
 name: sderickson-notebook-dev
 
 # notebook's dev stack. notebook is a satellite of hub: this includes hub's
-# dev stack (Caddy on :80, Kratos, hub's monolith and clients) and adds
+# dev stack (Caddy on :8110, Kratos, hub's monolith and clients) and adds
 # notebook's own services. notebook's routes (sites/notebook.Caddyfile) are mounted into
 # hub's Caddy through SAF_DEV_SITES (env.include). Run one satellite's dev
 # stack at a time; they share hub's.

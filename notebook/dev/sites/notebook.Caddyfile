@@ -14,7 +14,7 @@ http://app.notebook.docker.localhost, http://admin.notebook.docker.localhost {
 }
 
 http://api.notebook.docker.localhost {
-	import cors "^http://((app|admin)\.)?notebook\.docker\.localhost$"
+	import cors "^http://((app|admin)\.)?notebook\.docker\.localhost:8110$"
 	@public_monolith path /health /csp-violations /user-configs/unsubscribe-marketing /dev/logs /dev/logs/stream
 	handle @public_monolith {
 		reverse_proxy notebook-monolith:3001 {
