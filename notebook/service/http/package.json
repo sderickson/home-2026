@@ -23,15 +23,12 @@
     "@sderickson/notebook-spec": "*",
     "@saflib/drizzle": "*",
     "@saflib/express": "*",
-    "@saflib/jobs-http": "*",
     "@saflib/monorepo": "*",
     "@saflib/node": "*",
     "@saflib/utils": "*"
   },
   "devDependencies": {
     "@sderickson/notebook-http-app": "*",
-    "@sderickson/notebook-jobs": "*",
-    "@saflib/jobs-db": "*",
     "@saflib/vitest": "*",
     "supertest": "^7.0.0"
   },

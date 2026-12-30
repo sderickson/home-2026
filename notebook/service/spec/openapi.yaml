@@ -5,15 +5,6 @@ info:
   description: API specification for the notebook service
 
 paths:
-  /jobs-demo/start:
-    post:
-      $ref: "./routes/jobs-demo/start.yaml#/startJobsDemo"
-  /jobs-demo/step-b:
-    post:
-      $ref: "./routes/jobs-demo/step-b.yaml#/jobsDemoStepB"
-  /jobs-demo/step-c:
-    post:
-      $ref: "./routes/jobs-demo/step-c.yaml#/jobsDemoStepC"
   /user-configs/mine:
     get:
       $ref: "./routes/user-configs/get-mine.yaml#/getMineUserConfigs"

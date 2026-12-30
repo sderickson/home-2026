@@ -43,10 +43,9 @@ const validationSpec = asOpenApiDocument({
 });
 
 describe("baseTriggerMap / baseJobOperations", () => {
-  it("defines the demo chain contract", () => {
-    expect(baseTriggerMap.startJobsDemo).toEqual(["jobsDemoStepB"]);
-    expect(baseTriggerMap.jobsDemoStepB).toEqual(["jobsDemoStepC"]);
-    expect(baseTriggerMap["cron:jobsDemoKick"]).toEqual(["jobsDemoStepB"]);
+  it("lets the diagnostics self-test and the backups cron enqueue their jobs", () => {
+    expect(baseTriggerMap.runOpsDiagnosticProbe).toEqual(["raiseTestErrorMaintenance"]);
+    expect(baseTriggerMap["cron:backups"]).toEqual(["runOpsBackupsMaintenance"]);
     // BEGIN WORKFLOW AREA cron-trigger-map-assert FOR cron/add-job
 
 

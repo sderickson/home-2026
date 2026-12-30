@@ -5,13 +5,11 @@ import {
   baseServiceStorage,
   type NotebookServiceContext,
 } from "@sderickson/notebook-service-common/context";
-import { jobsDemoJobs } from "./jobs/jobs-demo/index.ts";
 // BEGIN WORKFLOW AREA job-imports FOR cron/add-job
 
 // END WORKFLOW AREA
 
 export const baseJobs: JobsMap = {
-  ...jobsDemoJobs,
   // The app's daily backups (Status: Backups). Disabled until an admin turns it on.
   backups: {
     schedule: "0 3 * * *",
