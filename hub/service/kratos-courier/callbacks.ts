@@ -10,6 +10,17 @@ import type {
 const NO_REPLY_EMAIL = `scotterickson.info <noreply@scotterickson.info>`;
 
 /**
+ * Logs one courier email by user id, never by address. The code or link lets
+ * whoever reads it take over the account, so it's only added in development,
+ * where the log is how you get it.
+ */
+function logCourierEmail(kind: string, userId: string, secret = "") {
+  const { log } = getSafReporters();
+  const detail = process.env.NODE_ENV === "development" ? `: ${secret}` : "";
+  log.info(`${kind} email for ${userId}${detail}`);
+}
+
+/**
  * Courier callbacks that send Kratos' emails through `email`. Each monolith
  * that receives Kratos courier requests passes its own email client.
  */
@@ -19,9 +30,8 @@ export function createCourierCallbacks(
   async function onVerificationCodeValid(
     payload: VerificationCodeValidPayload,
   ) {
-    const { log } = getSafReporters();
     const { user, verificationUrl } = payload;
-    log.info(`Verification code email for ${user.id}: ${verificationUrl}`);
+    logCourierEmail("Verification code", user.id, verificationUrl);
     await email.sendEmail({
       to: user.email,
       from: NO_REPLY_EMAIL,
@@ -31,9 +41,8 @@ export function createCourierCallbacks(
   }
 
   async function onRecoveryCodeValid(payload: RecoveryCodeValidPayload) {
-    const { log } = getSafReporters();
     const { user, recoveryCode } = payload;
-    log.info(`Recovery code email for ${user.id}: ${recoveryCode}`);
+    logCourierEmail("Recovery code", user.id, recoveryCode);
     await email.sendEmail({
       to: user.email,
       from: NO_REPLY_EMAIL,
@@ -43,9 +52,8 @@ export function createCourierCallbacks(
   }
 
   async function onRecoveryValid(payload: RecoveryValidPayload) {
-    const { log } = getSafReporters();
     const { user, recoveryUrl } = payload;
-    log.info(`Recovery email for ${user.id}: ${recoveryUrl}`);
+    logCourierEmail("Recovery", user.id, recoveryUrl);
     await email.sendEmail({
       to: user.email,
       from: NO_REPLY_EMAIL,
