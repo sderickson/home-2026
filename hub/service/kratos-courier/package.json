@@ -14,6 +14,14 @@
     "@saflib/ory-kratos-http": "*"
   },
   "devDependencies": {
-    "@saflib/monorepo": "*"
+    "@saflib/monorepo": "*",
+    "@saflib/vitest": "*",
+    "@types/supertest": "^7.0.0",
+    "supertest": "^7.0.0",
+    "winston-transport": "^4.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
   }
 }
