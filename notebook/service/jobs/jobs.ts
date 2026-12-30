@@ -24,15 +24,11 @@ import { operationJsonSpec as runOpsBackupsMaintenanceOperationJsonSpec } from "
 export const baseTriggerMap: TriggerMap = {
   // The admin's Diagnostics self-test enqueues a job that fails on purpose.
   runOpsDiagnosticProbe: ["raiseTestErrorMaintenance"],
-  startJobsDemo: ["jobsDemoStepB"],
-  jobsDemoStepB: ["jobsDemoStepC"],
   // HTTP/API callers → background targets (jobs/add-job).
   // BEGIN WORKFLOW AREA trigger-map FOR jobs/add-job
   // END WORKFLOW AREA
-  "cron:jobsDemoKick": ["jobsDemoStepB"],
   "cron:backups": ["runOpsBackupsMaintenance"],
-  // Cron job names → background targets (cron/add-job). Template stub uses the
-  // demo step so the golden product validates; replace operationId when adding.
+  // Cron job names → background targets (cron/add-job).
   // BEGIN WORKFLOW AREA cron-trigger-map FOR cron/add-job
 
   // END WORKFLOW AREA
@@ -40,8 +36,6 @@ export const baseTriggerMap: TriggerMap = {
 
 /** Per-target overrides (≤ 120s ceiling). */
 export const baseJobOperations: JobOperationConfigMap = {
-  jobsDemoStepB: { timeoutMs: 30_000, maxAttempts: 5 },
-  jobsDemoStepC: { timeoutMs: 30_000 },
   raiseTestErrorMaintenance: { timeoutMs: 30_000 },
   // Backs up every database; if they grow past this, split per database.
   runOpsBackupsMaintenance: { timeoutMs: 120_000, maxAttempts: 2 },

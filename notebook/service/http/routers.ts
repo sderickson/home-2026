@@ -1,5 +1,4 @@
 import type { Router } from "express";
-import { createJobsDemoRouter } from "./handlers/jobs-demo/index.ts";
 import { createAdminRouter } from "./handlers/admin/index.ts";
 import { createUserConfigsRouter } from "./handlers/user-configs/index.ts";
 
@@ -27,6 +26,5 @@ export function groupRouterMounts(): GroupRouterMount[] {
     // END WORKFLOW AREA
     { kind: "router", createRouter: createAdminRouter },
     { kind: "router", createRouter: createUserConfigsRouter },
-    { kind: "router", createRouter: createJobsDemoRouter },
   ];
 }

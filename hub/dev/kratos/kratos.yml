@@ -4,45 +4,45 @@ dsn: sqlite:///var/lib/sqlite/db.sqlite?_fk=true&mode=rwc
 
 serve:
   public:
-    base_url: http://kratos.docker.localhost/
+    base_url: http://kratos.docker.localhost:8110/
     cors:
       enabled: false
   admin:
     base_url: http://kratos:4434/
 
 selfservice:
-  default_browser_return_url: http://auth.docker.localhost/
+  default_browser_return_url: http://auth.docker.localhost:8110/
 
   # Permit return_to from any app on this dev domain (e.g. app.recipes.docker.localhost).
   # Root host is listed separately; *.docker.localhost does not match the apex.
   allowed_return_urls:
-    - http://docker.localhost/
-    - http://*.docker.localhost/
+    - http://docker.localhost:8110/
+    - http://*.docker.localhost:8110/
 
   flows:
     registration:
       enabled: true
       style: unified
-      ui_url: http://auth.docker.localhost/registration
+      ui_url: http://auth.docker.localhost:8110/registration
 
     login:
-      ui_url: http://auth.docker.localhost/login
+      ui_url: http://auth.docker.localhost:8110/login
 
     recovery:
       enabled: true
-      ui_url: http://auth.docker.localhost/recovery
+      ui_url: http://auth.docker.localhost:8110/recovery
 
     settings:
-      ui_url: http://account.docker.localhost/settings
+      ui_url: http://account.docker.localhost:8110/settings
       required_aal: highest_available
 
     logout:
       after:
-        default_browser_return_url: http://auth.docker.localhost/
+        default_browser_return_url: http://auth.docker.localhost:8110/
 
     verification:
       enabled: true
-      ui_url: http://auth.docker.localhost/verification
+      ui_url: http://auth.docker.localhost:8110/verification
       use: code
 
   methods:
@@ -66,8 +66,8 @@ selfservice:
           id: docker.localhost
           display_name: "Hub Dev"
           origins:
-            - http://auth.docker.localhost
-            - http://account.docker.localhost
+            - http://auth.docker.localhost:8110
+            - http://account.docker.localhost:8110
 
 session:
   whoami:

@@ -8,9 +8,6 @@
       "path": "../../../saflib/express"
     },
     {
-      "path": "../../../saflib/jobs/jobs-http"
-    },
-    {
       "path": "../../../saflib/monorepo"
     },
     {

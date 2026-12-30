@@ -1,3 +1,4 @@
+import { publicHost } from "@saflib/env";
 import { typedEnv } from "./env.ts";
 
 /**
@@ -5,5 +6,5 @@ import { typedEnv } from "./env.ts";
  * Used for absolute URLs in responses (e.g. file downloadUrl) when the SPA and API are on different subdomains.
  */
 export function getRecipesApiBaseUrl(): string {
-  return `${typedEnv.PROTOCOL}://api.recipes.${typedEnv.DOMAIN}`;
+  return `${typedEnv.PROTOCOL}://api.recipes.${publicHost()}`;
 }

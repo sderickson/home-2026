@@ -4,6 +4,7 @@ import type {
   RegistrationPageFixture,
   VerifyWallPageFixture,
 } from "@saflib/ory-kratos-spa/fixtures";
+import { appOrigin } from "@saflib/security/origins/urls";
 import { getCsrfToken, recipesApiOrigin } from "./http-helpers.ts";
 import { TEST_PASSWORD } from "./kratos-session.ts";
 
@@ -92,10 +93,9 @@ async function completeVerificationFromDevLogs(
 
   if (await continueBtn.isVisible().catch(() => false)) {
     await continueBtn.click();
-    const domain = process.env.DOMAIN ?? "app.docker.localhost";
-    const escaped = domain.replace(/\./g, "\\.");
+    const app = appOrigin().replace(/\./g, "\\.");
     await expect(page).toHaveURL(
-      new RegExp(`^https?://app\\.${escaped}(/|\\?|#|$)`),
+      new RegExp(`^${app}(/|\\?|#|$)`),
       { timeout: 60_000 },
     );
     return;
