@@ -31,21 +31,34 @@ Every product shares the domain, so the per-product config lists its hosts:
 2. A filter and a sink in `remote-assets/vector/vector.yaml`.
 3. A route and receivers in `remote-assets/alertmanager/alertmanager.yml`.
 4. A `report` entry in `security/scans.json`, and its token secret in CI.
-5. Its deploy package in the root `deploy` script, after hub.
+5. Its deploy package's first deploy, with `npm run full-deploy` from there.
+   After that `npm run deploy` includes it: it finds every folder with an
+   `env.remote` and a `remote-assets/docker-compose.prod.yaml`.
 
 The product's monolith joins `sderickson-ops` and carries the
 `saf.ops-ingest-tokens` label (see hub's or recipes' blue-green compose).
 
 ## Deploying what changed
 
-`npm run deploy` (from the repo root) releases the platform, then hub,
-recipes and notebook, each with `saf-deploy release --if-changed`: it compares the
-checkout with what the server runs (image input hashes, the
-`remote-assets/` hash) and skips a package that matches. `npm run diff` in
-a deploy package shows the comparison without deploying. `npm run
-land-and-deploy` lands the branch, checks the checkout is on the new
-`origin/main`, then deploys, so the release stamp names main's commit (and
-its `Support-Ticket:` trailers mark tickets deployed).
+`npm run deploy` (from the repo root, in a terminal) deploys `main` as it is
+on GitHub, whatever you have checked out. It works from a temporary checkout,
+with your git-ignored secrets copied in. It asks before it connects to
+production, compares every deploy package with what the server runs (image
+input hashes, the `remote-assets/` hash), shows what differs and any warnings,
+such as database migrations, and asks again before it changes anything. Then it
+releases the packages that differ: the platform first, then the rest in
+alphabetical order (clients, hub, notebook, recipes). Each yes uses your SSH
+key. A package that has never been deployed is left out, and named.
+
+`npm run land-and-deploy` lands the branch, then does the same, so you answer
+landing's questions and then the deploy's. Saying no to the deploy leaves the
+branch landed; `npm run deploy` picks it up later. The release stamp names
+main's commit (and its `Support-Ticket:` trailers mark tickets deployed).
+
+`npm run diff` in a deploy package compares your own checkout with the server
+without deploying, and `npm run full-deploy` there releases your own checkout
+without asking. How it works in full:
+[saflib dev-site-cli](../../saflib/dev-site/dev-site-cli/docs/01-overview.md#deploying).
 
 ## Locally
 
