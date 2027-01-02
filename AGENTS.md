@@ -51,7 +51,8 @@ and it records each result on the commit for the review.
 - Branch from `origin/main` with `--no-track`.
 - The dev site for this repo is at http://localhost:3299. `npm run publish`
   squashes the branch by bundle and opens or updates its PR (saflib's
-  first); `npm run land` merges it after `npm run verify` passes.
+  first); `npm run land` merges it after `npm run verify` passes. It shows
+  each push and waits for Enter in a terminal, so landing is the reviewer's.
 
 ## Production
 

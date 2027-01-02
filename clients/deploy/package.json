@@ -21,6 +21,7 @@
     "remote-logs": "saf-deploy logs",
     "remote-purge": "saf-deploy purge",
     "full-deploy": "saf-deploy release",
+    "diff": "saf-deploy diff",
     "prod-local:down": "docker compose -f docker-compose.prod-local.yaml down"
   },
   "dependencies": {
